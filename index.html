@@ -11,7 +11,7 @@
     :root {
       --bg: #06070d;
       --bg-2: #0c0e1a;
-      --surface: rgba(16, 19, 34, 0.86);
+      --surface: rgba(16, 19, 34, 0.88);
       --surface-solid: #101322;
       --border: rgba(96, 165, 250, 0.22);
       --border-hot: rgba(168, 85, 247, 0.55);
@@ -24,10 +24,9 @@
       --amber: #f59e0b;
       --orange: #ff6b00;
       --green: #22c55e;
-      --danger: #ef4444;
       --glow-blue: rgba(56, 189, 248, 0.35);
       --glow-purple: rgba(168, 85, 247, 0.35);
-      --header-bg: rgba(6, 7, 13, 0.86);
+      --header-bg: rgba(6, 7, 13, 0.88);
       --input-bg: #0b0e1c;
       --shadow: 0 16px 40px rgba(0, 0, 0, 0.65);
     }
@@ -35,7 +34,7 @@
     [data-theme="light"] {
       --bg: #eef2f9;
       --bg-2: #e2e8f5;
-      --surface: rgba(255, 255, 255, 0.92);
+      --surface: rgba(255, 255, 255, 0.94);
       --surface-solid: #ffffff;
       --border: rgba(59, 130, 246, 0.2);
       --border-hot: rgba(124, 58, 237, 0.45);
@@ -50,7 +49,7 @@
       --green: #16a34a;
       --glow-blue: rgba(37, 99, 235, 0.2);
       --glow-purple: rgba(124, 58, 237, 0.2);
-      --header-bg: rgba(255, 255, 255, 0.9);
+      --header-bg: rgba(255, 255, 255, 0.92);
       --input-bg: #f1f5f9;
       --shadow: 0 14px 34px rgba(15, 23, 42, 0.12);
     }
@@ -63,7 +62,7 @@
       -webkit-tap-highlight-color: transparent;
     }
 
-    .latin, .price, .badge, .stat-num, .logo-en {
+    .latin, .price, .badge, .logo-en, .gem-amount-tag {
       font-family: 'Chakra Petch', 'Vazirmatn', sans-serif;
     }
 
@@ -78,7 +77,6 @@
       transition: background 0.3s ease, color 0.3s ease;
     }
 
-    /* Gaming grid & ambient lights */
     .bg-fx {
       position: fixed;
       inset: 0;
@@ -157,7 +155,6 @@
       gap: 10px;
     }
 
-    /* Brand Logo with uploaded image */
     .brand {
       display: flex;
       align-items: center;
@@ -382,7 +379,7 @@
       text-shadow: 0 0 10px rgba(250, 204, 21, 0.45);
     }
 
-    /* Quick Trust Bar */
+    /* Trust Strip */
     .trust-strip {
       max-width: 1200px;
       margin: 14px auto 0;
@@ -411,7 +408,7 @@
       font-weight: 600;
     }
 
-    /* Categories Quick Tiles */
+    /* Quick Categories */
     .quick-cats {
       max-width: 1200px;
       margin: 22px auto 0;
@@ -601,7 +598,6 @@
       position: absolute;
       bottom: 6px;
       right: 8px;
-      font-family: 'Chakra Petch', sans-serif;
       font-size: 0.7rem;
       font-weight: 800;
       color: #7dd3fc;
@@ -678,7 +674,7 @@
       place-items: center;
     }
 
-    /* Drawers (Menu & Cart) */
+    /* Drawers */
     .overlay {
       position: fixed;
       inset: 0;
@@ -755,7 +751,7 @@
       position: fixed;
       top: 0;
       left: -390px;
-      width: 360px;
+      width: 365px;
       max-width: 94vw;
       height: 100vh;
       background: var(--surface-solid);
@@ -764,14 +760,16 @@
       padding: 16px;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 10px;
       box-shadow: var(--shadow);
       transition: left 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+      overflow-y: auto;
     }
     .cart-drawer.open { left: 0; }
 
     .cart-list {
       flex: 1;
+      min-height: 100px;
       overflow-y: auto;
       display: flex;
       flex-direction: column;
@@ -790,11 +788,7 @@
     }
     .cart-row strong { font-size: 0.82rem; display: block; }
     .cart-row small { color: var(--amber); font-weight: 700; font-size: 0.75rem; }
-    .qty-box {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
+    .qty-box { display: flex; align-items: center; gap: 6px; }
     .qty-btn {
       width: 25px;
       height: 25px;
@@ -804,6 +798,42 @@
       color: var(--text);
       font-weight: 900;
       cursor: pointer;
+    }
+
+    .payment-box {
+      background: rgba(56, 189, 248, 0.07);
+      border: 1px dashed var(--border-hot);
+      border-radius: 12px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 0.78rem;
+    }
+    .card-line {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--input-bg);
+      padding: 7px 9px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      direction: ltr;
+      font-family: 'Chakra Petch', sans-serif;
+      font-weight: 800;
+      color: var(--cyan);
+    }
+    .copy-btn {
+      border: none;
+      background: var(--blue);
+      color: #fff;
+      padding: 4px 8px;
+      border-radius: 6px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      cursor: pointer;
+      direction: rtl;
     }
 
     .cart-footer {
@@ -833,7 +863,7 @@
     }
     .total-row span:last-child { color: var(--amber); }
 
-    /* Product Modal */
+    /* Modal */
     .modal {
       position: fixed;
       inset: 0;
@@ -911,7 +941,6 @@
     }
     footer strong { color: var(--cyan); }
 
-    /* Responsive: 2-by-2 on mobile/tablet */
     @media (max-width: 900px) {
       .products-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
       .quick-cats { grid-template-columns: repeat(2, 1fr); }
@@ -942,7 +971,7 @@
 
   <!-- Top Neon Marquee -->
   <div class="neon-ticker">
-    <div class="ticker-track" id="tickerTrack">
+    <div class="ticker-track">
       <span class="ticker-item"><i class="ticker-dot"></i> پرفروش‌ترین پکیج‌های جم فری فایر</span>
       <span class="ticker-item"><i class="ticker-dot"></i> اقتصادی‌ترین جم فری فایر (ویژه)</span>
       <span class="ticker-item"><i class="ticker-dot"></i> تخفیف‌دارترین پکیج‌های امروز</span>
@@ -970,7 +999,7 @@
       <div class="nav-btns">
         <button class="hud-btn" id="langBtn" title="تغییر زبان">EN</button>
         <button class="hud-btn" id="themeBtn" title="حالت روشن/تیره">
-          <svg id="themeIcon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
         </button>
         <button class="hud-btn" id="cartBtn" title="سبد خرید">
           <svg viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
@@ -1011,7 +1040,7 @@
   </section>
 
   <!-- Quick Categories -->
-  <section class="quick-cats" id="quickCats">
+  <section class="quick-cats">
     <div class="qcat" data-filter="hot">
       <div class="qcat-icon">🔥</div>
       <div>
@@ -1042,15 +1071,14 @@
     </div>
   </section>
 
-  <!-- Shop Section -->
+  <!-- Shop -->
   <section class="section" id="shop">
     <div class="sec-head">
-      <h2 class="sec-title" id="shopTitle">پکیج‌های جم فری فایر</h2>
+      <h2 class="sec-title" data-i18n="shopTitle">پرفروش‌ترین و اقتصادی‌ترین پکیج‌های جم فری فایر</h2>
       <span style="font-size:0.78rem;color:var(--muted)" id="resultCount"></span>
     </div>
 
-    <!-- Filter Buttons -->
-    <div class="filter-bar" id="filterBar">
+    <div class="filter-bar">
       <button class="filter-btn active" data-filter="all"><span class="dot"></span><span data-i18n="fAll">همه پکیج‌ها</span></button>
       <button class="filter-btn" data-filter="hot"><span data-i18n="fHot">🔥 پرفروش‌ترین</span></button>
       <button class="filter-btn" data-filter="eco"><span data-i18n="fEco">💎 اقتصادی‌ترین</span></button>
@@ -1062,7 +1090,7 @@
     <div class="products-grid" id="productsGrid"></div>
   </section>
 
-  <!-- Hamburger Drawer (Free Fire only) -->
+  <!-- Hamburger Drawer -->
   <div class="overlay" id="menuOverlay"></div>
   <aside class="side-menu" id="sideMenu">
     <div class="drawer-top">
@@ -1084,11 +1112,24 @@
   <div class="overlay" id="cartOverlay"></div>
   <aside class="cart-drawer" id="cartDrawer">
     <div class="drawer-top">
-      <h3 data-i18n="cartTitle">سبد خرید و ثبت سفارش</h3>
+      <h3 data-i18n="cartTitle">سبد خرید و پرداخت</h3>
       <button class="hud-btn" id="closeCartBtn">✕</button>
     </div>
 
     <div class="cart-list" id="cartList"></div>
+
+    <!-- Payment Info Box -->
+    <div class="payment-box">
+      <div style="font-weight:800;color:var(--amber)" data-i18n="payTitle">💳 پرداخت کارت به کارت (خریدار واریز کند):</div>
+      <div id="cardHolderTxt" style="color:var(--muted)"></div>
+      <div class="card-line">
+        <span id="cardNumberTxt">6037-0000-0000-0000</span>
+        <button class="copy-btn" id="copyCardBtn" data-i18n="copyBtn">کپی کارت</button>
+      </div>
+      <div style="color:var(--muted);font-size:0.72rem" data-i18n="payHint">
+        ۱) پکیج را انتخاب و UID را وارد کنید ۲) مبلغ را کارت به کارت کنید ۳) رسید را در تلگرام بفرستید تا جم شارژ شود.
+      </div>
+    </div>
 
     <div class="cart-footer">
       <input type="text" class="uid-input" id="uidInput" placeholder="آیدی عددی فری فایر (UID مثال: 123456789)" />
@@ -1112,7 +1153,6 @@
     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg>
   </a>
 
-  <!-- Toast -->
   <div class="toast" id="toast"></div>
 
   <footer>
@@ -1120,10 +1160,12 @@
   </footer>
 
   <script>
-    // آیدی تلگرام خود را اینجا قرار دهید (بدون @)
-    const TELEGRAM_ID = "YourTelegramID";
+    // ================== تنظیمات فروشگاه (این دو خط را عوض کن) ==================
+    const TELEGRAM_ID = "YourTelegramID";          // آیدی تلگرام خودت بدون @
+    const CARD_NUMBER = "6037-0000-0000-0000";     // شماره کارت خودت برای واریز خریدار
+    const CARD_OWNER  = "نام و نام خانوادگی صاحب کارت";
+    // =========================================================================
 
-    // SVG کریستال/جم اختصاصی هماهنگ با لوگو
     const GEM_SVG = `
       <svg viewBox="0 0 64 64" fill="none">
         <defs>
@@ -1175,7 +1217,11 @@
         fAll: "همه پکیج‌ها", fHot: "پرفروش‌ترین", fEco: "اقتصادی‌ترین", fOff: "تخفیف‌دار", fMonthly: "ماهانه", fWeekly: "هفتگی",
         menuTitle: "منوی فری فایر", mMonthly: "پکیج ماهانه (Membership)", mWeekly: "پکیج هفتگی (Weekly)", mEco: "جم ارزان و اقتصادی", mHot: "پرفروش‌ترین‌ها", mOff: "تخفیف‌دار و ویژه",
         menuNote: "💡 برای شارژ جم، فقط آیدی عددی (UID) اکانت فری فایر خود را هنگام ثبت سفارش وارد کنید.",
-        cartTitle: "سبد خرید و ثبت سفارش",
+        cartTitle: "سبد خرید و پرداخت",
+        payTitle: "💳 پرداخت کارت به کارت (خریدار واریز کند):",
+        payHint: "۱) پکیج را انتخاب و UID را وارد کنید ۲) مبلغ را کارت به کارت کنید ۳) رسید را در تلگرام بفرستید تا جم شارژ شود.",
+        copyBtn: "کپی کارت",
+        copiedMsg: "✅ شماره کارت کپی شد",
         totalLabel: "جمع قابل پرداخت:",
         checkoutBtn: "ارسال سفارش به پشتیبانی تلگرام",
         emptyCart: "سبد خرید خالی است؛ یک پکیج جم انتخاب کن.",
@@ -1201,7 +1247,11 @@
         fAll: "All Packs", fHot: "Best Sellers", fEco: "Budget", fOff: "Discounted", fMonthly: "Monthly", fWeekly: "Weekly",
         menuTitle: "Free Fire Menu", mMonthly: "Monthly Membership", mWeekly: "Weekly Membership", mEco: "Cheap & Budget Diamonds", mHot: "Best Sellers", mOff: "Discounts & Specials",
         menuNote: "💡 Enter your Free Fire numeric UID when checking out.",
-        cartTitle: "Cart & Checkout",
+        cartTitle: "Cart & Payment",
+        payTitle: "💳 Card-to-Card Payment:",
+        payHint: "1) Choose pack & enter UID 2) Transfer amount to card 3) Send receipt on Telegram.",
+        copyBtn: "Copy Card",
+        copiedMsg: "✅ Card number copied",
         totalLabel: "Total:",
         checkoutBtn: "Send Order via Telegram",
         emptyCart: "Your cart is empty. Select a diamond pack.",
@@ -1223,6 +1273,10 @@
     const cartTotal = document.getElementById("cartTotal");
     const toast = document.getElementById("toast");
     const resultCount = document.getElementById("resultCount");
+
+    document.getElementById("cardNumberTxt").textContent = CARD_NUMBER;
+    document.getElementById("cardHolderTxt").textContent = CARD_OWNER;
+    document.getElementById("tgFloat").href = `https://t.me/${TELEGRAM_ID}`;
 
     function fmt(n) {
       return n.toLocaleString(lang === "fa" ? "fa-IR" : "en-US");
@@ -1281,7 +1335,7 @@
       cartCount.textContent = fmt(count);
 
       if (!cart.length) {
-        cartList.innerHTML = `<p style="color:var(--muted);text-align:center;margin-top:30px;font-size:0.86rem">${I18N[lang].emptyCart}</p>`;
+        cartList.innerHTML = `<p style="color:var(--muted);text-align:center;margin-top:20px;font-size:0.84rem">${I18N[lang].emptyCart}</p>`;
         cartTotal.textContent = `0 ${I18N[lang].currency}`;
         return;
       }
@@ -1346,7 +1400,6 @@
       window.__t = setTimeout(() => toast.classList.remove("show"), 2200);
     }
 
-    // Drawers
     const menu = document.getElementById("sideMenu");
     const menuOverlay = document.getElementById("menuOverlay");
     const cartDrawer = document.getElementById("cartDrawer");
@@ -1367,7 +1420,6 @@
       if (e.target.id === "detailModal") closeDetail();
     };
 
-    // Filters
     function setFilter(f) {
       activeFilter = f;
       document.querySelectorAll(".filter-btn").forEach(b => b.classList.toggle("active", b.dataset.filter === f));
@@ -1376,9 +1428,7 @@
       renderProducts();
     }
 
-    document.querySelectorAll(".filter-btn").forEach(b => {
-      b.onclick = () => setFilter(b.dataset.filter);
-    });
+    document.querySelectorAll(".filter-btn").forEach(b => b.onclick = () => setFilter(b.dataset.filter));
     document.querySelectorAll(".menu-link").forEach(m => {
       m.onclick = () => {
         setFilter(m.dataset.filter);
@@ -1393,20 +1443,16 @@
       };
     });
 
-    // Theme
-    const themeBtn = document.getElementById("themeBtn");
-    themeBtn.onclick = () => {
+    document.getElementById("themeBtn").onclick = () => {
       const html = document.documentElement;
       const isDark = html.getAttribute("data-theme") === "dark";
       html.setAttribute("data-theme", isDark ? "light" : "dark");
     };
 
-    // Language
-    const langBtn = document.getElementById("langBtn");
     function applyLang() {
       document.documentElement.lang = lang;
       document.documentElement.dir = lang === "fa" ? "rtl" : "ltr";
-      langBtn.textContent = lang === "fa" ? "EN" : "FA";
+      document.getElementById("langBtn").textContent = lang === "fa" ? "EN" : "FA";
       document.querySelectorAll("[data-i18n]").forEach(el => {
         const k = el.dataset.i18n;
         if (I18N[lang][k]) el.textContent = I18N[lang][k];
@@ -1415,12 +1461,15 @@
       renderProducts();
       updateCart();
     }
-    langBtn.onclick = () => {
+    document.getElementById("langBtn").onclick = () => {
       lang = lang === "fa" ? "en" : "fa";
       applyLang();
     };
 
-    // Telegram checkout
+    document.getElementById("copyCardBtn").onclick = () => {
+      navigator.clipboard.writeText(CARD_NUMBER).then(() => showToast(I18N[lang].copiedMsg));
+    };
+
     document.getElementById("checkoutBtn").onclick = () => {
       if (!cart.length) {
         showToast(lang === "fa" ? "سبد خرید خالی است!" : "Cart is empty!");
@@ -1438,12 +1487,11 @@
         (lang === "fa" ? "سلام، سفارش جم فری فایر از HEXA GEM:\n\n" : "Hello, Free Fire order from HEXA GEM:\n\n") +
         `UID: ${uid}\n` +
         lines.join("\n") +
-        `\n\n${I18N[lang].totalLabel} ${fmt(total)} ${I18N[lang].currency}`
+        `\n\n${I18N[lang].totalLabel} ${fmt(total)} ${I18N[lang].currency}\n` +
+        `Card: ${CARD_NUMBER} (${CARD_OWNER})`
       );
       window.open(`https://t.me/${TELEGRAM_ID}?text=${text}`, "_blank");
     };
-
-    document.getElementById("tgFloat").href = `https://t.me/${TELEGRAM_ID}`;
 
     renderProducts();
     updateCart();
