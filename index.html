@@ -9,116 +9,1069 @@ html = r'''<!DOCTYPE html>
 <meta name="description" content="HEIXA GEM؛ فروشگاه تخصصی جم فری فایر">
 <title>HEIXA GEM | فروشگاه جم فری فایر</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap');
-:root{--bg:#08090c;--panel:#15161b;--panel2:#202127;--gold:#ff9d13;--gold2:#ffc34b;--muted:#a7a7ad;--line:#51402a;--white:#f8f5ef;--green:#40d69a}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 90% 10%,#321806 0,transparent 32%),radial-gradient(ellipse at 8% 50%,#1a1309 0,transparent 35%),var(--bg);color:var(--white);font-family:Vazirmatn,Tahoma,sans-serif}
-button,input,select{font:inherit}button,a{ -webkit-tap-highlight-color:transparent}a{color:inherit;text-decoration:none}.wrap{width:min(1160px,92%);margin:auto}
-.topline{height:5px;background:linear-gradient(90deg,#ff7a00,#ffd46a,#9c4a00)}
-header{position:sticky;top:0;z-index:20;background:#0d0d0ef2;backdrop-filter:blur(14px);border-bottom:1px solid #47321b}
-.nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:14px}.brand{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:1px;color:var(--gold2);font-size:22px}.brandmark{width:42px;height:42px;border-radius:13px;background:linear-gradient(145deg,#ffcf69,#e87500);display:grid;place-items:center;color:#211100;font-size:24px;box-shadow:0 0 25px #ff920044}
-.navlinks{display:flex;gap:24px;color:#d4d0c8;font-size:14px}.navlinks a:hover{color:var(--gold2)}.navactions{display:flex;gap:9px}.iconbtn{border:1px solid #57432c;background:linear-gradient(#29231b,#111114);color:white;width:43px;height:43px;border-radius:14px;cursor:pointer;font-size:18px}.iconbtn:hover,.iconbtn.active{border-color:var(--gold);color:var(--gold2)}.cart-count{background:var(--gold);color:#1b1000;border-radius:20px;padding:1px 7px;font-size:11px;margin-right:3px}
-.hero{padding:28px 0 22px}.hero-box{position:relative;overflow:hidden;min-height:345px;border:1px solid #80541e;border-radius:28px;background:linear-gradient(105deg,#0b1820 0%,#102c35 42%,#291607 100%);box-shadow:0 18px 55px #0009,inset 0 0 40px #f89b1620;display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:34px 5%}
-.hero-box:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 70% 45%,#ffb42b33,transparent 28%),linear-gradient(120deg,transparent 35%,#e98d1720);pointer-events:none}
-.hero-copy{position:relative;z-index:2}.eyebrow{color:var(--gold2);font-weight:800;font-size:13px;letter-spacing:1px}.hero h1{font-size:clamp(30px,5vw,54px);line-height:1.3;margin:12px 0}.hero h1 span{color:var(--gold2);text-shadow:0 0 25px #ff9c3366}.hero p{color:#d3d3d0;line-height:2;max-width:490px}.primary{border:0;border-radius:13px;padding:13px 23px;background:linear-gradient(135deg,#ffc24b,#ff7900);color:#211100;font-weight:900;cursor:pointer;box-shadow:0 8px 24px #ff8a0038}.primary:hover{filter:brightness(1.08);transform:translateY(-1px)}.outline{border:1px solid #76552e;border-radius:13px;padding:12px 20px;background:#141313;color:#f5d9a6;cursor:pointer}
-.art{height:275px;position:relative;display:grid;place-items:center}.orb{width:240px;height:240px;border-radius:50%;background:radial-gradient(circle,#70d5d3aa 0,#1c718088 35%,#142c44 60%,transparent 72%);filter:drop-shadow(0 0 30px #e89c2a66);position:absolute}.crystal{position:absolute;width:110px;height:150px;clip-path:polygon(50% 0,100% 28%,78% 100%,20% 90%,0 30%);background:linear-gradient(110deg,#d9ffff,#52c6d2 35%,#164c70 70%,#e4ffff);filter:drop-shadow(0 0 18px #63d8e8);transform:rotate(9deg)}.hero-spark{position:absolute;color:#ffd16c;font-size:30px;text-shadow:0 0 15px #ffb22c}.hero-spark.s1{top:25px;right:18%}.hero-spark.s2{bottom:30px;left:15%;font-size:20px}.hero-spark.s3{top:45%;left:10%;font-size:16px}
-.trust{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin:8px auto 30px}.trust-card{display:flex;align-items:center;gap:12px;padding:16px;border-radius:19px;border:1px solid #5a452b;background:linear-gradient(145deg,#252329,#101115);box-shadow:inset 0 1px #ffffff12}.trust-icon{width:48px;height:48px;flex:none;border-radius:15px;background:linear-gradient(145deg,#ffbf42,#f47700);display:grid;place-items:center;color:#271500;font-size:23px}.trust-card b{display:block;font-size:14px}.trust-card small{color:var(--muted);font-size:11px}
-.ticker{display:flex;justify-content:space-around;gap:10px;flex-wrap:wrap;padding:13px 18px;border-radius:15px;background:linear-gradient(90deg,#29220f,#422307,#211b10);border:1px solid #5b431d;color:#f5c76e;font-size:13px;margin-bottom:32px}
-.section{padding:20px 0 38px}.section-head{display:flex;align-items:end;justify-content:space-between;gap:15px;margin-bottom:20px}.section-head h2{margin:0;font-size:25px}.section-head p{margin:5px 0 0;color:var(--muted);font-size:13px}.tag{color:#ffc45d;font-size:12px;border:1px solid #735020;border-radius:30px;padding:7px 12px}
-.categories{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.category{border:1px solid #554126;border-radius:18px;background:linear-gradient(135deg,#292116,#141519);padding:18px;display:flex;align-items:center;gap:14px;cursor:pointer}.category:hover{border-color:var(--gold)}.cat-icon{font-size:30px}.category b{display:block}.category small{color:var(--muted)}
-.products{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.product{position:relative;border:1px solid #48403a;border-radius:20px;padding:20px;background:linear-gradient(150deg,#222228,#111216 75%);overflow:hidden;transition:.2s}.product:hover{transform:translateY(-4px);border-color:#b87926;box-shadow:0 15px 35px #0008}.product:after{content:"";position:absolute;width:120px;height:120px;border-radius:50%;background:#ff9c1010;top:-65px;left:-40px}.gem{font-size:38px;filter:drop-shadow(0 0 12px #60d9f5)}.product h3{margin:9px 0 3px;font-size:17px}.product small{color:var(--muted)}.price{color:var(--gold2);font-size:17px;font-weight:900;margin:15px 0}.product button{width:100%;padding:11px;border:1px solid #a96b22;border-radius:11px;background:linear-gradient(120deg,#ffb83e,#e87500);color:#241400;font-weight:900;cursor:pointer}
-.lucky{margin:12px 0 35px;border:1px solid #81561e;border-radius:24px;padding:22px 26px;background:radial-gradient(circle at 10% 50%,#7d410c55,transparent 35%),linear-gradient(100deg,#29200f,#17151a);display:flex;align-items:center;justify-content:space-between;gap:20px}.lucky h3{margin:0;color:#ffb22f}.lucky p{margin:6px 0 0;color:#bcb5a9;font-size:13px}.gift{font-size:52px}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin-bottom:36px}.stat{border:1px solid #61513d;border-radius:18px;padding:20px;text-align:center;background:linear-gradient(#292a30,#15161a)}.stat strong{display:block;font-size:27px;color:#ffc45c}.stat span{color:#bbb;font-size:12px}
-footer{border-top:1px solid #45331d;background:#0d0d0f;padding:30px 0;color:#aaa;font-size:12px}.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}.foot b{color:var(--gold2)}
-/* cart drawer and checkout */
-.overlay{position:fixed;inset:0;background:#000b;z-index:50;display:none}.overlay.show{display:block}.drawer{position:absolute;top:0;left:0;width:min(480px,100%);height:100%;overflow:auto;background:#111216;border-right:1px solid #65451e;padding:22px;box-shadow:15px 0 50px #0009}.drawer-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #3b3022;padding-bottom:15px}.close{background:none;border:0;color:#fff;font-size:27px;cursor:pointer}.cart-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 0;border-bottom:1px solid #333}.cart-row small{display:block;color:#aaa}.qty{display:flex;align-items:center;gap:8px}.qty button{border:1px solid #755326;background:#211b13;color:#ffc35c;border-radius:8px;width:27px;height:27px;cursor:pointer}.empty{text-align:center;padding:45px 10px;color:#aaa}
-.modal{position:fixed;inset:0;z-index:60;background:#000c;display:none;place-items:center;padding:15px}.modal.show{display:grid}.checkout{width:min(620px,100%);max-height:92vh;overflow:auto;background:#15161b;border:1px solid #705027;border-radius:23px;padding:22px;box-shadow:0 20px 80px #000}.steps{display:flex;gap:6px;margin:15px 0 22px}.step{height:5px;flex:1;border-radius:8px;background:#38383d}.step.done{background:linear-gradient(90deg,#ff8b00,#ffd064)}.checkout h2{margin:0}.muted{color:#aaa;font-size:13px;line-height:1.9}.field{margin:13px 0}.field label{display:block;font-size:13px;margin-bottom:7px;color:#e8d8bd}.field input,.field select{width:100%;border:1px solid #514333;background:#0d0e12;color:#fff;border-radius:11px;padding:13px;outline:none}.field input:focus{border-color:#ffad30}.choice{display:grid;grid-template-columns:1fr 1fr;gap:10px}.choice label{border:1px solid #5a452b;border-radius:12px;padding:13px;display:flex;gap:8px;align-items:center;cursor:pointer}.checkout-actions{display:flex;justify-content:space-between;gap:10px;margin-top:22px}.checkout-actions button{flex:1}.notice{border:1px solid #665020;background:#2a2110;color:#f4d08c;border-radius:12px;padding:12px;font-size:12px;line-height:1.9}.summary-line{display:flex;justify-content:space-between;border-bottom:1px solid #333;padding:9px 0;font-size:13px}.upload{border:1px dashed #92703e;padding:18px;border-radius:13px;text-align:center;color:#d9c39c}.socials{display:grid;grid-template-columns:1fr 1fr;gap:12px}.social{padding:17px;border:1px solid #66502e;border-radius:15px;background:#211c16;text-align:center;cursor:pointer}.social span{font-size:30px;display:block}.social small{color:#aaa}
-.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);background:#29251d;border:1px solid #9a6b27;color:#ffe0a3;border-radius:12px;padding:12px 18px;z-index:90;opacity:0;transition:.25s;pointer-events:none}.toast.show{opacity:1;transform:translate(-50%,0)}
-@media(max-width:760px){.nav{height:66px}.navlinks{display:none}.hero-box{grid-template-columns:1fr;padding:28px 7%;text-align:center}.hero-copy p{margin-left:auto;margin-right:auto}.art{height:180px;grid-row:1}.orb{width:160px;height:160px}.crystal{width:75px;height:105px}.trust{grid-template-columns:1fr 1fr;gap:9px}.trust-card{padding:12px}.trust-icon{width:40px;height:40px}.products{grid-template-columns:1fr 1fr}.categories{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.lucky{padding:18px}.section-head h2{font-size:21px}}
-@media(max-width:420px){.products{grid-template-columns:1fr 1fr;gap:9px}.product{padding:14px}.product h3{font-size:14px}.price{font-size:14px}.hero h1{font-size:30px}.trust-card b{font-size:12px}.brand{font-size:18px}}
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&family=Lalezar&family=Orbitron:wght@700;900&display=swap');
+
+:root{
+  --bg:#08090c;--panel:#15161b;--panel2:#202127;
+  --gold:#ff9d13;--gold2:#ffc34b;--muted:#a7a7ad;
+  --line:#51402a;--white:#f8f5ef;--green:#40d69a;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:
+    radial-gradient(ellipse at 90% 10%,#321806 0,transparent 32%),
+    radial-gradient(ellipse at 8% 50%,#1a1309 0,transparent 35%),
+    var(--bg);
+  color:var(--white);
+  font-family:Vazirmatn,Tahoma,sans-serif;
+  overflow-x:hidden;
+}
+button,input,select{font:inherit}
+button,a{-webkit-tap-highlight-color:transparent}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1160px,92%);margin:auto}
+
+/* ---------- Animations ---------- */
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+@keyframes glow{0%,100%{filter:drop-shadow(0 0 15px #63d8e8)}50%{filter:drop-shadow(0 0 35px #ffb42b)}}
+@keyframes shine{0%{left:-100%}100%{left:220%}}
+@keyframes pulse{0%,100%{transform:scale(1);box-shadow:0 8px 24px #ff8a0055}50%{transform:scale(1.06);box-shadow:0 8px 34px #ff8a0099}}
+@keyframes borderGlow{0%,100%{border-color:#80541e}50%{border-color:#ffb42b}}
+@keyframes drift{0%,100%{transform:translate(0,0)}50%{transform:translate(10px,-10px)}}
+@keyframes spinSlow{to{transform:rotate(360deg)}}
+@keyframes gradientShift{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+
+/* ---------- Topline ---------- */
+.topline{
+  height:5px;
+  background:linear-gradient(90deg,#ff7a00,#ffd46a,#9c4a00,#ffd46a,#ff7a00);
+  background-size:200% 100%;
+  animation:gradientShift 4s linear infinite;
+}
+
+/* ---------- Header ---------- */
+header{
+  position:sticky;top:0;z-index:20;
+  background:#0d0d0ef2;backdrop-filter:blur(14px);
+  border-bottom:1px solid #47321b;
+  transition:box-shadow .3s;
+}
+header.scrolled{box-shadow:0 8px 30px #000a}
+.nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:14px}
+.brand{
+  display:flex;align-items:center;gap:10px;
+  font-family:'Orbitron',Vazirmatn,sans-serif;
+  font-weight:900;letter-spacing:1px;
+  color:var(--gold2);font-size:22px;
+}
+.brandmark{
+  width:42px;height:42px;border-radius:13px;
+  background:linear-gradient(145deg,#ffcf69,#e87500);
+  display:grid;place-items:center;
+  color:#211100;font-size:24px;
+  box-shadow:0 0 25px #ff920044;
+  animation:pulse 3s ease-in-out infinite;
+}
+.navlinks{display:flex;gap:24px;color:#d4d0c8;font-size:14px}
+.navlinks a{position:relative;transition:color .2s}
+.navlinks a:hover{color:var(--gold2)}
+.navlinks a::after{
+  content:"";position:absolute;bottom:-6px;right:0;width:0;height:2px;
+  background:var(--gold);border-radius:2px;transition:width .25s;
+}
+.navlinks a:hover::after{width:100%}
+.navactions{display:flex;gap:9px}
+.iconbtn{
+  border:1px solid #57432c;
+  background:linear-gradient(#29231b,#111114);
+  color:white;width:43px;height:43px;border-radius:14px;
+  cursor:pointer;font-size:18px;transition:.2s;
+}
+.iconbtn:hover,.iconbtn.active{border-color:var(--gold);color:var(--gold2);transform:translateY(-2px)}
+.cart-count{
+  background:var(--gold);color:#1b1000;border-radius:20px;
+  padding:1px 7px;font-size:11px;margin-right:3px;
+}
+
+/* ---------- Hero ---------- */
+.hero{padding:28px 0 22px}
+.hero-box{
+  position:relative;overflow:hidden;min-height:345px;
+  border:1px solid #80541e;border-radius:28px;
+  background:linear-gradient(105deg,#0b1820 0%,#102c35 42%,#291607 100%);
+  box-shadow:0 18px 55px #0009,inset 0 0 40px #f89b1620;
+  display:grid;grid-template-columns:1fr 1fr;align-items:center;
+  padding:34px 5%;
+  animation:borderGlow 4s ease-in-out infinite;
+}
+.hero-box:before{
+  content:"";position:absolute;inset:0;
+  background:
+    radial-gradient(circle at 70% 45%,#ffb42b33,transparent 28%),
+    linear-gradient(120deg,transparent 35%,#e98d1720);
+  pointer-events:none;
+  animation:drift 8s ease-in-out infinite;
+}
+.hero-copy{position:relative;z-index:2}
+.hero-copy>*{animation:fadeUp .8s both}
+.hero-copy .eyebrow{animation-delay:.05s}
+.hero-copy h1{animation-delay:.15s}
+.hero-copy p{animation-delay:.25s}
+.hero-copy .primary{animation-delay:.35s}
+.eyebrow{color:var(--gold2);font-weight:800;font-size:13px;letter-spacing:1px}
+.hero h1{
+  font-family:'Lalezar',Vazirmatn,sans-serif;
+  font-size:clamp(30px,5vw,54px);line-height:1.3;margin:12px 0;
+  font-weight:400;
+}
+.hero h1 span{color:var(--gold2);text-shadow:0 0 25px #ff9c3366}
+.hero p{color:#d3d3d0;line-height:2;max-width:490px}
+.primary{
+  border:0;border-radius:13px;padding:13px 23px;
+  background:linear-gradient(135deg,#ffc24b,#ff7900);
+  color:#211100;font-weight:900;cursor:pointer;
+  box-shadow:0 8px 24px #ff8a0038;
+  transition:.2s;
+  display:inline-block;
+}
+.primary:hover{filter:brightness(1.08);transform:translateY(-2px);box-shadow:0 12px 30px #ff8a0055}
+.outline{
+  border:1px solid #76552e;border-radius:13px;
+  padding:12px 20px;background:#141313;color:#f5d9a6;cursor:pointer;
+  transition:.2s;
+}
+.outline:hover{border-color:var(--gold);color:var(--gold2)}
+
+.art{height:275px;position:relative;display:grid;place-items:center}
+.orb{
+  width:240px;height:240px;border-radius:50%;
+  background:radial-gradient(circle,#70d5d3aa 0,#1c718088 35%,#142c44 60%,transparent 72%);
+  filter:drop-shadow(0 0 30px #e89c2a66);
+  position:absolute;
+  animation:float 4s ease-in-out infinite;
+}
+.crystal{
+  position:absolute;width:110px;height:150px;
+  clip-path:polygon(50% 0,100% 28%,78% 100%,20% 90%,0 30%);
+  background:linear-gradient(110deg,#d9ffff,#52c6d2 35%,#164c70 70%,#e4ffff);
+  filter:drop-shadow(0 0 18px #63d8e8);
+  transform:rotate(9deg);
+  animation:float 4s ease-in-out infinite, glow 3s ease-in-out infinite;
+}
+.hero-spark{
+  position:absolute;color:#ffd16c;font-size:30px;
+  text-shadow:0 0 15px #ffb22c;
+  animation:float 3s ease-in-out infinite;
+}
+.hero-spark.s1{top:25px;right:18%;animation-delay:.4s}
+.hero-spark.s2{bottom:30px;left:15%;font-size:20px;animation-delay:.8s}
+.hero-spark.s3{top:45%;left:10%;font-size:16px;animation-delay:1.2s}
+
+/* ---------- Trust / Ticker ---------- */
+.trust{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin:8px auto 30px}
+.trust-card{
+  display:flex;align-items:center;gap:12px;padding:16px;
+  border-radius:19px;border:1px solid #5a452b;
+  background:linear-gradient(145deg,#252329,#101115);
+  box-shadow:inset 0 1px #ffffff12;
+  transition:.25s;
+}
+.trust-card:hover{transform:translateY(-3px);border-color:var(--gold)}
+.trust-icon{
+  width:48px;height:48px;flex:none;border-radius:15px;
+  background:linear-gradient(145deg,#ffbf42,#f47700);
+  display:grid;place-items:center;color:#271500;font-size:23px;
+}
+.trust-card b{display:block;font-size:14px}
+.trust-card small{color:var(--muted);font-size:11px}
+
+.ticker{
+  display:flex;justify-content:space-around;gap:10px;flex-wrap:wrap;
+  padding:13px 18px;border-radius:15px;
+  background:linear-gradient(90deg,#29220f,#422307,#211b10);
+  border:1px solid #5b431d;color:#f5c76e;font-size:13px;
+  margin-bottom:32px;
+  background-size:200% 100%;
+  animation:gradientShift 6s ease infinite;
+}
+
+/* ---------- Sections ---------- */
+.section{padding:20px 0 38px}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:15px;margin-bottom:20px}
+.section-head h2{
+  font-family:'Lalezar',Vazirmatn,sans-serif;
+  margin:0;font-size:25px;font-weight:400;
+}
+.section-head p{margin:5px 0 0;color:var(--muted);font-size:13px}
+.tag{
+  color:#ffc45d;font-size:12px;
+  border:1px solid #735020;border-radius:30px;padding:7px 12px;
+}
+
+.categories{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.category{
+  border:1px solid #554126;border-radius:18px;
+  background:linear-gradient(135deg,#292116,#141519);
+  padding:18px;display:flex;align-items:center;gap:14px;cursor:pointer;
+  transition:.25s;
+}
+.category:hover{border-color:var(--gold);transform:translateY(-3px)}
+.cat-icon{font-size:30px}
+.category b{display:block}
+.category small{color:var(--muted)}
+
+.products{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.product{
+  position:relative;border:1px solid #48403a;border-radius:20px;
+  padding:20px;background:linear-gradient(150deg,#222228,#111216 75%);
+  overflow:hidden;transition:.25s;
+}
+.product:hover{transform:translateY(-5px);border-color:#b87926;box-shadow:0 15px 35px #0008}
+.product:after{
+  content:"";position:absolute;width:120px;height:120px;border-radius:50%;
+  background:#ff9c1010;top:-65px;left:-40px;
+  transition:.4s;
+}
+.product:hover:after{background:#ff9c1025;transform:scale(1.3)}
+.gem{font-size:38px;filter:drop-shadow(0 0 12px #60d9f5)}
+.product h3{margin:9px 0 3px;font-size:17px}
+.product small{color:var(--muted)}
+.price{color:var(--gold2);font-size:17px;font-weight:900;margin:15px 0}
+.product button{
+  width:100%;padding:11px;border:1px solid #a96b22;border-radius:11px;
+  background:linear-gradient(120deg,#ffb83e,#e87500);
+  color:#241400;font-weight:900;cursor:pointer;transition:.2s;
+}
+.product button:hover{filter:brightness(1.1);transform:translateY(-1px)}
+
+/* ---------- Lucky ---------- */
+.lucky{
+  margin:12px 0 35px;border:1px solid #81561e;border-radius:24px;
+  padding:22px 26px;
+  background:radial-gradient(circle at 10% 50%,#7d410c55,transparent 35%),
+             linear-gradient(100deg,#29200f,#17151a);
+  display:flex;align-items:center;justify-content:space-between;gap:20px;
+  animation:borderGlow 5s ease-in-out infinite;
+}
+.lucky h3{margin:0;color:#ffb22f}
+.lucky p{margin:6px 0 0;color:#bcb5a9;font-size:13px}
+.gift{font-size:52px;animation:float 3s ease-in-out infinite}
+
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin-bottom:36px}
+.stat{
+  border:1px solid #61513d;border-radius:18px;padding:20px;text-align:center;
+  background:linear-gradient(#292a30,#15161a);
+  transition:.25s;
+}
+.stat:hover{transform:translateY(-3px);border-color:var(--gold)}
+.stat strong{display:block;font-size:27px;color:#ffc45c}
+.stat span{color:#bbb;font-size:12px}
+
+footer{
+  border-top:1px solid #45331d;background:#0d0d0f;
+  padding:30px 0;color:#aaa;font-size:12px;
+}
+.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.foot b{color:var(--gold2)}
+
+/* ---------- Cart Drawer ---------- */
+.overlay{position:fixed;inset:0;background:#000b;z-index:50;display:none}
+.overlay.show{display:block;animation:fadeIn .25s}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.drawer{
+  position:absolute;top:0;left:0;width:min(480px,100%);height:100%;
+  overflow:auto;background:#111216;border-right:1px solid #65451e;
+  padding:22px;box-shadow:15px 0 50px #0009;
+  animation:slideIn .3s cubic-bezier(.2,.7,.2,1);
+}
+@keyframes slideIn{from{transform:translateX(-100%)}to{transform:translateX(0)}}
+.drawer-head{
+  display:flex;justify-content:space-between;align-items:center;
+  border-bottom:1px solid #3b3022;padding-bottom:15px;
+}
+.close{background:none;border:0;color:#fff;font-size:27px;cursor:pointer;line-height:1}
+.cart-row{
+  display:flex;justify-content:space-between;align-items:center;
+  gap:10px;padding:14px 0;border-bottom:1px solid #333;
+}
+.cart-row small{display:block;color:#aaa}
+.qty{display:flex;align-items:center;gap:8px}
+.qty button{
+  border:1px solid #755326;background:#211b13;color:#ffc35c;
+  border-radius:8px;width:27px;height:27px;cursor:pointer;transition:.15s;
+}
+.qty button:hover{background:#3a2c1a;border-color:var(--gold)}
+.empty{text-align:center;padding:45px 10px;color:#aaa}
+
+/* ---------- Checkout Modal ---------- */
+.modal{
+  position:fixed;inset:0;z-index:60;background:#000c;
+  display:none;place-items:center;padding:15px;
+}
+.modal.show{display:grid;animation:fadeIn .2s}
+.checkout{
+  width:min(620px,100%);max-height:92vh;overflow:auto;
+  background:#15161b;border:1px solid #705027;border-radius:23px;
+  padding:22px;box-shadow:0 20px 80px #000;
+  animation:fadeUp .35s both;
+}
+.steps{display:flex;gap:6px;margin:15px 0 22px}
+.step{height:5px;flex:1;border-radius:8px;background:#38383d;transition:.3s}
+.step.done{background:linear-gradient(90deg,#ff8b00,#ffd064);box-shadow:0 0 10px #ff9d1377}
+.checkout h2{margin:0}
+.muted{color:#aaa;font-size:13px;line-height:1.9}
+.field{margin:13px 0}
+.field label{display:block;font-size:13px;margin-bottom:7px;color:#e8d8bd}
+.field input,.field select{
+  width:100%;border:1px solid #514333;background:#0d0e12;
+  color:#fff;border-radius:11px;padding:13px;outline:none;
+  transition:.2s;
+}
+.field input:focus{border-color:#ffad30;box-shadow:0 0 0 3px #ffad3022}
+.choice{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.choice label{
+  border:1px solid #5a452b;border-radius:12px;padding:13px;
+  display:flex;gap:8px;align-items:center;cursor:pointer;
+  transition:.2s;
+}
+.choice label:hover{border-color:var(--gold);background:#1c1712}
+.choice label:has(input:checked){border-color:var(--gold);background:#221a10;box-shadow:0 0 0 2px #ff9d1322}
+.checkout-actions{display:flex;justify-content:space-between;gap:10px;margin-top:22px}
+.checkout-actions button{flex:1}
+.notice{
+  border:1px solid #665020;background:#2a2110;color:#f4d08c;
+  border-radius:12px;padding:12px;font-size:12px;line-height:1.9;
+}
+.summary-line{
+  display:flex;justify-content:space-between;
+  border-bottom:1px solid #333;padding:9px 0;font-size:13px;
+}
+.upload{
+  border:1px dashed #92703e;padding:18px;border-radius:13px;
+  text-align:center;color:#d9c39c;transition:.2s;
+}
+.upload:hover{border-color:var(--gold);background:#1c1712;color:var(--gold2)}
+
+/* ---------- Bank Card (NEW) ---------- */
+.bank-card{
+  position:relative;overflow:hidden;border-radius:20px;
+  padding:22px;margin:16px 0;
+  background:linear-gradient(135deg,#1a2a4a 0%,#0d1a30 50%,#1a1a20 100%);
+  border:1px solid #2a4a6a;
+  box-shadow:0 12px 35px #0008,inset 0 0 30px #2a6a9a33;
+  animation:borderGlow 3s ease-in-out infinite;
+}
+.bank-card-shine{
+  position:absolute;top:0;left:-100%;width:60%;height:100%;
+  background:linear-gradient(90deg,transparent,#ffffff33,transparent);
+  animation:shine 3.5s ease-in-out infinite;
+  pointer-events:none;
+}
+.bank-card-top{
+  display:flex;justify-content:space-between;
+  color:#9ac8e8;font-size:13px;margin-bottom:18px;
+}
+.bank-card-number{
+  font-family:'Orbitron',monospace;font-size:22px;
+  letter-spacing:2px;color:#fff;text-align:center;
+  margin:16px 0;text-shadow:0 0 15px #63b8e8aa;
+  direction:ltr;font-weight:700;
+}
+.bank-card-bottom{
+  display:flex;justify-content:space-between;align-items:end;
+  color:#9ac8e8;font-size:12px;
+}
+.bank-card-bottom b{color:#fff;font-size:16px;display:block;margin-top:2px}
+.copy-card-btn{
+  background:linear-gradient(135deg,#ffc24b,#ff7900);
+  color:#1a0e00;border:0;border-radius:10px;
+  padding:9px 14px;font-size:12px;cursor:pointer;
+  font-weight:800;transition:.2s;
+}
+.copy-card-btn:hover{filter:brightness(1.1);transform:translateY(-1px)}
+
+/* ---------- Gateway Box (NEW) ---------- */
+.gateway-box{
+  margin:14px 0;padding:6px;border-radius:16px;
+  background:#0a0b10;
+  border:1px solid #2a2a33;
+  animation:float 5s ease-in-out infinite;
+}
+.gateway-box svg{display:block;border-radius:12px}
+
+/* ---------- Socials ---------- */
+.socials{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.social{
+  padding:17px;border:1px solid #66502e;border-radius:15px;
+  background:#211c16;text-align:center;cursor:pointer;
+  transition:.25s;color:#fff;
+}
+.social:hover{transform:translateY(-3px);border-color:var(--gold);background:#2a2218}
+.social span{font-size:30px;display:block;margin-bottom:6px}
+.social small{color:#aaa;display:block;margin-top:3px;font-size:11px}
+.social.tg:hover{border-color:#29b6f6;box-shadow:0 8px 25px #29b6f644}
+.social.eitaa:hover{border-color:#ff9d13;box-shadow:0 8px 25px #ff9d1344}
+
+/* ---------- Support FAB (NEW) ---------- */
+.support-fab{
+  position:fixed;bottom:22px;right:22px;z-index:45;
+  display:flex;flex-direction:column-reverse;align-items:flex-end;gap:10px;
+}
+.support-toggle{
+  width:56px;height:56px;border-radius:50%;
+  background:linear-gradient(135deg,#ffc24b,#ff7900);
+  border:0;color:#1a0e00;display:grid;place-items:center;
+  cursor:pointer;box-shadow:0 8px 24px #ff8a0055;
+  animation:pulse 2.5s infinite;
+  transition:.2s;
+}
+.support-toggle:hover{transform:scale(1.08)}
+.support-toggle svg{width:28px;height:28px}
+.support-panel{
+  display:flex;flex-direction:column;gap:10px;
+  opacity:0;pointer-events:none;transform:translateY(10px);
+  transition:.3s cubic-bezier(.2,.7,.2,1);
+}
+.support-fab.open .support-panel{opacity:1;pointer-events:auto;transform:translateY(0)}
+.support-panel a{
+  display:flex;align-items:center;gap:8px;
+  background:#1a1c22;border:1px solid #5a452b;
+  border-radius:14px;padding:10px 14px;color:#fff;
+  font-size:13px;text-decoration:none;transition:.2s;
+  min-width:130px;
+}
+.support-panel a:hover{border-color:#ff9d13;background:#25221a;transform:translateX(-3px)}
+.support-panel a svg{width:22px;height:22px;flex:none}
+.support-panel a.tg svg{color:#29b6f6}
+.support-panel a.eitaa svg{color:#ff9d13}
+
+/* ---------- Toast ---------- */
+.toast{
+  position:fixed;bottom:22px;left:50%;
+  transform:translate(-50%,20px);
+  background:#29251d;border:1px solid #9a6b27;color:#ffe0a3;
+  border-radius:12px;padding:12px 18px;z-index:90;
+  opacity:0;transition:.25s;pointer-events:none;
+  max-width:90%;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* ---------- Reveal on scroll ---------- */
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+/* ---------- Responsive ---------- */
+@media(max-width:760px){
+  .nav{height:66px}
+  .navlinks{display:none}
+  .hero-box{grid-template-columns:1fr;padding:28px 7%;text-align:center}
+  .hero-copy p{margin-left:auto;margin-right:20px}
+  .art{height:180px;grid-row:1}
+  .orb{width:160px;height:160px}
+  .crystal{width:75px;height:105px}
+  .trust{grid-template-columns:1fr 1fr;gap:9px}
+  .trust-card{padding:12px}
+  .trust-icon{width:40px;height:40px}
+  .products{grid-template-columns:1fr 1fr}
+  .categories{grid-template-columns:1fr}
+  .stats{grid-template-columns:1fr 1fr}
+  .lucky{padding:18px}
+  .section-head h2{font-size:21px}
+  .bank-card-number{font-size:17px;letter-spacing:1px}
+}
+@media(max-width:420px){
+  .products{grid-template-columns:1fr 1fr;gap:9px}
+  .product{padding:14px}
+  .product h3{font-size:14px}
+  .price{font-size:14px}
+  .hero h1{font-size:30px}
+  .trust-card b{font-size:12px}
+  .brand{font-size:18px}
+  .support-fab{bottom:16px;right:16px}
+  .support-toggle{width:50px;height:50px}
+}
 </style>
 </head>
 <body>
 <div class="topline"></div>
-<header><div class="wrap nav">
-<a class="brand" href="#"><span class="brandmark">◆</span> HEIXA GEM</a>
-<nav class="navlinks"><a href="#home">خانه</a><a href="#services">خدمات</a><a href="#products">خرید جم</a><a href="#lucky">شانس روزانه</a><a href="#support">پشتیبانی</a></nav>
-<div class="navactions"><button class="iconbtn" aria-label="سبد خرید" onclick="openCart()">🛒<span class="cart-count" id="cartCount">0</span></button><button class="iconbtn" aria-label="حساب کاربری" onclick="toast('ورود کاربران در نسخه بعدی فعال می‌شود')">♙</button></div>
-</div></header>
-<main class="wrap">
-<section class="hero" id="home"><div class="hero-box">
-<div class="hero-copy"><div class="eyebrow">✦ فروشگاه تخصصی بازی‌های آنلاین ✦</div><h1>قدرتت رو<br><span>با HEIXA GEM</span> بیشتر کن!</h1><p>خرید جم فری فایر با تجربه‌ای سریع، ساده و مطمئن. بسته موردنظرت رو انتخاب کن و سفارش خودت رو ثبت کن.</p><a class="primary" href="#products">مشاهده بسته‌های جم ←</a></div>
-<div class="art" aria-hidden="true"><div class="orb"></div><div class="crystal"></div><span class="hero-spark s1">✦</span><span class="hero-spark s2">✧</span><span class="hero-spark s3">✦</span></div>
-</div></section>
-<section class="trust" id="services">
-<div class="trust-card"><div class="trust-icon">⬡</div><div><b>پرداخت امن</b><small>ثبت سفارش با جزئیات</small></div></div>
-<div class="trust-card"><div class="trust-icon">ϟ</div><div><b>تحویل سریع</b><small>پیگیری سفارش آسان</small></div></div>
-<div class="trust-card"><div class="trust-icon">♙</div><div><b>اعتماد مشتری</b><small>پاسخ‌گویی شفاف</small></div></div>
-<div class="trust-card"><div class="trust-icon">☏</div><div><b>پشتیبانی ۲۴/۷</b><small>همراه شما در خرید</small></div></div>
-</section>
-<div class="ticker"><span>🎮 گیفت کارت</span><span>💎 الماس بازی</span><span>🔥 جم فری فایر</span><span>⚡ سفارش آسان</span></div>
-<section class="section"><div class="section-head"><div><h2>دسته‌بندی محصولات</h2><p>محصول موردنظرت رو انتخاب کن</p></div><span class="tag">HEIXA STORE</span></div>
-<div class="categories"><a class="category" href="#products"><span class="cat-icon">💎</span><span><b>الماس فری فایر</b><small>بسته‌های متنوع جم</small></span></a><a class="category" href="#products"><span class="cat-icon">🎁</span><span><b>پیشنهادهای ویژه</b><small>پکیج‌های منتخب</small></span></a><a class="category" href="#support"><span class="cat-icon">🎧</span><span><b>راهنمای خرید</b><small>پاسخ به پرسش‌ها</small></span></a></div>
-</section>
-<section class="section" id="products"><div class="section-head"><div><h2>💎 بسته‌های جم فری فایر</h2><p>بسته دلخواهت رو به سبد خرید اضافه کن</p></div><span class="tag">محصولات محبوب</span></div><div class="products" id="productList"></div></section>
-<section class="lucky" id="lucky"><div><h3>🎁 جعبه شانس روزانه</h3><p>هر روز برای دیدن پیشنهادهای ویژه به فروشگاه سر بزن.</p></div><div style="display:flex;align-items:center;gap:18px"><span class="gift">🎁</span><button class="primary" onclick="toast('به‌زودی فعال می‌شود')">باز کن ←</button></div></section>
-<section class="stats"><div class="stat"><strong>۲۴/۷</strong><span>پشتیبانی آنلاین</span></div><div class="stat"><strong>۱۰۰٪</strong><span>توجه به رضایت مشتری</span></div><div class="stat"><strong>HEIXA</strong><span>تجربه خرید گیمینگ</span></div></section>
-<section class="section" id="support"><div class="section-head"><div><h2>پشتیبانی HEIXA GEM</h2><p>برای راهنمایی سفارش با ما در ارتباط باش</p></div></div><div class="trust-card" style="justify-content:space-between;flex-wrap:wrap"><div><b>نیاز به راهنمایی داری؟</b><small>راه‌های ارتباطی پس از وارد کردن آیدی‌ها فعال می‌شوند.</small></div><div style="display:flex;gap:8px"><a class="outline" href="#" onclick="toast('آیدی ایتا هنوز تنظیم نشده');return false">ایتا</a><a class="outline" href="#" onclick="toast('آیدی تلگرام هنوز تنظیم نشده');return false">تلگرام</a></div></div></section>
-</main>
-<footer><div class="wrap foot"><div><b>◆ HEIXA GEM</b><p>فروشگاه تخصصی جم فری فایر</p></div><div>© ۲۰۲۶ HEIXA GEM — تمامی حقوق محفوظ است.</div></div></footer>
 
-<div class="overlay" id="cartOverlay" onclick="if(event.target===this)closeCart()"><aside class="drawer"><div class="drawer-head"><h2>🛒 سبد خرید</h2><button class="close" onclick="closeCart()">×</button></div><div id="cartItems"></div><div id="cartBottom"></div></aside></div>
-<div class="modal" id="checkoutModal"><div class="checkout">
-<div style="display:flex;justify-content:space-between;align-items:center"><h2 id="checkoutTitle">تکمیل سفارش</h2><button class="close" onclick="closeCheckout()">×</button></div>
-<div class="steps"><i class="step done"></i><i class="step"></i><i class="step"></i></div>
-<div id="checkoutContent"></div>
-<div class="checkout-actions"><button class="outline" id="backBtn" onclick="prevStep()" style="display:none">مرحله قبل</button><button class="primary" id="nextBtn" onclick="nextStep()">مرحله بعد</button></div>
-</div></div>
+<header id="siteHeader">
+<div class="wrap nav">
+  <a class="brand" href="#"><span class="brandmark">◆</span> HEIXA GEM</a>
+  <nav class="navlinks">
+    <a href="#home">خانه</a>
+    <a href="#services">خدمات</a>
+    <a href="#products">خرید جم</a>
+    <a href="#lucky">شانس روزانه</a>
+    <a href="#support">پشتیبانی</a>
+  </nav>
+  <div class="navactions">
+    <button class="iconbtn" aria-label="سبد خرید" onclick="openCart()">🛒<span class="cart-count" id="cartCount">0</span></button>
+    <button class="iconbtn" aria-label="حساب کاربری" onclick="toast('ورود کاربران در نسخه بعدی فعال می‌شود')">♙</button>
+  </div>
+</div>
+</header>
+
+<main class="wrap">
+
+<!-- HERO -->
+<section class="hero" id="home">
+<div class="hero-box">
+  <div class="hero-copy">
+    <div class="eyebrow">✦ فروشگاه تخصصی بازی‌های آنلاین ✦</div>
+    <h1>قدرتت رو<br><span>با HEIXA GEM</span> بیشتر کن!</h1>
+    <p>خرید جم فری فایر با تجربه‌ای سریع، ساده و مطمئن. بسته موردنظرت رو انتخاب کن و سفارش خودت رو ثبت کن.</p>
+    <a class="primary" href="#products">مشاهده بسته‌های جم ←</a>
+  </div>
+  <div class="art" aria-hidden="true">
+    <div class="orb"></div>
+    <div class="crystal"></div>
+    <span class="hero-spark s1">✦</span>
+    <span class="hero-spark s2">✧</span>
+    <span class="hero-spark s3">✦</span>
+  </div>
+</div>
+</section>
+
+<!-- TRUST -->
+<section class="trust reveal" id="services">
+  <div class="trust-card"><div class="trust-icon">⬡</div><div><b>پرداخت امن</b><small>ثبت سفارش با جزئیات</small></div></div>
+  <div class="trust-card"><div class="trust-icon">ϟ</div><div><b>تحویل سریع</b><small>پیگیری سفارش آسان</small></div></div>
+  <div class="trust-card"><div class="trust-icon">♙</div><div><b>اعتماد مشتری</b><small>پاسخ‌گویی شفاف</small></div></div>
+  <div class="trust-card"><div class="trust-icon">☏</div><div><b>پشتیبانی ۲۴/۷</b><small>همراه شما در خرید</small></div></div>
+</section>
+
+<div class="ticker reveal">
+  <span>🎮 گیفت کارت</span><span>💎 الماس بازی</span><span>🔥 جم فری فایر</span><span>⚡ سفارش آسان</span>
+</div>
+
+<!-- CATEGORIES -->
+<section class="section reveal">
+  <div class="section-head">
+    <div><h2>دسته‌بندی محصولات</h2><p>محصول موردنظرت رو انتخاب کن</p></div>
+    <span class="tag">HEIXA STORE</span>
+  </div>
+  <div class="categories">
+    <a class="category" href="#products"><span class="cat-icon">💎</span><span><b>الماس فری فایر</b><small>بسته‌های متنوع جم</small></span></a>
+    <a class="category" href="#products"><span class="cat-icon">🎁</span><span><b>پیشنهادهای ویژه</b><small>پکیج‌های منتخب</small></span></a>
+    <a class="category" href="#support"><span class="cat-icon">🎧</span><span><b>راهنمای خرید</b><small>پاسخ به پرسش‌ها</small></span></a>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section class="section" id="products">
+  <div class="section-head">
+    <div><h2>💎 بسته‌های جم فری فایر</h2><p>بسته دلخواهت رو به سبد خرید اضافه کن</p></div>
+    <span class="tag">محصولات محبوب</span>
+  </div>
+  <div class="products" id="productList"></div>
+</section>
+
+<!-- LUCKY -->
+<section class="lucky reveal" id="lucky">
+  <div>
+    <h3>🎁 جعبه شانس روزانه</h3>
+    <p>هر روز برای دیدن پیشنهادهای ویژه به فروشگاه سر بزن.</p>
+  </div>
+  <div style="display:flex;align-items:center;gap:18px">
+    <span class="gift">🎁</span>
+    <button class="primary" onclick="toast('به‌زودی فعال می‌شود')">باز کن ←</button>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="stats reveal">
+  <div class="stat"><strong>۲۴/۷</strong><span>پشتیبانی آنلاین</span></div>
+  <div class="stat"><strong>۱۰۰٪</strong><span>توجه به رضایت مشتری</span></div>
+  <div class="stat"><strong>HEIXA</strong><span>تجربه خرید گیمینگ</span></div>
+</section>
+
+<!-- SUPPORT -->
+<section class="section reveal" id="support">
+  <div class="section-head">
+    <div><h2>پشتیبانی HEIXA GEM</h2><p>برای راهنمایی سفارش با ما در ارتباط باش</p></div>
+  </div>
+  <div class="trust-card" style="justify-content:space-between;flex-wrap:wrap">
+    <div>
+      <b>نیاز به راهنمایی داری؟</b>
+      <small>از طریق ایتا یا تلگرام با ما در تماس باش: @owner_hx_gem</small>
+    </div>
+    <div style="display:flex;gap:8px">
+      <a class="outline" href="https://eitaa.com/owner_hx_gem" target="_blank" rel="noopener">ایتا</a>
+      <a class="outline" href="https://t.me/owner_hx_gem" target="_blank" rel="noopener">تلگرام</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+<div class="wrap foot">
+  <div><b>◆ HEIXA GEM</b><p>فروشگاه تخصصی جم فری فایر</p></div>
+  <div>© ۲۰۲۶ HEIXA GEM — تمامی حقوق محفوظ است.</div>
+</div>
+</footer>
+
+<!-- CART DRAWER -->
+<div class="overlay" id="cartOverlay" onclick="if(event.target===this)closeCart()">
+  <aside class="drawer">
+    <div class="drawer-head">
+      <h2>🛒 سبد خرید</h2>
+      <button class="close" onclick="closeCart()">×</button>
+    </div>
+    <div id="cartItems"></div>
+    <div id="cartBottom"></div>
+  </aside>
+</div>
+
+<!-- CHECKOUT MODAL -->
+<div class="modal" id="checkoutModal">
+  <div class="checkout">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <h2 id="checkoutTitle">تکمیل سفارش</h2>
+      <button class="close" onclick="closeCheckout()">×</button>
+    </div>
+    <div class="steps">
+      <i class="step done"></i><i class="step"></i><i class="step"></i>
+    </div>
+    <div id="checkoutContent"></div>
+    <div class="checkout-actions">
+      <button class="outline" id="backBtn" onclick="prevStep()" style="display:none">مرحله قبل</button>
+      <button class="primary" id="nextBtn" onclick="nextStep()">مرحله بعد ←</button>
+    </div>
+  </div>
+</div>
+
+<!-- SUPPORT FAB -->
+<div class="support-fab" id="supportFab">
+  <button class="support-toggle" onclick="toggleSupport()" aria-label="پشتیبانی">
+    <svg viewBox="0 0 24 24" fill="currentColor">
+      <path d="M12 1a9 9 0 0 0-9 9v7c0 1.66 1.34 3 3 3h3v-8H5v-2c0-3.87 3.13-7 7-7s7 3.13 7 7v2h-4v8h3c1.66 0 3-1.34 3-3v-7a9 9 0 0 0-9-9z"/>
+    </svg>
+  </button>
+  <div class="support-panel">
+    <a class="tg" href="https://t.me/owner_hx_gem" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="currentColor">
+        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69.01-.03.01-.14-.07-.2-.08-.06-.19-.04-.27-.02-.12.02-1.96 1.25-5.54 3.69-.52.36-1 .53-1.42.52-.47-.01-1.37-.26-2.03-.48-.82-.27-1.47-.42-1.42-.88.03-.24.34-.49.94-.75 3.67-1.6 6.11-2.65 7.33-3.16 3.51-1.46 4.24-1.71 4.72-1.72.1 0 .34.03.49.15.13.1.16.24.18.34.02.11.02.34.01.46z"/>
+      </svg>
+      <span>تلگرام</span>
+    </a>
+    <a class="eitaa" href="https://eitaa.com/owner_hx_gem" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="currentColor">
+        <path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-3 11H7v-2h10v2zm0-3H7V8h10v2z"/>
+      </svg>
+      <span>ایتا</span>
+    </a>
+  </div>
+</div>
+
 <div class="toast" id="toast"></div>
+
 <script>
-/* قیمت‌ها و شناسه‌های پشتیبانی را قبل از انتشار ویرایش کنید. */
-const CONFIG={
-  eitaa:'YOUR_EITAA_ID',
-  rubika:'YOUR_RUBIKA_ID',
-  cardNumber:'شماره کارت فروشنده را وارد کنید',
-  cardHolder:'نام صاحب کارت',
-  // قیمت‌ها نمونه‌اند؛ با قیمت واقعی فروشگاه جایگزین شوند.
-  products:[
-    {name:'۱۰۰ الماس',diamonds:100,price:59000},
-    {name:'۲۱۰ الماس',diamonds:210,price:115000},
-    {name:'۳۱۰ الماس',diamonds:310,price:169000},
-    {name:'۵۳۰ الماس',diamonds:530,price:279000},
-    {name:'۱۰۶۰ الماس',diamonds:1060,price:549000},
-    {name:'۲۱۸۰ الماس',diamonds:2180,price:1099000}
+/* ---------- CONFIG ---------- */
+/* شناسه‌های پشتیبانی و شماره کارت را می‌توانید اینجا تغییر دهید */
+const CONFIG = {
+  telegram: 'owner_hx_gem',
+  eitaa: 'owner_hx_gem',
+  cardNumber: '6219861959430975',
+  cardHolder: 'فخری',
+  products: [
+    {name:'۱۰۰ الماس', diamonds:100, price:59000},
+    {name:'۲۱۰ الماس', diamonds:210, price:115000},
+    {name:'۳۱۰ الماس', diamonds:310, price:169000},
+    {name:'۵۳۰ الماس', diamonds:530, price:279000},
+    {name:'۱۰۶۰ الماس', diamonds:1060, price:549000},
+    {name:'۲۱۸۰ الماس', diamonds:2180, price:1099000}
   ]
 };
-let cart=JSON.parse(localStorage.getItem('heixa_cart')||'[]'),step=1,orderData={},receiptFile=null;
-const money=n=>new Intl.NumberFormat('fa-IR').format(n)+' تومان';
-function save(){localStorage.setItem('heixa_cart',JSON.stringify(cart));document.getElementById('cartCount').textContent=cart.reduce((s,x)=>s+x.qty,0)}
-function renderProducts(){document.getElementById('productList').innerHTML=CONFIG.products.map((p,i)=>`<article class="product"><div class="gem">💎</div><h3>${p.name}</h3><small>شارژ جم فری فایر</small><div class="price">${money(p.price)}</div><button onclick="addCart(${i})">افزودن به سبد خرید</button></article>`).join('')}
-function addCart(i){let item=cart.find(x=>x.id===i);if(item)item.qty++;else cart.push({id:i,qty:1});save();toast('به سبد خرید اضافه شد');renderCart()}
-function total(){return cart.reduce((s,x)=>s+CONFIG.products[x.id].price*x.qty,0)}
-function renderCart(){let el=document.getElementById('cartItems'),bottom=document.getElementById('cartBottom');if(!cart.length){el.innerHTML='<div class="empty">🛒<h3>سبد خریدت خالیه</h3><p>از بسته‌های جم، محصول دلخواهت رو انتخاب کن.</p><button class="primary" onclick="closeCart();document.getElementById(\\'products\\').scrollIntoView()">مشاهده محصولات</button></div>';bottom.innerHTML='';return}
-el.innerHTML=cart.map(x=>{let p=CONFIG.products[x.id];return `<div class="cart-row"><div><b>${p.name}</b><small>${money(p.price)} · جمع ${money(p.price*x.qty)}</small></div><div class="qty"><button onclick="changeQty(${x.id},-1)">−</button><b>${x.qty}</b><button onclick="changeQty(${x.id},1)">+</button></div></div>`}).join('');
-bottom.innerHTML=`<div class="summary-line"><b>مبلغ کل</b><b style="color:var(--gold2)">${money(total())}</b></div><button class="primary" style="width:100%;margin-top:16px" onclick="startCheckout()">مرحله بعد ←</button><p class="muted">قیمت‌ها در این نسخه نمونه هستند و باید پیش از فروش واقعی بررسی شوند.</p>`}
-function changeQty(id,d){let x=cart.find(x=>x.id===id);if(x){x.qty+=d;if(x.qty<=0)cart=cart.filter(y=>y.id!==id)}save();renderCart()}
-function openCart(){renderCart();document.getElementById('cartOverlay').classList.add('show')}function closeCart(){document.getElementById('cartOverlay').classList.remove('show')}
-function toast(t){let e=document.getElementById('toast');e.textContent=t;e.classList.add('show');setTimeout(()=>e.classList.remove('show'),2400)}
-function startCheckout(){if(!cart.length)return;closeCart();step=1;orderData={};receiptFile=null;renderStep();document.getElementById('checkoutModal').classList.add('show')}
-function closeCheckout(){document.getElementById('checkoutModal').classList.remove('show')}
-function renderStep(){document.querySelectorAll('.step').forEach((e,i)=>e.classList.toggle('done',i<step));document.getElementById('backBtn').style.display=step===1?'none':'block';document.getElementById('nextBtn').textContent=step===3?'انتخاب پیام‌رسان و ثبت نهایی':'مرحله بعد ←';let c=document.getElementById('checkoutContent');
-if(step===1){c.innerHTML=`<p class="muted">راه ارتباطی و مشخصات اکانت فری فایرت رو وارد کن.</p><div class="field"><label>روش دریافت پیام‌های سفارش</label><div class="choice"><label><input type="radio" name="contactType" value="شماره موبایل" checked> شماره موبایل</label><label><input type="radio" name="contactType" value="جیمیل"> جیمیل</label></div></div><div class="field"><label id="contactLabel">شماره موبایل</label><input id="contact" placeholder="شماره یا آدرس جیمیل" autocomplete="email"></div><div class="field"><label>آیدی اکانت فری فایر (UID)</label><input id="uid" placeholder="شناسه عددی اکانت"></div><div class="field"><label>نام داخل بازی</label><input id="gameName" placeholder="نام اکانت فری فایر"></div>`;c.querySelectorAll('[name=contactType]').forEach(r=>r.onchange=()=>document.getElementById('contactLabel').textContent=r.value)}
-if(step===2){c.innerHTML=`<p class="muted">روش پرداخت رو انتخاب کن و رسید رو بارگذاری کن.</p><div class="notice">این بخش در نسخه آزمایشی است. اطلاعات کارت و درگاه واقعی هنوز به فروشنده متصل نشده‌اند.</div><div class="summary-line"><span>مبلغ قابل پرداخت</span><b style="color:var(--gold2)">${money(total())}</b></div><div class="field"><label>روش پرداخت</label><div class="choice"><label><input type="radio" name="pay" value="کارت به کارت" checked> کارت به کارت</label><label><input type="radio" name="pay" value="درگاه پرداخت"> درگاه پرداخت</label></div></div><div class="field"><label>شماره کارت مقصد</label><input readonly value="${CONFIG.cardNumber}"></div><div class="field"><label>به نام</label><input readonly value="${CONFIG.cardHolder}"></div><div class="field"><label>تصویر رسید پرداخت</label><label class="upload" style="display:block;cursor:pointer">📎 انتخاب تصویر رسید<input id="receipt" type="file" accept="image/*" style="display:none"></label><div id="fileName" class="muted">${receiptFile?'رسید انتخاب شده: '+receiptFile.name:'هنوز فایلی انتخاب نشده'}</div></div>`;c.querySelector('#receipt').onchange=e=>{receiptFile=e.target.files[0]||null;document.getElementById('fileName').textContent=receiptFile?receiptFile.name:'هنوز فایلی انتخاب نشده'}}
-if(step===3){c.innerHTML=`<p class="muted">خلاصه سفارش رو بررسی کن و پیام‌رسان موردنظرت رو انتخاب کن.</p><div class="summary-line"><span>راه ارتباطی</span><b>${safe(orderData.contactType)}: ${safe(orderData.contact)}</b></div><div class="summary-line"><span>UID بازی</span><b>${safe(orderData.uid)}</b></div><div class="summary-line"><span>نام بازی</span><b>${safe(orderData.gameName)}</b></div><div class="summary-line"><span>مبلغ</span><b>${money(total())}</b></div><div class="notice" style="margin:14px 0">با انتخاب پیام‌رسان، متن سفارش آماده می‌شود. به‌دلیل محدودیت مرورگر، تصویر رسید معمولاً باید خودتان در پیام‌رسان پیوست شود؛ سایت نمی‌تواند بی‌اجازه آن را خودکار ارسال کند.</div><div class="socials"><button class="social" onclick="sendOrder('eitaa')"><span>✉️</span><b>ایتا</b><small>باز کردن ایتا</small></button><button class="social" onclick="sendOrder('rubika')"><span>💬</span><b>روبیکا</b><small>باز کردن روبیکا</small></button></div><p class="muted">سفارش تا زمان ارسال پیام و تأیید مدیر، ثبت قطعی و پرداخت‌شده محسوب نمی‌شود.</p>`}
+
+/* ---------- STATE ---------- */
+let cart = JSON.parse(localStorage.getItem('heixa_cart') || '[]');
+let step = 1;
+let orderData = {};
+let receiptFile = null;
+
+/* ---------- HELPERS ---------- */
+const money = n => new Intl.NumberFormat('fa-IR').format(n) + ' تومان';
+function safe(v){
+  return String(v || '').replace(/[&<>"']/g, c => (
+    {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]
+  ));
 }
-function safe(v){return String(v||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function nextStep(){if(step===1){let type=document.querySelector('[name=contactType]:checked').value,contact=document.getElementById('contact').value.trim(),uid=document.getElementById('uid').value.trim(),gameName=document.getElementById('gameName').value.trim();if(!contact||!uid||!gameName){toast('لطفاً همه مشخصات را کامل کن');return}if(type==='جیمیل'&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact)){toast('آدرس جیمیل معتبر وارد کن');return}orderData={contactType:type,contact,uid,gameName};step=2;renderStep();return}
-if(step===2){if(!receiptFile){toast('لطفاً تصویر رسید را انتخاب کن');return}orderData.payment=document.querySelector('[name=pay]:checked').value;step=3;renderStep();return}}
-function prevStep(){if(step>1){step--;renderStep()}}
-function sendOrder(platform){let lines=['سفارش جدید HEIXA GEM','--------------------',...cart.map(x=>{let p=CONFIG.products[x.id];return `${p.name} × ${x.qty} = ${money(p.price*x.qty)}`}),`مبلغ کل: ${money(total())}`,`روش ارتباطی: ${orderData.contactType}`,`اطلاعات تماس: ${orderData.contact}`,`Free Fire UID: ${orderData.uid}`,`نام داخل بازی: ${orderData.gameName}`,`روش پرداخت: ${orderData.payment||'ثبت نشده'}`,'تصویر رسید را به این پیام پیوست می‌کنم.'];let msg=encodeURIComponent(lines.join('\\n'));let id=platform==='eitaa'?CONFIG.eitaa:CONFIG.rubika;let url=platform==='eitaa'?`https://eitaa.com/${encodeURIComponent(id)}`:`https://rubika.ir/${encodeURIComponent(id)}`;if(id.startsWith('YOUR_')){toast('آیدی مدیر هنوز در تنظیمات کد وارد نشده؛ متن سفارش آماده شد.');navigator.clipboard?.writeText(decodeURIComponent(msg));return}let w=window.open(url,'_blank');navigator.clipboard?.writeText(decodeURIComponent(msg)).then(()=>toast('متن سفارش کپی شد؛ آن را در پیام‌رسان جای‌گذاری و رسید را پیوست کن.')).catch(()=>toast('پیام‌رسان باز شد؛ متن سفارش را از خلاصه کپی کن.'));closeCheckout();}
-// Support links can be configured in CONFIG; cart persists on this device.
-renderProducts();save();
+function copyText(text){
+  if (navigator.clipboard && window.isSecureContext) {
+    return navigator.clipboard.writeText(text).catch(() => fallbackCopy(text));
+  }
+  return Promise.resolve(fallbackCopy(text));
+}
+function fallbackCopy(text){
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  ta.style.position = 'fixed';
+  ta.style.opacity = '0';
+  document.body.appendChild(ta);
+  ta.select();
+  try { document.execCommand('copy'); } catch(e){}
+  document.body.removeChild(ta);
+}
+
+/* ---------- CART ---------- */
+function save(){
+  localStorage.setItem('heixa_cart', JSON.stringify(cart));
+  document.getElementById('cartCount').textContent = cart.reduce((s,x) => s + x.qty, 0);
+}
+function total(){
+  return cart.reduce((s,x) => s + CONFIG.products[x.id].price * x.qty, 0);
+}
+function addCart(i){
+  const item = cart.find(x => x.id === i);
+  if (item) item.qty++;
+  else cart.push({id:i, qty:1});
+  save();
+  toast('✨ به سبد خرید اضافه شد');
+  renderCart();
+}
+function changeQty(id, d){
+  const x = cart.find(x => x.id === id);
+  if (!x) return;
+  x.qty += d;
+  if (x.qty <= 0) cart = cart.filter(y => y.id !== id);
+  save();
+  renderCart();
+}
+function goProducts(){
+  closeCart();
+  document.getElementById('products').scrollIntoView({behavior:'smooth'});
+}
+
+/* ---------- RENDER PRODUCTS ---------- */
+function renderProducts(){
+  document.getElementById('productList').innerHTML = CONFIG.products.map((p, i) => `
+    <article class="product reveal" style="transition-delay:${i * 0.06}s">
+      <div class="gem">💎</div>
+      <h3>${p.name}</h3>
+      <small>شارژ جم فری فایر</small>
+      <div class="price">${money(p.price)}</div>
+      <button onclick="addCart(${i})">افزودن به سبد خرید</button>
+    </article>
+  `).join('');
+  observeReveals();
+}
+
+/* ---------- RENDER CART ---------- */
+function renderCart(){
+  const el = document.getElementById('cartItems');
+  const bottom = document.getElementById('cartBottom');
+  if (!cart.length){
+    el.innerHTML = `
+      <div class="empty">
+        🛒
+        <h3>سبد خریدت خالیه</h3>
+        <p>از بسته‌های جم، محصول دلخواهت رو انتخاب کن.</p>
+        <button class="primary" onclick="goProducts()">مشاهده محصولات</button>
+      </div>`;
+    bottom.innerHTML = '';
+    return;
+  }
+  el.innerHTML = cart.map(x => {
+    const p = CONFIG.products[x.id];
+    return `
+      <div class="cart-row">
+        <div>
+          <b>${p.name}</b>
+          <small>${money(p.price)} · جمع ${money(p.price * x.qty)}</small>
+        </div>
+        <div class="qty">
+          <button onclick="changeQty(${x.id}, -1)">−</button>
+          <b>${x.qty}</b>
+          <button onclick="changeQty(${x.id}, 1)">+</button>
+        </div>
+      </div>`;
+  }).join('');
+  bottom.innerHTML = `
+    <div class="summary-line"><b>مبلغ کل</b><b style="color:var(--gold2)">${money(total())}</b></div>
+    <button class="primary" style="width:100%;margin-top:16px" onclick="startCheckout()">مرحله بعد ←</button>
+    <p class="muted">قیمت‌ها در این نسخه نمونه هستند و باید پیش از فروش واقعی بررسی شوند.</p>
+  `;
+}
+
+/* ---------- CART DRAWER ---------- */
+function openCart(){
+  renderCart();
+  document.getElementById('cartOverlay').classList.add('show');
+}
+function closeCart(){
+  document.getElementById('cartOverlay').classList.remove('show');
+}
+
+/* ---------- TOAST ---------- */
+function toast(t){
+  const e = document.getElementById('toast');
+  e.textContent = t;
+  e.classList.add('show');
+  clearTimeout(window._toastT);
+  window._toastT = setTimeout(() => e.classList.remove('show'), 2600);
+}
+
+/* ---------- CHECKOUT ---------- */
+function startCheckout(){
+  if (!cart.length) return;
+  closeCart();
+  step = 1;
+  orderData = {};
+  receiptFile = null;
+  renderStep();
+  document.getElementById('checkoutModal').classList.add('show');
+}
+function closeCheckout(){
+  document.getElementById('checkoutModal').classList.remove('show');
+}
+function prevStep(){
+  if (step > 1){ step--; renderStep(); }
+}
+
+function renderStep(){
+  document.querySelectorAll('.step').forEach((e,i) => e.classList.toggle('done', i < step));
+  document.getElementById('backBtn').style.display = step === 1 ? 'none' : 'block';
+
+  const nextBtn = document.getElementById('nextBtn');
+  if (step === 3) nextBtn.textContent = 'انتخاب پیام‌رسان و ثبت نهایی';
+  else if (step === 2) nextBtn.textContent = 'پرداخت کردم ← مرحله بعد';
+  else nextBtn.textContent = 'مرحله بعد ←';
+
+  const c = document.getElementById('checkoutContent');
+
+  /* --- STEP 1: مشخصات --- */
+  if (step === 1){
+    c.innerHTML = `
+      <p class="muted">راه ارتباطی و مشخصات اکانت فری فایرت رو وارد کن.</p>
+      <div class="field">
+        <label>روش دریافت پیام‌های سفارش</label>
+        <div class="choice">
+          <label><input type="radio" name="contactType" value="شماره موبایل" checked> شماره موبایل</label>
+          <label><input type="radio" name="contactType" value="جیمیل"> جیمیل</label>
+        </div>
+      </div>
+      <div class="field">
+        <label id="contactLabel">شماره موبایل</label>
+        <input id="contact" placeholder="شماره یا آدرس جیمیل" autocomplete="email">
+      </div>
+      <div class="field">
+        <label>آیدی اکانت فری فایر (UID)</label>
+        <input id="uid" placeholder="شناسه عددی اکانت">
+      </div>
+      <div class="field">
+        <label>نام داخل بازی</label>
+        <input id="gameName" placeholder="نام اکانت فری فایر">
+      </div>
+    `;
+    c.querySelectorAll('[name=contactType]').forEach(r => {
+      r.onchange = () => {
+        document.getElementById('contactLabel').textContent = r.value;
+      };
+    });
+  }
+
+  /* --- STEP 2: کارت به کارت --- */
+  if (step === 2){
+    c.innerHTML = `
+      <p class="muted">مبلغ رو به شماره کارت زیر واریز کن، تصویر رسید رو بارگذاری کن و روی «پرداخت کردم» بزن.</p>
+      <div class="summary-line">
+        <span>مبلغ قابل پرداخت</span>
+        <b style="color:var(--gold2);font-size:16px">${money(total())}</b>
+      </div>
+
+      <div class="bank-card">
+        <div class="bank-card-shine"></div>
+        <div class="bank-card-top">
+          <span>💳 کارت به کارت</span>
+          <span>بانک سامان</span>
+        </div>
+        <div class="bank-card-number" id="cardNum">6219 8619 5943 0975</div>
+        <div class="bank-card-bottom">
+          <div>
+            <small>به نام</small>
+            <b>${CONFIG.cardHolder}</b>
+          </div>
+          <button class="copy-card-btn" onclick="copyCardNumber()">📋 کپی شماره کارت</button>
+        </div>
+      </div>
+
+      <div class="gateway-box">
+        <svg viewBox="0 0 320 80" width="100%" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="gwg" x1="0" x2="1">
+              <stop offset="0" stop-color="#ffb83e"/>
+              <stop offset="1" stop-color="#e87500"/>
+            </linearGradient>
+          </defs>
+          <rect x="2" y="2" width="316" height="76" rx="14" fill="#0e0f14" stroke="#5a452b" stroke-width="1.5"/>
+          <circle cx="36" cy="40" r="22" fill="url(#gwg)"/>
+          <text x="36" y="47" font-size="20" text-anchor="middle" fill="#1a0e00" font-weight="900">✓</text>
+          <text x="180" y="34" font-size="14" font-weight="800" fill="#ffc45c" text-anchor="middle" font-family="Vazirmatn">درگاه پرداخت امن</text>
+          <text x="180" y="56" font-size="10" fill="#9a9a9a" text-anchor="middle" font-family="Vazirmatn">🔒 اطلاعات بانکی شما محفوظ است</text>
+        </svg>
+      </div>
+
+      <div class="field">
+        <label>تصویر رسید پرداخت</label>
+        <label class="upload" style="display:block;cursor:pointer">
+          📎 انتخاب تصویر رسید
+          <input id="receipt" type="file" accept="image/*" style="display:none">
+        </label>
+        <div id="fileName" class="muted">${receiptFile ? 'رسید انتخاب شده: ' + receiptFile.name : 'هنوز فایلی انتخاب نشده'}</div>
+      </div>
+    `;
+    c.querySelector('#receipt').onchange = e => {
+      receiptFile = e.target.files[0] || null;
+      document.getElementById('fileName').textContent = receiptFile
+        ? 'رسید انتخاب شده: ' + receiptFile.name
+        : 'هنوز فایلی انتخاب نشده';
+    };
+  }
+
+  /* --- STEP 3: انتخاب پیام‌رسان --- */
+  if (step === 3){
+    c.innerHTML = `
+      <p class="muted">خلاصه سفارش رو ببین و پیام‌رسان موردنظرت رو انتخاب کن. با انتخاب هر کدوم، متن سفارش آماده و کپی می‌شه و پیام‌رسان باز می‌شه.</p>
+      <div class="summary-line"><span>راه ارتباطی</span><b>${safe(orderData.contactType)}: ${safe(orderData.contact)}</b></div>
+      <div class="summary-line"><span>UID بازی</span><b>${safe(orderData.uid)}</b></div>
+      <div class="summary-line"><span>نام بازی</span><b>${safe(orderData.gameName)}</b></div>
+      <div class="summary-line"><span>مبلغ</span><b style="color:var(--gold2)">${money(total())}</b></div>
+      <div class="notice" style="margin:14px 0">
+        ⚠️ با انتخاب پیام‌رسان، متن سفارش به صورت خودکار کپی می‌شه و صفحه پیام‌رسان باز می‌شه.
+        <br>کافیه متن رو <b>پیست</b> کنی، دکمه <b>ارسال</b> رو بزنی و <b>تصویر رسید</b> رو هم پیوست کنی.
+      </div>
+      <div class="socials">
+        <button class="social tg" onclick="sendOrder('telegram')">
+          <span>✈️</span>
+          <b>تلگرام</b>
+          <small>@${CONFIG.telegram}</small>
+        </button>
+        <button class="social eitaa" onclick="sendOrder('eitaa')">
+          <span>✉️</span>
+          <b>ایتا</b>
+          <small>@${CONFIG.eitaa}</small>
+        </button>
+      </div>
+      <p class="muted">سفارش تا زمان ارسال پیام و تأیید مدیر، ثبت قطعی و پرداخت‌شده محسوب نمی‌شود.</p>
+    `;
+  }
+}
+
+function nextStep(){
+  /* STEP 1 → 2 */
+  if (step === 1){
+    const type = document.querySelector('[name=contactType]:checked').value;
+    const contact = document.getElementById('contact').value.trim();
+    const uid = document.getElementById('uid').value.trim();
+    const gameName = document.getElementById('gameName').value.trim();
+    if (!contact || !uid || !gameName){
+      toast('لطفاً همه مشخصات را کامل کن');
+      return;
+    }
+    if (type === 'جیمیل' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact)){
+      toast('آدرس جیمیل معتبر وارد کن');
+      return;
+    }
+    orderData = {contactType: type, contact, uid, gameName};
+    step = 2;
+    renderStep();
+    return;
+  }
+
+  /* STEP 2 → 3 */
+  if (step === 2){
+    if (!receiptFile){
+      toast('لطفاً تصویر رسید را انتخاب کن');
+      return;
+    }
+    orderData.payment = document.querySelector('[name=pay]:checked')?.value
+      || 'کارت به کارت';
+    step = 3;
+    renderStep();
+    return;
+  }
+}
+
+/* ---------- COPY CARD NUMBER ---------- */
+function copyCardNumber(){
+  copyText(CONFIG.cardNumber).then(() => {
+    toast('✅ شماره کارت کپی شد: ' + CONFIG.cardNumber);
+  }).catch(() => {
+    toast('خطا در کپی — شماره: ' + CONFIG.cardNumber);
+  });
+}
+
+/* ---------- SEND ORDER ---------- */
+function sendOrder(platform){
+  const lines = [
+    '🛒 سفارش جدید HEIXA GEM',
+    '━━━━━━━━━━━━━━━━━━',
+    ...cart.map(x => {
+      const p = CONFIG.products[x.id];
+      return `💎 ${p.name} × ${x.qty} = ${money(p.price * x.qty)}`;
+    }),
+    '━━━━━━━━━━━━━━━━━━',
+    `💰 مبلغ کل: ${money(total())}`,
+    `📞 ${orderData.contactType}: ${orderData.contact}`,
+    `🎮 Free Fire UID: ${orderData.uid}`,
+    `👤 نام داخل بازی: ${orderData.gameName}`,
+    `💳 روش پرداخت: ${orderData.payment || 'ثبت نشده'}`,
+    '',
+    '📸 تصویر رسید را به این پیام پیوست می‌کنم.'
+  ];
+  const msg = lines.join('\n');
+  const id = platform === 'eitaa' ? CONFIG.eitaa : CONFIG.telegram;
+  const base = platform === 'eitaa'
+    ? 'https://eitaa.com/'
+    : 'https://t.me/';
+  const url = base + id + '?text=' + encodeURIComponent(msg);
+
+  copyText(msg);
+  window.open(url, '_blank');
+
+  toast('✅ متن سفارش کپی شد! در پیام‌رسان پیست کن و رسید رو پیوست کن.');
+  closeCheckout();
+}
+
+/* ---------- SUPPORT FAB ---------- */
+function toggleSupport(){
+  document.getElementById('supportFab').classList.toggle('open');
+}
+
+/* ---------- REVEAL ON SCROLL ---------- */
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting){
+      e.target.classList.add('visible');
+      revealObserver.unobserve(e.target);
+    }
+  });
+}, {threshold: 0.12});
+
+function observeReveals(){
+  document.querySelectorAll('.reveal:not(.visible)').forEach(el => {
+    revealObserver.observe(el);
+  });
+}
+
+/* ---------- HEADER SCROLL SHADOW ---------- */
+window.addEventListener('scroll', () => {
+  document.getElementById('siteHeader').classList.toggle('scrolled', window.scrollY > 10);
+});
+
+/* ---------- INIT ---------- */
+renderProducts();
+save();
+observeReveals();
 </script>
-</body></html>'''
+</body>
+</html>'''
+
 out = Path("/mnt/data/index.html")
 out.write_text(html, encoding="utf-8")
 print(f"Created {out} ({out.stat().st_size:,} bytes)")
