@@ -34,7 +34,6 @@ body{
   background:var(--bg);min-height:100vh;overflow-x:hidden;transition:.3s;
   perspective:1400px;
 }
-/* پس‌زمینه سه‌بعدی */
 body::before{
   content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
   background:
@@ -61,7 +60,6 @@ body::after{
 button,input,select{font:inherit}
 a{color:inherit;text-decoration:none}
 
-/* Header */
 .topline{height:4px;background:linear-gradient(90deg,#ff7a00,#ffd46a,#a855f7,#3ee0ff,#ff7a00);background-size:300%;animation:g 5s linear infinite}
 @keyframes g{50%{background-position:100% 50%}}
 header{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
@@ -77,7 +75,6 @@ header{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 9
 .badge{background:var(--gold);color:#1b1000;border-radius:20px;padding:1px 6px;font-size:10px;position:absolute;top:-5px;left:-5px;font-weight:900}
 .lang-btn{font-size:12px;font-family:Orbitron,sans-serif;letter-spacing:.5px}
 
-/* Hero */
 .hero{padding:24px 0 16px}
 .hero-box{position:relative;overflow:hidden;min-height:380px;border:1px solid rgba(255,157,19,.4);border-radius:26px;background:linear-gradient(105deg,#0b1820,#0f2a35 45%,#1f1507);box-shadow:0 18px 50px rgba(0,0,0,.55),inset 0 0 50px rgba(255,157,19,.08);display:grid;grid-template-columns:1.1fr 1fr;align-items:center;padding:32px 5%;animation:bgGlow 4s infinite;transform-style:preserve-3d}
 [data-theme="light"] .hero-box{background:linear-gradient(105deg,#e8f4ff,#d4ecff 45%,#fff3e0)}
@@ -93,20 +90,17 @@ header{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 9
 .outline{border:1px solid var(--line);border-radius:12px;padding:11px 18px;background:transparent;color:var(--gold2);cursor:pointer;font-weight:700;font-size:13px}
 .outline:hover{border-color:var(--gold)}
 
-/* Crystal */
 .art{height:280px;position:relative;display:grid;place-items:center}
 .orb{width:230px;height:230px;border-radius:50%;background:radial-gradient(circle,rgba(112,213,211,.65),rgba(28,113,128,.45) 40%,transparent 72%);animation:fl 4s infinite}
 .crystal{position:absolute;width:105px;height:145px;clip-path:polygon(50% 0,100% 28%,78% 100%,20% 90%,0 30%);background:linear-gradient(110deg,#d9ffff,#52c6d2 35%,#164c70 70%,#e4ffff);filter:drop-shadow(0 0 20px #63d8e8);transform:rotate(9deg);animation:fl 4s infinite}
 @keyframes fl{50%{transform:translateY(-14px) rotate(9deg)}}
 
-/* Section */
 .section{padding:26px 0 36px}
 .section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin-bottom:18px;flex-wrap:wrap}
 .section-head h2{font-family:Lalezar,Vazirmatn,sans-serif;font-weight:400;margin:0;font-size:26px;color:var(--white)}
 .section-head p{margin:4px 0 0;color:var(--muted);font-size:12px}
 .tag{color:var(--gold2);font-size:11px;border:1px solid rgba(255,157,19,.4);border-radius:30px;padding:6px 12px;background:rgba(255,157,19,.08);font-weight:700}
 
-/* Howto */
 .howto{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
 .step{position:relative;padding:20px 16px;border-radius:18px;border:1px solid var(--line);background:var(--card);transition:.3s;transform-style:preserve-3d}
 .step:hover{transform:translateY(-5px) rotateX(4deg);border-color:var(--gold);box-shadow:0 14px 32px rgba(0,0,0,.4)}
@@ -115,15 +109,13 @@ header{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 9
 .step p{margin:0;color:var(--muted);font-size:12px;line-height:1.8}
 .step-emoji{font-size:28px}
 
-/* Filter bar */
 .filter-bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px;align-items:center}
 .filter-btn{padding:8px 16px;border:1px solid var(--line);background:var(--panel);color:var(--muted);border-radius:20px;cursor:pointer;font-size:12px;font-weight:700;transition:.2s}
 .filter-btn:hover{border-color:var(--gold);color:var(--gold2)}
 .filter-btn.active{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#211100;border-color:transparent}
-.search-input{padding:8px 14px;border:1px solid var(--line);background:var(--input);color:var(--text);border-radius:12px;outline:none;font-size:12px;min-width:200px}
+.search-input{padding:8px 14px;border:1px solid var(--line);background:var(--input);color:var(--text);border-radius:12px;outline:none;font-size:12px;min-width:190px}
 .search-input:focus{border-color:var(--gold)}
 
-/* Products */
 .products{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
 .product{position:relative;border:1px solid var(--line);border-radius:20px;padding:18px;background:var(--card);transition:.3s;overflow:hidden;transform-style:preserve-3d}
 .product:hover{transform:translateY(-6px) rotateX(3deg);border-color:var(--gold);box-shadow:0 18px 40px rgba(0,0,0,.5),0 0 0 1px rgba(255,157,19,.25)}
@@ -133,20 +125,18 @@ header{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 9
 .product-badge.blue{background:linear-gradient(135deg,var(--cyan),var(--purple))}
 .product-badge.green{background:linear-gradient(135deg,var(--green),#2bb673)}
 .prod-visual{height:110px;border-radius:14px;display:grid;place-items:center;background:radial-gradient(circle,rgba(62,224,255,.15),rgba(168,85,247,.08));border:1px solid rgba(62,224,255,.25);margin-bottom:10px;font-size:48px;filter:drop-shadow(0 0 14px var(--cyan));animation:fl 3s infinite}
-.product h3{margin:6px 0 4px;font-size:16px;color:var(--white)}
+.product h3{margin:6px 0 4px;font-size:15px;color:var(--white);direction:rtl}
 .product small{color:var(--muted);font-size:11px}
 .price{color:var(--gold2);font-size:18px;font-weight:900;margin:12px 0}
 .product button{width:100%;padding:11px;border:1px solid rgba(255,157,19,.5);border-radius:11px;background:linear-gradient(120deg,#ffb83e,#e87500);color:#241400;font-weight:900;cursor:pointer;font-size:13px;transition:.2s}
 .product button:hover{filter:brightness(1.1);transform:translateY(-1px)}
 
-/* Calculator */
 .calc{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:20px;border-radius:18px;border:1px solid var(--line);background:var(--card)}
 .calc h3{margin:0 0 8px;font-size:15px;color:var(--gold2)}
 .calc input{width:100%;padding:13px;border:1px solid var(--line);background:var(--input);color:var(--text);border-radius:11px;outline:none;font-family:Orbitron;direction:ltr;font-size:15px}
 .calc-res{padding:13px;border:1px solid var(--gold);border-radius:11px;background:rgba(255,157,19,.08);text-align:center}
 .calc-res b{color:var(--gold2);font-size:19px;display:block;margin-top:4px}
 
-/* Trust / Reviews */
 .grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
 .grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
 .box{padding:16px;border-radius:16px;border:1px solid var(--line);background:var(--card);transition:.3s;transform-style:preserve-3d}
@@ -156,19 +146,10 @@ header{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 9
 .stars{color:var(--gold2);font-size:12px}
 .verified{display:inline-block;margin-top:8px;padding:2px 9px;background:rgba(64,214,154,.15);color:var(--green);border:1px solid rgba(64,214,154,.3);border-radius:20px;font-size:10px}
 
-.faq-item{border:1px solid var(--line);border-radius:14px;background:var(--card);margin-bottom:8px;overflow:hidden}
-.faq-q{padding:14px 16px;cursor:pointer;display:flex;justify-content:space-between;font-weight:700;font-size:13px}
-.faq-q::after{content:"+";font-size:20px;color:var(--gold2);transition:.2s}
-.faq-item.open .faq-q::after{transform:rotate(45deg)}
-.faq-a{max-height:0;overflow:hidden;transition:.3s;padding:0 16px;color:var(--muted);font-size:12px;line-height:1.8}
-.faq-item.open .faq-a{max-height:250px;padding:0 16px 14px}
-
-/* Footer */
 footer{border-top:1px solid var(--line);background:rgba(0,0,0,.2);padding:26px 0;color:var(--muted);font-size:12px;margin-top:30px}
 .foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
 .foot b{color:var(--gold2);font-family:Orbitron}
 
-/* Drawer/Modal */
 .overlay{position:fixed;inset:0;background:var(--overlay);z-index:50;display:none;backdrop-filter:blur(4px)}
 .overlay.show{display:block}
 .drawer{position:absolute;top:0;left:0;width:min(460px,100%);height:100%;overflow:auto;background:var(--panel);border-right:1px solid var(--line);padding:20px;box-shadow:15px 0 45px rgba(0,0,0,.6);animation:sl .3s}
@@ -199,7 +180,6 @@ footer{border-top:1px solid var(--line);background:rgba(0,0,0,.2);padding:26px 0
 .checkout-actions{display:flex;gap:8px;margin-top:18px}
 .checkout-actions button{flex:1}
 
-/* Card 3D */
 .card-3d{perspective:1000px;margin:14px 0}
 .bank-card{position:relative;overflow:hidden;border-radius:18px;padding:22px;background:linear-gradient(135deg,#1a2a4a,#0d1a30 45%,#221a2e);border:1px solid #2a4a6a;box-shadow:0 14px 40px rgba(0,0,0,.65),inset 0 0 40px rgba(42,106,154,.25);transform:rotateX(0) rotateY(0);transition:transform .4s cubic-bezier(.2,.7,.2,1);transform-style:preserve-3d}
 .bank-card::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 20% 20%,rgba(62,224,255,.25),transparent 50%),radial-gradient(circle at 80% 80%,rgba(168,85,247,.2),transparent 50%);pointer-events:none}
@@ -214,7 +194,6 @@ footer{border-top:1px solid var(--line);background:rgba(0,0,0,.2);padding:26px 0
 .copy-btn{background:linear-gradient(135deg,#ffc24b,#ff7900);color:#1a0e00;border:0;border-radius:9px;padding:8px 12px;font-size:11px;font-weight:800;cursor:pointer;transition:.2s}
 .copy-btn:hover{filter:brightness(1.1);transform:translateY(-1px)}
 
-/* Support FAB Left */
 .support-fab{position:fixed;bottom:20px;left:20px;z-index:45;display:flex;flex-direction:column-reverse;align-items:flex-start;gap:8px}
 .support-toggle{width:54px;height:54px;border-radius:50%;background:linear-gradient(135deg,#ffc24b,#ff7900);border:0;color:#1a0e00;display:grid;place-items:center;cursor:pointer;box-shadow:0 8px 22px rgba(255,138,0,.55);animation:p 2.5s infinite}
 .support-toggle svg{width:28px;height:28px}
@@ -290,16 +269,16 @@ footer{border-top:1px solid var(--line);background:rgba(0,0,0,.2);padding:26px 0
 
 <section class="section" id="products">
   <div class="section-head">
-    <div><h2 data-fa="💎 بسته‌های جم فری فایر" data-en="💎 Free Fire Diamond Packages">💎 بسته‌های جم فری فایر</h2><p id="sheetStatus" data-fa="قیمت‌های به‌روز" data-en="Live prices">قیمت‌های به‌روز</p></div>
+    <div><h2 data-fa="💎 بسته‌های جم فری فایر" data-en="💎 Free Fire Diamond Packages">💎 بسته‌های جم فری فایر</h2><p id="sheetStatus" data-fa="در حال بارگذاری قیمت‌ها..." data-en="Loading prices...">در حال بارگذاری قیمت‌ها...</p></div>
     <span class="tag" data-fa="🔥 قیمت لحظه‌ای" data-en="🔥 Live prices">🔥 قیمت لحظه‌ای</span>
   </div>
   <div class="filter-bar">
     <button class="filter-btn active" data-filter="all" onclick="setFilter('all', this)" data-fa="همه" data-en="All">همه</button>
-    <button class="filter-btn" data-filter="diamond" onclick="setFilter('diamond', this)" data-fa="💎 الماس" data-en="💎 Diamonds">💎 الماس</button>
-    <button class="filter-btn" data-filter="monthly" onclick="setFilter('monthly', this)" data-fa="📅 ماهانه" data-en="📅 Monthly">📅 ماهانه</button>
-    <button class="filter-btn" data-filter="weekly" onclick="setFilter('weekly', this)" data-fa="🗓 هفتگی" data-en="🗓 Weekly">🗓 هفتگی</button>
-    <button class="filter-btn" data-filter="pass" onclick="setFilter('pass', this)" data-fa="🎫 پاس‌ها" data-en="🎫 Passes">🎫 پاس‌ها</button>
-    <button class="filter-btn" data-filter="economy" onclick="setFilter('economy', this)" data-fa="💰 اقتصادی" data-en="💰 Economy">💰 اقتصادی</button>
+    <button class="filter-btn" data-filter="id" onclick="setFilter('id', this)" data-fa="💎 با آیدی" data-en="💎 With ID">💎 با آیدی</button>
+    <button class="filter-btn" data-filter="info" onclick="setFilter('info', this)" data-fa="🎮 با اطلاعات" data-en="🎮 With Info">🎮 با اطلاعات</button>
+    <button class="filter-btn" data-filter="levelup" onclick="setFilter('levelup', this)" data-fa="⚡ لول آپ پس" data-en="⚡ Level Up Pass">⚡ لول آپ پس</button>
+    <button class="filter-btn" data-filter="sub" onclick="setFilter('sub', this)" data-fa="📅 هفتگی / ماهانه" data-en="📅 Weekly / Monthly">📅 هفتگی / ماهانه</button>
+    <button class="filter-btn" data-filter="economy" onclick="setFilter('economy', this)" data-fa="💰 اقتصادی / آفر" data-en="💰 Economy / Offers">💰 اقتصادی / آفر</button>
     <input class="search-input" id="searchInput" placeholder="جستجو..." data-fa-ph="جستجو..." data-en-ph="Search..." oninput="renderProducts()">
   </div>
   <div class="products" id="productList"></div>
@@ -352,7 +331,6 @@ footer{border-top:1px solid var(--line);background:rgba(0,0,0,.2);padding:26px 0
 </div>
 </footer>
 
-<!-- Cart Drawer -->
 <div class="overlay" id="cartOverlay" onclick="if(event.target===this)closeCart()">
   <aside class="drawer">
     <div class="drawer-head"><h2 data-fa="🛒 سبد خرید" data-en="🛒 Cart">🛒 سبد خرید</h2><button class="close" onclick="closeCart()">×</button></div>
@@ -361,7 +339,6 @@ footer{border-top:1px solid var(--line);background:rgba(0,0,0,.2);padding:26px 0
   </aside>
 </div>
 
-<!-- Checkout Modal -->
 <div class="modal" id="checkoutModal">
   <div class="checkout">
     <div style="display:flex;justify-content:space-between;align-items:center">
@@ -377,7 +354,6 @@ footer{border-top:1px solid var(--line);background:rgba(0,0,0,.2);padding:26px 0
   </div>
 </div>
 
-<!-- Support FAB Left -->
 <div class="support-fab" id="supportFab">
   <button class="support-toggle" onclick="document.getElementById('supportFab').classList.toggle('open')">
     <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 1a9 9 0 0 0-9 9v7c0 1.66 1.34 3 3 3h3v-8H5v-2c0-3.87 3.13-7 7-7s7 3.13 7 7v2h-4v8h3c1.66 0 3-1.34 3-3v-7a9 9 0 0 0-9-9z"/></svg>
@@ -392,11 +368,14 @@ footer{border-top:1px solid var(--line);background:rgba(0,0,0,.2);padding:26px 0
 
 <script>
 /* =====================================================
-   تنظیمات اصلی
+   تنظیمات اصلی — Sheet ID شما اینجا قرار گرفته است
    ===================================================== */
-const SHEET_ID = 'YOUR_SHEET_ID';   // ← ID شیت گوگل
-const SHEET_TAB = '1';
-const WEB3FORMS_KEY = 'YOUR_WEB3FORMS_ACCESS_KEY'; // ← از web3forms.com بگیر
+const SHEET_ID = '1bVtCMBFe2kgZvnLisxit7jlt4REnIc0q4-fTqzo2QbY';
+const SHEET_TAB = 'Sheet1';
+
+/* اختیاری: برای Web3Forms کلید بگیر و اینجا بذار */
+const WEB3FORMS_KEY = 'YOUR_WEB3FORMS_ACCESS_KEY';
+/* ایمیل مقصد سفارش‌ها (در صورت نبود Web3Forms، از سرویس FormSubmit به این ایمیل ارسال می‌شود) */
 const ADMIN_EMAIL = 'alishadowm@gmail.com';
 
 const STORE = {
@@ -406,66 +385,115 @@ const STORE = {
   eitaa: 'owner_hx_gem'
 };
 
-/* قیمت‌های پیش‌فرض (هرکدوم +۵,۰۰۰ تومان) */
+/* قیمت‌های پیش‌فرض (+۵ هزار تومان) در صورت عدم اتصال به شیت */
 let products = [
-  {name:'310 💎', diamonds:310, price:655000, category:'diamond'},
-  {name:'410 💎', diamonds:410, price:855000, category:'diamond'},
-  {name:'520 💎', diamonds:520, price:1045000, category:'diamond'},
-  {name:'620 💎', diamonds:620, price:1255000, category:'diamond'},
-  {name:'720 💎', diamonds:720, price:1455000, category:'diamond'},
-  {name:'830 💎', diamonds:830, price:1655000, category:'diamond'},
-  {name:'930 💎', diamonds:930, price:1855000, category:'diamond'},
-  {name:'1060 💎', diamonds:1060, price:2105000, category:'diamond'},
-  {name:'2180 💎', diamonds:2180, price:4205000, category:'diamond'},
-  {name:'3240 💎', diamonds:3240, price:6305000, category:'diamond'},
-  {name:'5600 💎', diamonds:5600, price:11505000, category:'diamond'},
-  {name:'Weekly Lite 🎟️', diamonds:0, price:205000, category:'weekly'},
-  {name:'Weekly 🎟️', diamonds:0, price:455000, category:'weekly'},
-  {name:'Monthly 🎟️', diamonds:0, price:2105000, category:'monthly'},
-  {name:'Off 1$ 💎', diamonds:230, price:235000, category:'economy'},
-  {name:'Off 2$ 💎', diamonds:460, price:465000, category:'economy'},
-  {name:'Booya Pass 🎫', diamonds:0, price:295000, category:'pass'}
+  {name:'100 💎 (با آیدی)', diamonds:100, price:300000, category:'id'},
+  {name:'210 💎 (با آیدی)', diamonds:210, price:595000, category:'id'},
+  {name:'310 💎 (با آیدی)', diamonds:310, price:890000, category:'id'},
+  {name:'550 💎 (با آیدی)', diamonds:550, price:1480000, category:'id'},
+  {name:'1060 💎 (با آیدی)', diamonds:1060, price:3005000, category:'id'},
+  {name:'2000 💎 (با آیدی)', diamonds:2000, price:6005000, category:'id'},
+  {name:'Weekly (هفتگی - با آیدی) 🎟️', diamonds:0, price:640000, category:'id'},
+  {name:'Monthly (ماهانه - با آیدی) 🎟️', diamonds:0, price:2905000, category:'id'},
+  {name:'لول آپ پس 6 (120 جم)', diamonds:120, price:150000, category:'levelup'},
+  {name:'لول آپ پس 10 (200 جم)', diamonds:200, price:205000, category:'levelup'},
+  {name:'لول آپ پس 15 (200 جم)', diamonds:200, price:205000, category:'levelup'},
+  {name:'لول آپ پس 20 (200 جم)', diamonds:200, price:205000, category:'levelup'},
+  {name:'لول آپ پس 25 (200 جم)', diamonds:200, price:205000, category:'levelup'},
+  {name:'لول آپ پس 30 (350 جم)', diamonds:350, price:305000, category:'levelup'},
+  {name:'پک کل لول ها (1270 جم)', diamonds:1270, price:1305000, category:'levelup'},
+  {name:'310 💎 (با اطلاعات)', diamonds:310, price:655000, category:'info'},
+  {name:'410 💎 (با اطلاعات)', diamonds:410, price:855000, category:'info'},
+  {name:'520 💎 (با اطلاعات)', diamonds:520, price:1045000, category:'info'},
+  {name:'620 💎 (با اطلاعات)', diamonds:620, price:1255000, category:'info'},
+  {name:'720 💎 (با اطلاعات)', diamonds:720, price:1455000, category:'info'},
+  {name:'830 💎 (با اطلاعات)', diamonds:830, price:1655000, category:'info'},
+  {name:'930 💎 (با اطلاعات)', diamonds:930, price:1855000, category:'info'},
+  {name:'1060 💎 (با اطلاعات)', diamonds:1060, price:2105000, category:'info'},
+  {name:'2180 💎 (با اطلاعات)', diamonds:2180, price:4205000, category:'info'},
+  {name:'3240 💎 (با اطلاعات)', diamonds:3240, price:6305000, category:'info'},
+  {name:'5600 💎 (با اطلاعات)', diamonds:5600, price:11505000, category:'info'},
+  {name:'Weekly Lite (هفتگی لایت) 🎟️', diamonds:0, price:205000, category:'info'},
+  {name:'Weekly (هفتگی) 🎟️', diamonds:0, price:455000, category:'info'},
+  {name:'Monthly (ماهانه) 🎟️', diamonds:0, price:2105000, category:'info'},
+  {name:'Off 1$ (آفر یک دلاری) 💎', diamonds:230, price:235000, category:'info'},
+  {name:'Off 2$ (آفر دو دلاری) 💎', diamonds:460, price:465000, category:'info'},
+  {name:'Booya Pass (بویا پس) 🎫', diamonds:0, price:295000, category:'info'}
 ];
 
 let cart = JSON.parse(localStorage.getItem('hexa_cart') || '[]');
 let step = 1, orderData = {}, receiptFile = null, currentFilter = 'all';
 
-const money = n => new Intl.NumberFormat(document.documentElement.lang === 'en' ? 'en-US' : 'fa-IR').format(n) + (document.documentElement.lang === 'en' ? ' Toman' : ' تومان');
+const isEn = () => document.documentElement.lang === 'en';
+const money = n => new Intl.NumberFormat(isEn() ? 'en-US' : 'fa-IR').format(n) + (isEn() ? ' Toman' : ' تومان');
 const safe = v => String(v||'').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 function toast(msg){
   const t = document.getElementById('toast');
   t.textContent = msg; t.classList.add('show');
-  clearTimeout(window._tt); window._tt = setTimeout(()=>t.classList.remove('show'), 2500);
+  clearTimeout(window._tt); window._tt = setTimeout(()=>t.classList.remove('show'), 2800);
 }
 
-/* ===== خواندن قیمت‌ها از گوگل شیت ===== */
+/* ===== خواندن قیمت‌ها از گوگل شیت (با دو روش برای اطمینان) ===== */
+function normalizeRows(rows){
+  return rows.map(r => {
+    const name = r.name ?? r['نام'] ?? r['Name'] ?? r[0] ?? 'بسته';
+    const diamonds = +(r.diamonds ?? r['الماس'] ?? r['Diamonds'] ?? r[1] ?? 0) || 0;
+    const priceRaw = r.price ?? r['قیمت'] ?? r['Price'] ?? r[2] ?? 0;
+    const price = +String(priceRaw).replace(/[^\d]/g, '') || 0;
+    const category = String(r.category ?? r['دسته'] ?? r[3] ?? 'info').trim().toLowerCase();
+    return {name: String(name).trim(), diamonds, price, category};
+  }).filter(p => p.price > 0);
+}
+
 async function loadFromSheet(){
   const status = document.getElementById('sheetStatus');
   if (!SHEET_ID || SHEET_ID === 'YOUR_SHEET_ID'){
-    status.textContent = 'قیمت‌ها پیش‌فرض هستن — برای اتصال، ID شیت رو در کد بذار';
+    status.textContent = isEn() ? 'Using default prices' : 'قیمت‌های پیش‌فرض نمایش داده می‌شود';
     renderProducts();
     return;
   }
   try {
-    const url = `https://opensheet.elk.sh/${SHEET_ID}/${SHEET_TAB}`;
-    const res = await fetch(url);
+    // روش ۱: opensheet
+    const res = await fetch(`https://opensheet.elk.sh/${SHEET_ID}/${SHEET_TAB}`);
     const rows = await res.json();
-    if (!Array.isArray(rows) || !rows.length) throw new Error('empty');
-    const loaded = rows.map(r => ({
-      name: r.name || r['نام'] || 'بسته',
-      diamonds: +r.diamonds || +r['الماس'] || 0,
-      price: +String(r.price || r['قیمت'] || 0).replace(/[^\d]/g,''),
-      category: (r.category || r['دسته'] || 'diamond').toLowerCase()
-    })).filter(p => p.price > 0);
-    if (loaded.length){
-      products = loaded;
-      status.textContent = '✅ قیمت‌ها زنده از گوگل شیت خونده شد';
-      renderProducts(); updateCalc();
-    } else throw new Error('no valid rows');
-  } catch(e){
-    status.textContent = '⚠️ اتصال به شیت برقرار نشد — قیمت پیش‌فرض';
-    renderProducts();
+    if (Array.isArray(rows) && rows.length){
+      const loaded = normalizeRows(rows);
+      if (loaded.length){
+        products = loaded;
+        status.textContent = isEn() ? '✅ Prices loaded live from Google Sheets' : '✅ قیمت‌ها زنده از گوگل شیت خوانده شد';
+        renderProducts(); updateCalc(); return;
+      }
+    }
+    throw new Error('opensheet empty');
+  } catch(e1){
+    try {
+      // روش ۲: Google Visualization API
+      const res2 = await fetch(`https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:json&sheet=${encodeURIComponent(SHEET_TAB)}`);
+      const text = await res2.text();
+      const start = text.indexOf('{');
+      const end = text.lastIndexOf('}');
+      const data = JSON.parse(text.slice(start, end + 1));
+      const cols = data.table.cols.map(c => (c.label || '').toLowerCase());
+      const rows = data.table.rows.map(row => {
+        const obj = {};
+        row.c.forEach((cell, idx) => {
+          const key = cols[idx] || ('c' + idx);
+          obj[key] = cell ? (cell.v ?? '') : '';
+        });
+        return obj;
+      });
+      const loaded = normalizeRows(rows);
+      if (loaded.length){
+        products = loaded;
+        status.textContent = isEn() ? '✅ Prices loaded live from Google Sheets' : '✅ قیمت‌ها زنده از گوگل شیت خوانده شد';
+        renderProducts(); updateCalc(); return;
+      }
+      throw new Error('gviz empty');
+    } catch(e2){
+      status.textContent = isEn() ? '⚠️ Could not connect to sheet — using default prices' : '⚠️ اتصال به شیت برقرار نشد — قیمت پیش‌فرض';
+      renderProducts();
+    }
   }
 }
 
@@ -480,11 +508,13 @@ function setFilter(f, btn){
 function filteredProducts(){
   const q = (document.getElementById('searchInput')?.value || '').trim().toLowerCase();
   return products.filter(p => {
-    if (currentFilter !== 'all' && p.category !== currentFilter){
-      if (currentFilter === 'economy' && p.price > 500000) return false;
-      else if (currentFilter !== 'economy') return false;
-    }
-    if (q && !p.name.toLowerCase().includes(q)) return false;
+    const nm = (p.name || '').toLowerCase();
+    if (currentFilter === 'id' && p.category !== 'id') return false;
+    if (currentFilter === 'info' && p.category !== 'info') return false;
+    if (currentFilter === 'levelup' && p.category !== 'levelup') return false;
+    if (currentFilter === 'sub' && !(nm.includes('weekly') || nm.includes('monthly') || nm.includes('هفتگی') || nm.includes('ماهانه'))) return false;
+    if (currentFilter === 'economy' && !(nm.includes('off') || nm.includes('booya') || nm.includes('آفر') || nm.includes('لایت') || p.price <= 350000)) return false;
+    if (q && !nm.includes(q)) return false;
     return true;
   });
 }
@@ -492,24 +522,28 @@ function filteredProducts(){
 function renderProducts(){
   const list = filteredProducts();
   if (!list.length){
-    document.getElementById('productList').innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:40px;color:var(--muted)">🔍 محصولی پیدا نشد</div>`;
+    document.getElementById('productList').innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:40px;color:var(--muted)">🔍 ${isEn()?'No products found':'محصولی پیدا نشد'}</div>`;
     return;
   }
   document.getElementById('productList').innerHTML = list.map(p => {
     const i = products.indexOf(p);
-    const badge = p.category === 'monthly' ? '<div class="product-badge blue">📅 ماهانه</div>'
-      : p.category === 'weekly' ? '<div class="product-badge green">🗓 هفتگی</div>'
-      : p.category === 'pass' ? '<div class="product-badge blue">🎫 پاس</div>'
-      : p.category === 'economy' ? '<div class="product-badge">💰 اقتصادی</div>' : '';
-    const emoji = p.category === 'pass' ? '🎫' : p.category === 'monthly' ? '📅' : p.category === 'weekly' ? '🗓' : '💎';
+    let badge = '';
+    if (p.category === 'id') badge = `<div class="product-badge blue">${isEn()?'With ID':'با آیدی'}</div>`;
+    else if (p.category === 'levelup') badge = `<div class="product-badge green">${isEn()?'Level Up':'لول آپ پس'}</div>`;
+    else if (p.category === 'info') badge = `<div class="product-badge">${isEn()?'With Info':'با اطلاعات'}</div>`;
+    const nm = (p.name || '').toLowerCase();
+    let emoji = '💎';
+    if (nm.includes('pass') || nm.includes('پس') || nm.includes('🎟') || nm.includes('🎫')) emoji = '🎟️';
+    else if (nm.includes('weekly') || nm.includes('monthly') || nm.includes('هفتگی') || nm.includes('ماهانه')) emoji = '📅';
+    else if (nm.includes('لول')) emoji = '⚡';
     return `
       <article class="product">
         ${badge}
         <div class="prod-visual">${emoji}</div>
         <h3>${safe(p.name)}</h3>
-        <small>${p.diamonds ? p.diamonds.toLocaleString('fa-IR') + ' الماس' : 'پکیج ویژه'}</small>
+        <small>${p.diamonds ? p.diamonds.toLocaleString(isEn()?'en-US':'fa-IR') + (isEn()?' Diamonds':' الماس') : (isEn()?'Special Package':'پکیج ویژه')}</small>
         <div class="price">${money(p.price)}</div>
-        <button onclick="addCart(${i})">🛒 ${document.documentElement.lang === 'en' ? 'Add to cart' : 'افزودن به سبد'}</button>
+        <button onclick="addCart(${i})">🛒 ${isEn()?'Add to cart':'افزودن به سبد'}</button>
       </article>`;
   }).join('');
 }
@@ -522,7 +556,8 @@ function saveCart(){
 function addCart(i){
   const it = cart.find(x=>x.id===i);
   if (it) it.qty++; else cart.push({id:i, qty:1});
-  saveCart(); renderCart(); toast('✨ اضافه شد');
+  saveCart(); renderCart();
+  toast(isEn()?'✨ Added to cart':'✨ به سبد اضافه شد');
 }
 function changeQty(id, d){
   const x = cart.find(x=>x.id===id);
@@ -540,7 +575,7 @@ function renderCart(){
   const items = document.getElementById('cartItems');
   const bottom = document.getElementById('cartBottom');
   if (!cart.length){
-    items.innerHTML = `<div style="text-align:center;padding:40px 10px;color:var(--muted)">🛒<h3>سبد خریدت خالیه</h3><button class="primary" onclick="closeCart();document.getElementById('products').scrollIntoView({behavior:'smooth'})">مشاهده محصولات</button></div>`;
+    items.innerHTML = `<div style="text-align:center;padding:40px 10px;color:var(--muted)">🛒<h3>${isEn()?'Your cart is empty':'سبد خریدت خالیه'}</h3><button class="primary" onclick="closeCart();document.getElementById('products').scrollIntoView({behavior:'smooth'})">${isEn()?'View products':'مشاهده محصولات'}</button></div>`;
     bottom.innerHTML = ''; return;
   }
   items.innerHTML = cart.map(x => {
@@ -554,8 +589,8 @@ function renderCart(){
     </div>`;
   }).join('');
   bottom.innerHTML = `
-    <div class="summary-line" style="margin-top:12px"><b>مبلغ کل</b><b style="color:var(--gold2)">${money(total())}</b></div>
-    <button class="primary" style="width:100%;margin-top:14px" onclick="startCheckout()">مرحله بعد ←</button>`;
+    <div class="summary-line" style="margin-top:12px"><b>${isEn()?'Total':'مبلغ کل'}</b><b style="color:var(--gold2)">${money(total())}</b></div>
+    <button class="primary" style="width:100%;margin-top:14px" onclick="startCheckout()">${isEn()?'Next step →':'مرحله بعد ←'}</button>`;
 }
 
 /* ===== مراحل خرید ===== */
@@ -571,54 +606,59 @@ function renderStep(){
   document.querySelectorAll('.step-bar').forEach((el,i)=>el.classList.toggle('done', i < step));
   document.getElementById('backBtn').style.display = step === 1 ? 'none' : 'block';
   const nextBtn = document.getElementById('nextBtn');
-  nextBtn.textContent = step === 1 ? 'مرحله بعد ←' : step === 2 ? '✅ پرداخت کردم ← مرحله بعد' : '📧 ارسال سفارش به مدیر';
+  nextBtn.textContent = step === 1
+    ? (isEn()?'Next step →':'مرحله بعد ←')
+    : step === 2
+      ? (isEn()?'✅ Paid → Next':'✅ پرداخت کردم ← مرحله بعد')
+      : (isEn()?'📧 Send order to admin':'📧 ارسال سفارش به مدیر');
   const c = document.getElementById('checkoutContent');
 
   if (step === 1){
     c.innerHTML = `
-      <p class="muted">مشخصات اکانت فری فایرت رو وارد کن.</p>
-      <div class="field"><label>روش ارتباطی</label>
+      <p class="muted">${isEn()?'Enter your Free Fire account details.':'مشخصات اکانت فری فایرت رو وارد کن.'}</p>
+      <div class="field"><label>${isEn()?'Contact method':'روش ارتباطی'}</label>
         <div class="choice">
-          <label><input type="radio" name="ct" value="شماره موبایل" checked> 📱 موبایل</label>
-          <label><input type="radio" name="ct" value="جیمیل"> 📧 جیمیل</label>
+          <label><input type="radio" name="ct" value="${isEn()?'Mobile':'شماره موبایل'}" checked> 📱 ${isEn()?'Mobile':'موبایل'}</label>
+          <label><input type="radio" name="ct" value="${isEn()?'Gmail':'جیمیل'}"> 📧 ${isEn()?'Gmail':'جیمیل'}</label>
         </div>
       </div>
-      <div class="field"><label id="ctLabel">شماره موبایل</label><input id="contact" placeholder="شماره یا ایمیل"></div>
-      <div class="field"><label>🎮 آیدی اکانت فری فایر (UID)</label><input id="uid" placeholder="عدد UID"></div>
-      <div class="field"><label>👤 نام داخل بازی</label><input id="gameName" placeholder="نام بازیت"></div>`;
+      <div class="field"><label id="ctLabel">${isEn()?'Mobile number':'شماره موبایل'}</label><input id="contact" placeholder="${isEn()?'Phone or email':'شماره یا ایمیل'}"></div>
+      <div class="field"><label>🎮 ${isEn()?'Free Fire UID':'آیدی اکانت فری فایر (UID)'}</label><input id="uid" placeholder="${isEn()?'Numeric UID':'عدد UID'}"></div>
+      <div class="field"><label>👤 ${isEn()?'In-game name':'نام داخل بازی'}</label><input id="gameName" placeholder="${isEn()?'Your game name':'نام بازیت'}"></div>`;
     c.querySelectorAll('[name=ct]').forEach(r => r.onchange = () => {
-      document.getElementById('ctLabel').textContent = r.value === 'جیمیل' ? 'آدرس جیمیل' : 'شماره موبایل';
+      document.getElementById('ctLabel').textContent = r.value === 'Gmail' || r.value === 'جیمیل'
+        ? (isEn()?'Gmail address':'آدرس جیمیل')
+        : (isEn()?'Mobile number':'شماره موبایل');
     });
   }
 
   if (step === 2){
     const cardFmt = STORE.cardNumber.replace(/(.{4})/g,'$1 ').trim();
     c.innerHTML = `
-      <p class="muted">مبلغ <b style="color:var(--gold2)">${money(total())}</b> رو به کارت زیر واریز کن.</p>
+      <p class="muted">${isEn()?'Transfer':'مبلغ'} <b style="color:var(--gold2)">${money(total())}</b> ${isEn()?'to the card below.':'رو به کارت زیر واریز کن.'}</p>
       <div class="card-3d">
         <div class="bank-card" id="bankCard">
           <div class="bank-card-shine"></div>
           <div class="card-chip"></div>
-          <div class="bank-top"><span>💳 کارت به کارت</span><span>بانک سامان</span></div>
+          <div class="bank-top"><span>💳 ${isEn()?'Card to Card':'کارت به کارت'}</span><span>${isEn()?'Saman Bank':'بانک سامان'}</span></div>
           <div class="bank-num">${cardFmt}</div>
           <div class="bank-bottom">
-            <div><small>به نام</small><b>${safe(STORE.cardHolder)}</b></div>
-            <button class="copy-btn" onclick="copyCard()">📋 کپی کارت</button>
+            <div><small>${isEn()?'Holder':'به نام'}</small><b>${safe(STORE.cardHolder)}</b></div>
+            <button class="copy-btn" onclick="copyCard()">📋 ${isEn()?'Copy Card':'کپی کارت'}</button>
           </div>
         </div>
       </div>
-      <div class="notice" style="text-align:center">🔒 درگاه پرداخت امن — کارت به کارت مستقیم به حساب فروشنده</div>
-      <div class="field"><label>📸 تصویر رسید پرداخت</label>
-        <label class="upload">📎 انتخاب تصویر رسید
+      <div class="notice" style="text-align:center">🔒 ${isEn()?'Secure Payment — Direct card transfer to seller':'درگاه پرداخت امن — کارت به کارت مستقیم به حساب فروشنده'}</div>
+      <div class="field"><label>📸 ${isEn()?'Payment receipt image':'تصویر رسید پرداخت'}</label>
+        <label class="upload">📎 ${isEn()?'Select receipt image':'انتخاب تصویر رسید'}
           <input id="receipt" type="file" accept="image/*" style="display:none">
         </label>
-        <div id="fileName" class="muted" style="margin-top:6px">${receiptFile ? '✅ ' + safe(receiptFile.name) : 'هنوز فایلی انتخاب نشده'}</div>
+        <div id="fileName" class="muted" style="margin-top:6px">${receiptFile ? '✅ ' + safe(receiptFile.name) : (isEn()?'No file selected yet':'هنوز فایلی انتخاب نشده')}</div>
       </div>`;
     c.querySelector('#receipt').onchange = e => {
       receiptFile = e.target.files[0] || null;
-      document.getElementById('fileName').textContent = receiptFile ? '✅ ' + receiptFile.name : 'هنوز فایلی انتخاب نشده';
+      document.getElementById('fileName').textContent = receiptFile ? '✅ ' + receiptFile.name : (isEn()?'No file selected yet':'هنوز فایلی انتخاب نشده');
     };
-    // افکت سه‌بعدی کارت با حرکت ماوس
     const card = document.getElementById('bankCard');
     if (card){
       card.addEventListener('mousemove', e => {
@@ -635,25 +675,26 @@ function renderStep(){
 
   if (step === 3){
     c.innerHTML = `
-      <p class="muted">خلاصه سفارش رو ببین و سفارش رو برای مدیر ارسال کن.</p>
-      <div class="summary-line"><span>ارتباطی</span><b>${safe(orderData.ct)}: ${safe(orderData.contact)}</b></div>
+      <p class="muted">${isEn()?'Review your order and send it to admin.':'خلاصه سفارش رو ببین و سفارش رو برای مدیر ارسال کن.'}</p>
+      <div class="summary-line"><span>${isEn()?'Contact':'ارتباطی'}</span><b>${safe(orderData.ct)}: ${safe(orderData.contact)}</b></div>
       <div class="summary-line"><span>UID</span><b>${safe(orderData.uid)}</b></div>
-      <div class="summary-line"><span>نام بازی</span><b>${safe(orderData.gameName)}</b></div>
-      <div class="summary-line"><span>مبلغ</span><b style="color:var(--gold2)">${money(total())}</b></div>
+      <div class="summary-line"><span>${isEn()?'Game Name':'نام بازی'}</span><b>${safe(orderData.gameName)}</b></div>
+      <div class="summary-line"><span>${isEn()?'Total':'مبلغ'}</span><b style="color:var(--gold2)">${money(total())}</b></div>
       <div class="notice" style="margin:12px 0">
-        ✅ با زدن دکمه زیر، سفارش و رسید به ایمیل مدیر (<b>${ADMIN_EMAIL}</b>) ارسال می‌شه.
-        <br>در صورت خطا، می‌تونی از دکمه‌های تلگرام / ایتا هم استفاده کنی.
+        ✅ ${isEn()?'By clicking below, your order & receipt will be sent to admin email':'با زدن دکمه زیر، سفارش و رسید به ایمیل مدیر ارسال می‌شه.'}
+        (<b>${ADMIN_EMAIL}</b>)
       </div>
-      <div class="choice" style="margin-top:10px">
+      <div style="margin-top:10px;text-align:center">
+        <button class="primary" style="width:100%" onclick="sendEmail()">📧 ${isEn()?'Send Order to Email':'ارسال سفارش به ایمیل مدیر'}</button>
+      </div>
+      <div class="muted" style="text-align:center;margin:10px 0">${isEn()?'Or send via messenger:':'یا از طریق پیام‌رسان بفرست:'}</div>
+      <div class="choice">
         <label style="cursor:pointer;padding:16px;text-align:center;display:block" onclick="sendOrder('telegram')">
-          <div style="font-size:26px">✈️</div><b>تلگرام</b><br><small>@${STORE.telegram}</small>
+          <div style="font-size:26px">✈️</div><b>${isEn()?'Telegram':'تلگرام'}</b><br><small>@${STORE.telegram}</small>
         </label>
         <label style="cursor:pointer;padding:16px;text-align:center;display:block" onclick="sendOrder('eitaa')">
-          <div style="font-size:26px">✉️</div><b>ایتا</b><br><small>@${STORE.eitaa}</small>
+          <div style="font-size:26px">✉️</div><b>${isEn()?'Eitaa':'ایتا'}</b><br><small>@${STORE.eitaa}</small>
         </label>
-      </div>
-      <div style="margin-top:14px;text-align:center">
-        <button class="primary" style="width:100%" onclick="sendEmail()">📧 ارسال به ایمیل مدیر</button>
       </div>`;
   }
 }
@@ -664,27 +705,22 @@ function nextStep(){
     const contact = document.getElementById('contact').value.trim();
     const uid = document.getElementById('uid').value.trim();
     const gameName = document.getElementById('gameName').value.trim();
-    if (!contact || !uid || !gameName){ toast('لطفاً همه فیلدها رو کامل کن'); return; }
+    if (!contact || !uid || !gameName){ toast(isEn()?'Please fill all fields':'لطفاً همه فیلدها رو کامل کن'); return; }
     orderData = {ct, contact, uid, gameName};
     step = 2; renderStep(); return;
   }
   if (step === 2){
-    if (!receiptFile){ toast('لطفاً تصویر رسید رو انتخاب کن'); return; }
+    if (!receiptFile){ toast(isEn()?'Please select receipt image':'لطفاً تصویر رسید رو انتخاب کن'); return; }
     step = 3; renderStep(); return;
   }
 }
 
 function copyCard(){
-  navigator.clipboard?.writeText(STORE.cardNumber).then(()=>toast('✅ شماره کارت کپی شد'));
+  navigator.clipboard?.writeText(STORE.cardNumber).then(()=>toast(isEn()?'✅ Card number copied':'✅ شماره کارت کپی شد'));
 }
 
-/* ===== ارسال به ایمیل از طریق Web3Forms ===== */
-async function sendEmail(){
-  if (WEB3FORMS_KEY === 'YOUR_WEB3FORMS_ACCESS_KEY'){
-    toast('⚠️ ابتدا کلید Web3Forms را در کد قرار بده');
-    return;
-  }
-  const lines = [
+function buildOrderMessage(){
+  return [
     '🛒 سفارش جدید HEXA GEM',
     '━━━━━━━━━━━━━━━',
     ...cart.map(x => { const p = products[x.id]; return p ? `💎 ${p.name} × ${x.qty} = ${money(p.price*x.qty)}` : ''; }).filter(Boolean),
@@ -694,59 +730,53 @@ async function sendEmail(){
     `🎮 UID: ${orderData.uid}`,
     `👤 نام بازی: ${orderData.gameName}`,
     '',
-    '📸 تصویر رسید در ایمیل پیوست شده است.'
-  ];
-  const msg = lines.join('\n');
+    '📸 تصویر رسید پیوست شده است.'
+  ].join('\n');
+}
 
+async function sendEmail(){
+  const msg = buildOrderMessage();
   const fd = new FormData();
-  fd.append('access_key', WEB3FORMS_KEY);
   fd.append('subject', 'سفارش جدید HEXA GEM');
   fd.append('from_name', 'HEXA GEM Store');
-  fd.append('replyto', orderData.contact);
   fd.append('message', msg);
   if (receiptFile) fd.append('attachment', receiptFile, receiptFile.name);
 
   try {
-    const res = await fetch('https://api.web3forms.com/submit', {
-      method: 'POST',
-      body: fd
-    });
+    let endpoint, headers = {};
+    if (WEB3FORMS_KEY && WEB3FORMS_KEY !== 'YOUR_WEB3FORMS_ACCESS_KEY'){
+      fd.append('access_key', WEB3FORMS_KEY);
+      fd.append('replyto', orderData.contact);
+      endpoint = 'https://api.web3forms.com/submit';
+    } else {
+      // Fallback: FormSubmit AJAX به ایمیل مدیر (نیاز به تایید اولیه ایمیل دارد)
+      fd.append('email', orderData.contact.includes('@') ? orderData.contact : ADMIN_EMAIL);
+      endpoint = `https://formsubmit.co/ajax/${ADMIN_EMAIL}`;
+      headers = {'Accept': 'application/json'};
+    }
+    const res = await fetch(endpoint, {method:'POST', headers, body: fd});
     const data = await res.json();
-    if (data.success){
-      toast('✅ سفارش با موفقیت برای مدیر ارسال شد');
+    if (data.success || data.ok){
+      toast(isEn()?'✅ Order sent successfully!':'✅ سفارش با موفقیت برای مدیر ارسال شد');
       closeCheckout();
     } else {
-      toast('❌ خطا در ارسال: ' + (data.message || 'نامشخص'));
+      toast('❌ خطا در ارسال — لطفاً از تلگرام/ایتا ارسال کن');
     }
   } catch(e){
-    toast('❌ خطای شبکه — لطفاً با تلگرام/ایتا سفارش بده');
+    toast('❌ خطای شبکه — لطفاً از تلگرام/ایتا ارسال کن');
   }
 }
 
-/* ===== ارسال از طریق پیام‌رسان ===== */
 function sendOrder(platform){
-  const lines = [
-    '🛒 سفارش جدید HEXA GEM',
-    '━━━━━━━━━━━━━━━',
-    ...cart.map(x => { const p = products[x.id]; return p ? `💎 ${p.name} × ${x.qty} = ${money(p.price*x.qty)}` : ''; }).filter(Boolean),
-    '━━━━━━━━━━━━━━━',
-    `💰 مبلغ کل: ${money(total())}`,
-    `📞 ${orderData.ct}: ${orderData.contact}`,
-    `🎮 UID: ${orderData.uid}`,
-    `👤 نام بازی: ${orderData.gameName}`,
-    '',
-    '📸 تصویر رسید رو به این پیام پیوست می‌کنم.'
-  ];
-  const msg = lines.join('\n');
+  const msg = buildOrderMessage();
   navigator.clipboard?.writeText(msg);
   const id = platform === 'eitaa' ? STORE.eitaa : STORE.telegram;
   const url = platform === 'eitaa' ? `https://eitaa.com/${id}` : `https://t.me/${id}`;
   window.open(url, '_blank');
-  toast('✅ متن سفارش کپی شد! توی چت پیست کن و بفرست.');
+  toast(isEn()?'✅ Order copied! Paste in chat and send.':'✅ متن سفارش کپی شد! توی چت پیست کن و بفرست.');
   closeCheckout();
 }
 
-/* ===== محاسبه‌گر ===== */
 function updateCalc(){
   const v = +document.getElementById('calcInput').value || 0;
   const out = document.getElementById('calcOut');
@@ -759,10 +789,9 @@ function updateCalc(){
     if (d < bestDiff){ best = p; bestDiff = d; }
   }
   const est = Math.round((best.price * v / best.diamonds) / 1000) * 1000;
-  out.textContent = new Intl.NumberFormat('fa-IR').format(est);
+  out.textContent = new Intl.NumberFormat(isEn()?'en-US':'fa-IR').format(est);
 }
 
-/* ===== دارک/لایت ===== */
 function toggleTheme(){
   const cur = document.documentElement.dataset.theme || 'dark';
   const nxt = cur === 'dark' ? 'light' : 'dark';
@@ -771,7 +800,6 @@ function toggleTheme(){
   document.getElementById('themeBtn').textContent = nxt === 'dark' ? '🌙' : '☀️';
 }
 
-/* ===== تغییر زبان ===== */
 function toggleLang(){
   const cur = localStorage.getItem('hexa_lang') || 'fa';
   const nxt = cur === 'fa' ? 'en' : 'fa';
@@ -796,7 +824,6 @@ function applyLang(lang){
   renderProducts(); renderCart();
 }
 
-/* ===== شروع ===== */
 document.getElementById('themeBtn').textContent = document.documentElement.dataset.theme === 'dark' ? '🌙' : '☀️';
 applyLang(localStorage.getItem('hexa_lang') || 'fa');
 renderProducts();
