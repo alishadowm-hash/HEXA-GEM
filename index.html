@@ -6,8 +6,6 @@
 <title>HEXA GEM | فروشگاه جم فری فایر</title>
 <script>
 document.documentElement.dataset.theme = localStorage.getItem('hexa_theme') || 'dark';
-document.documentElement.lang = localStorage.getItem('hexa_lang') || 'fa';
-document.documentElement.dir = localStorage.getItem('hexa_lang') === 'en' ? 'ltr' : 'rtl';
 </script>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800;900&family=Lalezar&family=Orbitron:wght@700;900&family=Russo+One&display=swap');
@@ -87,26 +85,23 @@ header{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 8
 .neon-title{font-size:clamp(26px,4vw,40px);letter-spacing:4px;line-height:1.05;margin:0;background:linear-gradient(180deg,#fff 10%,#e9d5ff 45%,#a855f7 90%);-webkit-background-clip:text;background-clip:text;color:transparent}
 .neon-sub{margin-top:8px;font-family:Orbitron,sans-serif;font-size:9px;letter-spacing:2px;color:#e9d5ff}
 
-/* SECTIONS (بدون opacity:0 تا هیچوقت خالی نماند) */
-.section{padding:24px 0 32px}
+/* جایگاه خالی بالای سایت برای تغییرات بعدی */
+#topPlaceholder{min-height:28px}
+
+/* SECTIONS */
+.section{padding:22px 0 30px}
 .section-head{display:flex;align-items:end;justify-content:space-between;gap:10px;margin-bottom:16px;flex-wrap:wrap}
 .section-head h2{margin:0;font-size:25px;color:var(--white)}
 [data-theme="light"] .section-head h2{color:#181428}
 .section-head p{margin:4px 0 0;color:var(--muted);font-size:12px}
 .tag{color:var(--gold2);font-size:11px;border:1px solid rgba(255,209,102,.4);border-radius:30px;padding:5px 12px;background:rgba(255,209,102,.08);font-weight:700}
 
-/* COUNTDOWN & STATS */
-.countdown-banner{display:flex;justify-content:center;align-items:center;gap:14px;padding:12px 16px;margin:14px 0;border-radius:16px;flex-wrap:wrap;background:linear-gradient(90deg,rgba(168,85,247,.18),rgba(56,232,255,.14));border:1px solid rgba(168,85,247,.45)}
-.countdown-label{color:var(--gold2);font-weight:800;font-size:13px}
-.countdown{display:flex;gap:8px;direction:ltr}
-.cd-box{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:7px 11px;min-width:48px;text-align:center;color:var(--gold2);font-size:17px;line-height:1}
-.cd-box small{display:block;font-size:9px;color:var(--muted);font-family:Vazirmatn;margin-top:3px}
+/* STATS & HOWTO (منتقل شده به پایین) */
 .stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
 .stat-card{padding:18px 12px;border-radius:16px;border:1px solid var(--line);background:var(--card);text-align:center}
 .stat-num{font-size:28px;color:var(--gold2);direction:ltr}
 .stat-lbl{color:var(--muted);font-size:12px;margin-top:5px}
 
-/* HOWTO */
 .howto{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
 .step{position:relative;padding:18px 14px;border-radius:18px;border:1px solid var(--line);background:var(--card)}
 .step-num{position:absolute;top:-10px;left:-10px;width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,var(--purple),var(--cyan));color:#fff;font-family:'Russo One',sans-serif;display:grid;place-items:center}
@@ -146,13 +141,12 @@ header{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 8
 .wish-btn{flex:none!important;width:40px;background:var(--panel)!important;border:1px solid var(--line)!important;color:var(--muted)!important;font-size:16px;padding:0!important}
 .wish-btn.active{color:var(--red)!important;border-color:var(--red)!important;background:rgba(255,85,112,.15)!important}
 
-/* CALC, GRIDS, BOX */
 .calc{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:18px;border-radius:18px;border:1px solid var(--line);background:var(--card)}
 .calc h3{margin:0 0 6px;font-size:15px;color:var(--gold2)}
 .calc input{width:100%;padding:11px;border:1px solid var(--line);background:var(--input);color:var(--text);border-radius:10px;outline:none;direction:ltr;font-size:14px}
 .calc-res{padding:11px;border:1px solid var(--purple);border-radius:10px;background:rgba(168,85,247,.1);text-align:center}
 .calc-res b{color:var(--gold2);font-size:17px;display:block;margin-top:4px}
-.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+
 .grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
 .box{padding:15px;border-radius:16px;border:1px solid var(--line);background:var(--card)}
 .box b{display:block;font-size:14px;color:var(--white)}
@@ -181,7 +175,7 @@ header{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 8
 .faq-a{max-height:0;overflow:hidden;transition:max-height .3s;padding:0 16px;color:var(--muted);font-size:13px;line-height:1.9}
 .faq-item.open .faq-a{max-height:240px;padding:0 16px 14px}
 
-footer{border-top:1px solid var(--line);background:var(--bg2);padding:24px 0 80px;color:var(--muted);font-size:12px;margin-top:30px}
+footer{border-top:1px solid var(--line);background:var(--bg2);padding:24px 0 90px;color:var(--muted);font-size:12px;margin-top:30px}
 .foot{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;align-items:center}
 .foot b{color:var(--gold2);font-family:'Russo One',sans-serif}
 
@@ -222,7 +216,6 @@ footer{border-top:1px solid var(--line);background:var(--bg2);padding:24px 0 80p
 .checkout-actions{display:flex;gap:8px;margin-top:14px}
 .checkout-actions button{flex:1}
 
-/* BANK CARD */
 .bank-card{position:relative;overflow:hidden;border-radius:18px;padding:20px;margin:12px 0;background:linear-gradient(135deg,#1a1540,#0e1b3a 45%,#2b103f);border:1px solid rgba(168,85,247,.5);box-shadow:0 12px 35px rgba(0,0,0,.65)}
 .bank-top{display:flex;justify-content:space-between;color:#c4b5fd;font-size:11px;margin-bottom:6px}
 .bank-num{font-size:20px;letter-spacing:2px;color:#fff;text-align:center;margin:12px 0;direction:ltr;font-weight:900}
@@ -230,15 +223,25 @@ footer{border-top:1px solid var(--line);background:var(--bg2);padding:24px 0 80p
 .bank-bottom b{color:#fff;font-size:15px;display:block}
 .copy-btn{background:linear-gradient(135deg,#c084fc,#7c3aed);color:#fff;border:0;border-radius:9px;padding:7px 11px;font-size:11px;font-weight:800;cursor:pointer}
 
-/* SUPPORT FAB: ثابت چپ پایین */
-.sup-fab{position:fixed;bottom:18px;left:18px;z-index:999;display:flex;flex-direction:column-reverse;align-items:flex-start;gap:8px}
+/* LIVE TICKER (اعلان خرید در پایین صفحه) */
+.live-ticker{position:fixed;bottom:74px;right:16px;z-index:95;max-width:calc(100% - 90px);pointer-events:none}
+.live-pill{display:flex;align-items:center;gap:9px;background:var(--panel);border:1px solid var(--purple);border-radius:14px;padding:9px 13px;box-shadow:0 8px 24px rgba(0,0,0,.6);font-size:12px;color:var(--text);animation:liveIn .45s cubic-bezier(.2,.8,.2,1) both}
+.live-pill.out{animation:liveOut .4s ease both}
+.live-ava{width:30px;height:30px;border-radius:50%;flex:none;display:grid;place-items:center;background:linear-gradient(135deg,var(--gold),var(--purple));color:#fff;font-weight:900;font-size:13px}
+.live-pill b{color:var(--gold2)}
+.live-dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 8px var(--green);flex:none}
+@keyframes liveIn{from{opacity:0;transform:translateY(20px) scale(.95)}}
+@keyframes liveOut{to{opacity:0;transform:translateY(14px) scale(.96)}}
+
+/* SUPPORT FAB چپ پایین */
+.sup-fab{position:fixed;bottom:18px;left:18px;z-index:110;display:flex;flex-direction:column-reverse;align-items:flex-start;gap:8px}
 .sup-toggle{width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,#c084fc,#7c3aed,#38e8ff);border:0;color:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:0 8px 22px rgba(124,58,237,.7)}
 .sup-toggle svg{width:26px;height:26px}
 .sup-panel{display:none;flex-direction:column;gap:8px}
 .sup-fab.open .sup-panel{display:flex}
 .sup-panel a{display:flex;align-items:center;gap:8px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:9px 13px;font-size:12px;font-weight:700;min-width:140px}
 
-/* BACK TOP */
+/* BACK TOP راست پایین */
 .back-top{position:fixed;bottom:18px;right:18px;width:44px;height:44px;border-radius:50%;background:var(--panel);border:1px solid var(--line);color:var(--gold2);cursor:pointer;display:none;place-items:center;font-size:19px;z-index:99}
 .back-top.show{display:grid}
 
@@ -254,12 +257,13 @@ footer{border-top:1px solid var(--line);background:var(--bg2);padding:24px 0 80p
   .nav{height:62px}
   .hero-box{grid-template-columns:1fr;padding:22px 5%;text-align:center}
   .logo-showcase{order:-1;margin-bottom:10px}
-  .grid4,.grid2,.calc{grid-template-columns:1fr 1fr}
+  .grid4,.calc{grid-template-columns:1fr 1fr}
   .products{grid-template-columns:1fr 1fr;gap:10px}
   .section-head h2{font-size:21px}
   .bank-num{font-size:16px;letter-spacing:1.5px}
   .sup-fab{bottom:14px;left:14px}
   .back-top{bottom:14px;right:14px;width:40px;height:40px}
+  .live-ticker{bottom:68px;right:12px}
 }
 @media(max-width:420px){
   .products{grid-template-columns:1fr 1fr;gap:8px}
@@ -285,14 +289,14 @@ footer{border-top:1px solid var(--line);background:var(--bg2);padding:24px 0 80p
 <div class="wrap nav">
   <a class="brand" href="#home"><span class="brand-logo">H</span><span class="brand-text">HEXA GEM</span></a>
   <nav class="navlinks">
-    <a href="#howto">چطور بخریم</a>
     <a href="#products">خرید جم</a>
     <a href="#calc">محاسبه‌گر</a>
     <a href="#reviews">نظرات</a>
+    <a href="#howto">چطور بخریم</a>
     <a href="#support">پشتیبانی</a>
   </nav>
   <div class="actions">
-    <button class="iconbtn lang-btn" id="langBtn" onclick="toggleLang()">EN</button>
+    <button class="iconbtn lang-btn" id="langBtn" onclick="toast('به‌زودی')">EN</button>
     <button class="iconbtn" id="themeBtn" onclick="toggleTheme()">🌙</button>
     <button class="iconbtn" onclick="showWishlist()">❤️<span class="badge" id="wishCount" style="display:none">0</span></button>
     <button class="iconbtn" onclick="openCart()">🛒<span class="badge" id="cartCount">0</span></button>
@@ -301,7 +305,7 @@ footer{border-top:1px solid var(--line);background:var(--bg2);padding:24px 0 80p
 </header>
 
 <main class="wrap">
-<!-- HERO همان بالای فعلی -->
+<!-- هیرو در بالا -->
 <section class="hero" id="home">
   <div class="hero-box">
     <div class="hero-copy">
@@ -322,34 +326,8 @@ footer{border-top:1px solid var(--line);background:var(--bg2);padding:24px 0 80p
   </div>
 </section>
 
-<div class="countdown-banner">
-  <span class="countdown-label">🔥 پیشنهاد ویژه امروز — تا پایان روز</span>
-  <div class="countdown">
-    <div class="cd-box"><span id="cdH">۰۰</span><small>ساعت</small></div>
-    <div class="cd-box"><span id="cdM">۰۰</span><small>دقیقه</small></div>
-    <div class="cd-box"><span id="cdS">۰۰</span><small>ثانیه</small></div>
-  </div>
-</div>
-
-<section class="section">
-  <div class="stats-grid">
-    <div class="stat-card"><div class="stat-num" data-count="12500">۰</div><div class="stat-lbl">🚀 سفارش موفق</div></div>
-    <div class="stat-card"><div class="stat-num" data-count="4890">۰</div><div class="stat-lbl">😊 مشتری راضی</div></div>
-    <div class="stat-card"><div class="stat-num" data-count="5">۰</div><div class="stat-lbl">⭐ امتیاز از ۵</div></div>
-    <div class="stat-card"><div class="stat-num" data-count="24">۰</div><div class="stat-lbl">🕐 پشتیبانی ساعته</div></div>
-  </div>
-</section>
-
-<!-- چطور خرید کنیم -->
-<section class="section" id="howto">
-  <div class="section-head"><div><h2>🎯 چطور خرید کنیم؟</h2><p>در ۴ قدم ساده</p></div><span class="tag">راهنمای کامل</span></div>
-  <div class="howto">
-    <div class="step"><div class="step-num">۱</div><div class="step-emoji">💎</div><h3>انتخاب بسته</h3><p>بسته دلخواه (با آیدی، با اطلاعات یا لول‌آپ پس) را به سبد اضافه کن.</p></div>
-    <div class="step"><div class="step-num">۲</div><div class="step-emoji">📝</div><h3>وارد کردن مشخصات</h3><p>UID و نام بازیت را وارد کن؛ برای پکیج با اطلاعات، جیمیل و کد ۸ مرحله‌ای را هم وارد می‌کنی.</p></div>
-    <div class="step"><div class="step-num">۳</div><div class="step-emoji">💳</div><h3>پرداخت امن</h3><p>مبلغ را به کارت فروشنده واریز کن و عکس رسید را بارگذاری کن.</p></div>
-    <div class="step"><div class="step-num">۴</div><div class="step-emoji">📤</div><h3>ارسال به مدیر</h3><p>با یک کلیک سفارش و رسید برای مدیر ثبت و ایمیل می‌شود.</p></div>
-  </div>
-</section>
+<!-- جای خالی بالای سایت (طبق درخواست) -->
+<div id="topPlaceholder"></div>
 
 <!-- محصولات -->
 <section class="section" id="products">
@@ -418,6 +396,27 @@ footer{border-top:1px solid var(--line);background:var(--bg2);padding:24px 0 80p
   <div class="faq-list" id="faqList"></div>
 </section>
 
+<!-- بخش‌های منتقل‌شده به پایین: چطور خرید کنیم؟ + آمار -->
+<section class="section" id="howto">
+  <div class="section-head"><div><h2>🎯 چطور خرید کنیم؟</h2><p>در ۴ قدم ساده</p></div><span class="tag">راهنمای کامل</span></div>
+  <div class="howto">
+    <div class="step"><div class="step-num">۱</div><div class="step-emoji">💎</div><h3>انتخاب بسته</h3><p>بسته دلخواه (با آیدی، با اطلاعات یا لول‌آپ پس) را به سبد اضافه کن.</p></div>
+    <div class="step"><div class="step-num">۲</div><div class="step-emoji">📝</div><h3>وارد کردن مشخصات</h3><p>UID و نام بازیت را وارد کن؛ برای پکیج با اطلاعات، جیمیل و کد ۸ مرحله‌ای را هم وارد می‌کنی.</p></div>
+    <div class="step"><div class="step-num">۳</div><div class="step-emoji">💳</div><h3>پرداخت امن</h3><p>مبلغ را به کارت فروشنده واریز کن و عکس رسید را بارگذاری کن.</p></div>
+    <div class="step"><div class="step-num">۴</div><div class="step-emoji">📤</div><h3>ارسال به مدیر</h3><p>با یک کلیک سفارش و رسید برای مدیر ثبت و ایمیل می‌شود.</p></div>
+  </div>
+</section>
+
+<section class="section" id="stats">
+  <div class="section-head"><div><h2>📊 آمار فروشگاه</h2><p>اعتماد هزاران گیمر</p></div></div>
+  <div class="stats-grid">
+    <div class="stat-card"><div class="stat-num" data-count="12500">۰</div><div class="stat-lbl">🚀 سفارش موفق</div></div>
+    <div class="stat-card"><div class="stat-num" data-count="4890">۰</div><div class="stat-lbl">😊 مشتری راضی</div></div>
+    <div class="stat-card"><div class="stat-num" data-count="5">۰</div><div class="stat-lbl">⭐ امتیاز از ۵</div></div>
+    <div class="stat-card"><div class="stat-num" data-count="24">۰</div><div class="stat-lbl">🕐 پشتیبانی ساعته</div></div>
+  </div>
+</section>
+
 <!-- پشتیبانی -->
 <section class="section" id="support">
   <div class="section-head"><div><h2>🎧 پشتیبانی HEXA GEM</h2><p>سوالی داری؟ با ما در تماس باش</p></div></div>
@@ -437,6 +436,9 @@ footer{border-top:1px solid var(--line);background:var(--bg2);padding:24px 0 80p
   <div>© 2026 HEXA GEM</div>
 </div>
 </footer>
+
+<!-- اعلان خرید پایین -->
+<div class="live-ticker" id="liveTicker"></div>
 
 <!-- سبد خرید -->
 <div class="overlay" id="cartOverlay" onclick="if(event.target===this)closeCart()">
@@ -464,7 +466,7 @@ footer{border-top:1px solid var(--line);background:var(--bg2);padding:24px 0 80p
   </div>
 </div>
 
-<!-- دکمه پشتیبانی: چپ پایین -->
+<!-- پشتیبانی چپ پایین -->
 <div class="sup-fab" id="supFab">
   <button class="sup-toggle" onclick="document.getElementById('supFab').classList.toggle('open')" aria-label="Support">
     <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 1a9 9 0 0 0-9 9v7c0 1.66 1.34 3 3 3h3v-8H5v-2c0-3.87 3.13-7 7-7s7 3.13 7 7v2h-4v8h3c1.66 0 3-1.34 3-3v-7a9 9 0 0 0-9-9z"/></svg>
@@ -479,7 +481,6 @@ footer{border-top:1px solid var(--line);background:var(--bg2);padding:24px 0 80p
 <div class="toast" id="toast"></div>
 
 <script>
-/* لینک Web App گوگل Apps Script خودت را اینجا بگذار (با /exec) */
 const APPS_SCRIPT_URL = 'YOUR_APPS_SCRIPT_URL';
 const SHEET_ID = '1bVtCMBFe2kgZvnLisxit7jlt4REnIc0q4-fTqzo2QbY';
 
@@ -785,17 +786,33 @@ const FAQS=[
 ];
 document.getElementById('faqList').innerHTML=FAQS.map(([q,a])=>`<div class="faq-item"><div class="faq-q" onclick="this.parentElement.classList.toggle('open')">${q}</div><div class="faq-a">${a}</div></div>`).join('');
 
-/* COUNTDOWN & STATS */
-(function(){
-  const end=new Date(); end.setHours(23,59,59,0);
-  function tick(){ const d=Math.max(0,Math.floor((end-new Date())/1000)); document.getElementById('cdH').textContent=String(Math.floor(d/3600)).padStart(2,'0'); document.getElementById('cdM').textContent=String(Math.floor((d%3600)/60)).padStart(2,'0'); document.getElementById('cdS').textContent=String(d%60).padStart(2,'0'); }
-  tick(); setInterval(tick,1000);
-})();
+/* STATS ANIMATION */
 setTimeout(()=>{ document.querySelectorAll('[data-count]').forEach(el=>{ const target=+el.dataset.count; let cur=0; const step=Math.max(1,Math.ceil(target/45)); const t=setInterval(()=>{ cur+=step; if(cur>=target){cur=target; clearInterval(t);} el.textContent=new Intl.NumberFormat('fa-IR').format(cur); },30); }); },400);
 
-/* THEME & LANG */
+/* LIVE BUY TICKER (چرخشی و بی‌پایان) */
+(function(){
+  const names=['علی','سارا','رضا','مریم','حسین','فاطمه','امیر','زهرا','محمد','نگار','پویا','مهدی','نرگس','کیان','آرش','الناز','سینا','هانیه','پارسا','مهسا','یاسین','شیوا','بهنام','کیمیا','احمد','الهام','سعید','نیلوفر'];
+  const items=['۱۰۰ جم','۲۱۰ جم','۳۱۰ جم','۵۳۰ جم','۱۰۶۰ جم','۲۱۸۰ جم','پکیج هفتگی','پکیج ماهانه','لول آپ پس ۶','Off 1$','Booya Pass','۳۱۰ جم با آیدی','۱۰۶۰ جم با آیدی'];
+  const box=document.getElementById('liveTicker');
+  let idx=0;
+  function next(){
+    const n=names[idx%names.length];
+    const it=items[(idx*3)%items.length];
+    idx++;
+    const pill=document.createElement('div');
+    pill.className='live-pill';
+    pill.innerHTML=`<span class="live-ava">${n[0]}</span><div><b>${n}</b> ${it} خرید کرد <span style="color:var(--green);font-weight:700">✓</span></div><span class="live-dot"></span>`;
+    box.innerHTML='';
+    box.appendChild(pill);
+    setTimeout(()=>{ pill.classList.add('out'); }, 3400);
+    setTimeout(()=>{ if(pill.parentNode) pill.remove(); }, 3900);
+  }
+  setTimeout(next, 1500);
+  setInterval(next, 4200);
+})();
+
+/* THEME */
 function toggleTheme(){ const cur=document.documentElement.dataset.theme||'dark'; const nxt=cur==='dark'?'light':'dark'; document.documentElement.dataset.theme=nxt; localStorage.setItem('hexa_theme',nxt); document.getElementById('themeBtn').textContent=nxt==='dark'?'🌙':'☀️'; }
-function toggleLang(){ toast('نسخه انگلیسی به‌زودی فعال می‌شود'); }
 document.getElementById('themeBtn').textContent=document.documentElement.dataset.theme==='dark'?'🌙':'☀️';
 
 /* INIT */
