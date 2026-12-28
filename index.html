@@ -108,7 +108,23 @@ header{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 8
 .neon-logo img{max-width:280px;width:100%;max-height:210px;object-fit:contain;border-radius:16px;display:block;filter:drop-shadow(0 0 16px rgba(255,46,77,.5))}
 .neon-title{font-size:clamp(26px,4vw,40px);letter-spacing:4px;line-height:1.05;margin:0;background:linear-gradient(180deg,#fff 10%,#ffc2cc 45%,var(--red) 90%);-webkit-background-clip:text;background-clip:text;color:transparent}
 .neon-sub{margin-top:8px;font-family:Orbitron,sans-serif;font-size:9px;letter-spacing:2px;color:#ffd6de}
-#topPlaceholder{min-height:28px}
+#topPlaceholder{min-height:8px}
+
+/* ————— اسلایدر بنرها ————— */
+.hero-slider-wrap{max-width:860px;margin:18px auto 12px}
+.hero-slider{position:relative;width:100%;aspect-ratio:16/9;border-radius:22px;overflow:hidden;border:1px solid rgba(255,46,77,.45);box-shadow:0 14px 40px rgba(0,0,0,.65),0 0 32px rgba(255,46,77,.25);touch-action:pan-y;user-select:none;background:#0d0713}
+.slider-track{display:flex;height:100%;direction:ltr;transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+.slide{min-width:100%;height:100%;position:relative;cursor:pointer;overflow:hidden}
+.slide img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s ease;pointer-events:none}
+.slide:hover img{transform:scale(1.03)}
+.slide-shine{position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(0,0,0,.32));pointer-events:none}
+.slider-arrow{position:absolute;top:50%;transform:translateY(-50%);width:42px;height:42px;border-radius:50%;background:rgba(15,8,20,.72);border:1px solid rgba(255,46,77,.55);color:#fff;font-size:26px;line-height:1;cursor:pointer;display:grid;place-items:center;z-index:3;backdrop-filter:blur(6px);transition:.2s;padding:0}
+.slider-arrow:hover{background:var(--red);transform:translateY(-50%) scale(1.08)}
+.slider-arrow.prev{right:12px}
+.slider-arrow.next{left:12px}
+.slider-dots{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);display:flex;gap:6px;z-index:3}
+.slider-dots span{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.45);cursor:pointer;transition:.25s;box-shadow:0 0 6px rgba(0,0,0,.5)}
+.slider-dots span.active{background:var(--red);width:24px;border-radius:8px;box-shadow:0 0 10px var(--red)}
 
 .section{padding:22px 0 30px}
 .section-head{display:flex;align-items:end;justify-content:space-between;gap:10px;margin-bottom:16px;flex-wrap:wrap}
@@ -289,6 +305,11 @@ footer{border-top:1px solid var(--line);background:var(--bg2);padding:24px 0 90p
   .sup-fab{bottom:14px;left:14px}
   .back-top{bottom:14px;right:14px;width:40px;height:40px}
   .live-ticker{bottom:68px;right:12px}
+  .hero-slider-wrap{margin:12px auto 8px}
+  .slider-arrow{width:36px;height:36px;font-size:22px}
+  .slider-arrow.prev{right:8px}
+  .slider-arrow.next{left:8px}
+  .slider-dots{bottom:8px}
 }
 @media(max-width:420px){
   .products{grid-template-columns:1fr 1fr;gap:8px}
@@ -353,6 +374,33 @@ footer{border-top:1px solid var(--line);background:var(--bg2);padding:24px 0 90p
 </section>
 
 <div id="topPlaceholder"></div>
+
+<!-- ————— اسلایدر بنرها ————— -->
+<section class="hero-slider-wrap" aria-label="بنرهای تبلیغاتی HEXA GEM">
+  <div class="hero-slider" id="heroSlider">
+    <div class="slider-track" id="sliderTrack">
+      <div class="slide" onclick="handleSlideClick('discounts')">
+        <img src="slide1.jpg" alt="تخفیف بزرگ در HEXA GEM">
+        <div class="slide-shine"></div>
+      </div>
+      <div class="slide" onclick="handleSlideClick('faq')">
+        <img src="slide2.jpg" alt="HEXA GEM امن است؟" loading="lazy">
+        <div class="slide-shine"></div>
+      </div>
+      <div class="slide" onclick="handleSlideClick('howto')">
+        <img src="slide3.jpg" alt="چگونه از بعضی قسمت‌های سایت استفاده کنیم؟" loading="lazy">
+        <div class="slide-shine"></div>
+      </div>
+      <div class="slide" onclick="handleSlideClick('info')">
+        <img src="slide4.jpg" alt="جم با اطلاعات با قیمت ارزان" loading="lazy">
+        <div class="slide-shine"></div>
+      </div>
+    </div>
+    <button class="slider-arrow prev" type="button" aria-label="اسلاید قبلی" onclick="event.stopPropagation();slideMove(-1)">›</button>
+    <button class="slider-arrow next" type="button" aria-label="اسلاید بعدی" onclick="event.stopPropagation();slideMove(1)">‹</button>
+    <div class="slider-dots" id="sliderDots"></div>
+  </div>
+</section>
 
 <section class="section" id="products">
   <div class="section-head">
@@ -568,6 +616,90 @@ function toast(m){ const el=document.getElementById('toast'); el.textContent=m; 
   for(let i=0;i<24;i++){ const p=document.createElement('div'); p.className='particle'; p.style.left=Math.random()*100+'%'; p.style.animationDuration=(10+Math.random()*14)+'s'; p.style.animationDelay=(Math.random()*14)+'s'; const s=2+Math.random()*3; p.style.width=s+'px'; p.style.height=s+'px'; c.appendChild(p); }
   window.addEventListener('scroll',()=>{ const max=document.documentElement.scrollHeight-window.innerHeight; document.getElementById('progress').style.width=(max>0?(window.scrollY/max)*100:0)+'%'; document.getElementById('backTop').classList.toggle('show',window.scrollY>350); });
   setTimeout(()=>document.getElementById('loader').classList.add('hide'),600);
+})();
+
+/* ————— اسلایدر بنرها ————— */
+let sliderIndex = 0, sliderTimer = null, sliderSwiped = false;
+const SLIDER_COUNT = 4;
+
+function renderSliderDots(){
+  const dots = document.getElementById('sliderDots');
+  if(!dots) return;
+  dots.innerHTML = Array.from({length: SLIDER_COUNT}, (_, i) =>
+    `<span class="${i === sliderIndex ? 'active' : ''}" onclick="event.stopPropagation();goToSlide(${i})"></span>`
+  ).join('');
+}
+
+function showSlide(i){
+  const track = document.getElementById('sliderTrack');
+  if(!track) return;
+  sliderIndex = (i + SLIDER_COUNT) % SLIDER_COUNT;
+  track.style.transform = `translateX(-${sliderIndex * 100}%)`;
+  renderSliderDots();
+}
+
+function slideMove(dir){
+  showSlide(sliderIndex + dir);
+  restartSliderAuto();
+}
+
+function goToSlide(i){
+  showSlide(i);
+  restartSliderAuto();
+}
+
+function restartSliderAuto(){
+  clearInterval(sliderTimer);
+  sliderTimer = setInterval(() => {
+    if(!document.hidden) showSlide(sliderIndex + 1);
+  }, 4500);
+}
+
+function handleSlideClick(action){
+  if(sliderSwiped){ sliderSwiped = false; return; }
+  if(action === 'faq'){
+    document.getElementById('faq')?.scrollIntoView({behavior:'smooth', block:'start'});
+  } else if(action === 'howto'){
+    document.getElementById('howto')?.scrollIntoView({behavior:'smooth', block:'start'});
+  } else if(action === 'discounts'){
+    document.getElementById('products')?.scrollIntoView({behavior:'smooth', block:'start'});
+    const ecoBtn = document.querySelector('.filter-btn[data-filter="economy"]');
+    if(ecoBtn) setFilter('economy', ecoBtn);
+    toast('🔥 بسته‌های تخفیف‌دار و اقتصادی نمایش داده شد');
+  } else if(action === 'info'){
+    document.getElementById('products')?.scrollIntoView({behavior:'smooth', block:'start'});
+    const infoBtn = document.querySelector('.filter-btn[data-filter="info"]');
+    if(infoBtn) setFilter('info', infoBtn);
+    toast('🔐 بسته‌های جم با اطلاعات نمایش داده شد');
+  }
+}
+
+(function initHeroSlider(){
+  const slider = document.getElementById('heroSlider');
+  if(!slider) return;
+  showSlide(0);
+  restartSliderAuto();
+
+  let startX = 0, startY = 0;
+  slider.addEventListener('touchstart', e => {
+    startX = e.touches[0].clientX;
+    startY = e.touches[0].clientY;
+    sliderSwiped = false;
+  }, {passive:true});
+
+  slider.addEventListener('touchend', e => {
+    const dx = e.changedTouches[0].clientX - startX;
+    const dy = e.changedTouches[0].clientY - startY;
+    if(Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)){
+      sliderSwiped = true;
+      if(dx < 0) slideMove(1);
+      else slideMove(-1);
+      setTimeout(() => { sliderSwiped = false; }, 100);
+    }
+  }, {passive:true});
+
+  slider.addEventListener('mouseenter', () => clearInterval(sliderTimer));
+  slider.addEventListener('mouseleave', () => restartSliderAuto());
 })();
 
 function getTier(p){
@@ -916,7 +1048,7 @@ async function submitOrder(){
   const msg = buildMsg(imgUrl);
   let sent = false;
 
-  /* ۱. ارسال ایمیل با Web3Forms (بدون attachment تا در پلن رایگان خطا ندهد) */
+  /* ۱. ارسال ایمیل با Web3Forms */
   try {
     const fd = new FormData();
     fd.append('access_key', WEB3FORMS_KEY);
