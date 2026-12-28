@@ -100,9 +100,11 @@ header{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 8
 .hero h1 span{color:var(--red2);text-shadow:0 0 22px rgba(255,46,77,.55)}
 .hero p{color:var(--muted);line-height:1.9;max-width:470px;font-size:14px;margin:0 0 16px}
 .btns{display:flex;gap:10px;flex-wrap:wrap}
-.primary{border:0;border-radius:12px;padding:12px 22px;background:linear-gradient(135deg,var(--red),#c026d3 55%,var(--purple2));color:#fff;font-weight:900;cursor:pointer;box-shadow:0 8px 22px rgba(255,46,77,.4);display:inline-block;font-size:13px}
-.primary:disabled{opacity:.6}
-.outline{border:1px solid var(--line);border-radius:12px;padding:11px 18px;background:transparent;color:var(--gold2);cursor:pointer;font-weight:700;font-size:13px}
+.primary{border:0;border-radius:12px;padding:12px 22px;background:linear-gradient(135deg,var(--red),#c026d3 55%,var(--purple2));color:#fff;font-weight:900;cursor:pointer;box-shadow:0 8px 22px rgba(255,46,77,.4);display:inline-block;font-size:13px;transition:.2s}
+.primary:hover{transform:translateY(-2px);filter:brightness(1.08)}
+.primary:disabled{opacity:.6;transform:none}
+.outline{border:1px solid var(--line);border-radius:12px;padding:11px 18px;background:transparent;color:var(--gold2);cursor:pointer;font-weight:700;font-size:13px;transition:.2s}
+.outline:hover{border-color:var(--red)}
 .logo-showcase{display:flex;align-items:center;justify-content:center}
 .neon-logo{position:relative;padding:12px;border-radius:22px;text-align:center;background:radial-gradient(circle at 50% 45%,rgba(255,46,77,.28),rgba(15,8,20,.6) 70%);border:1px solid rgba(255,46,77,.45);box-shadow:0 0 40px rgba(255,46,77,.35)}
 .neon-logo img{max-width:280px;width:100%;max-height:210px;object-fit:contain;border-radius:16px;display:block;filter:drop-shadow(0 0 16px rgba(255,46,77,.5))}
@@ -150,7 +152,8 @@ header{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 8
 .filter-btn.active{background:linear-gradient(135deg,var(--red),var(--purple));color:#fff;border-color:transparent}
 .search-input{padding:7px 12px;border:1px solid var(--line);background:var(--input);color:var(--text);border-radius:12px;outline:none;font-size:12px;min-width:160px}
 .products{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.product{position:relative;border:1px solid var(--line);border-radius:20px;padding:15px;background:var(--card);overflow:hidden;display:flex;flex-direction:column}
+.product{position:relative;border:1px solid var(--line);border-radius:20px;padding:15px;background:var(--card);overflow:hidden;display:flex;flex-direction:column;transition:transform .2s,border-color .2s}
+.product:hover{transform:translateY(-3px);border-color:rgba(255,46,77,.5)}
 .product-badge{position:absolute;top:10px;right:10px;padding:4px 9px;border-radius:20px;font-size:10px;font-weight:900;z-index:2;color:#fff}
 .product-badge.id{background:linear-gradient(135deg,#0284c7,#38e8ff)}
 .product-badge.info{background:linear-gradient(135deg,var(--purple),#ec4899)}
@@ -189,10 +192,14 @@ header{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 8
 .box small{color:var(--muted);font-size:11px;line-height:1.7}
 .stars{color:var(--gold2);font-size:12px}
 .verified{display:inline-block;margin-top:6px;padding:2px 8px;background:rgba(64,214,154,.15);color:var(--green);border:1px solid rgba(64,214,154,.3);border-radius:20px;font-size:10px}
+.verified.pending{background:rgba(255,180,58,.15);color:var(--gold2);border:1px solid rgba(255,180,58,.35)}
 
 .reviews-layout{display:grid;grid-template-columns:1.3fr 1fr;gap:14px;align-items:start}
-.reviews-list{display:flex;flex-direction:column;gap:10px}
-.review-card{padding:14px;border-radius:16px;border:1px solid var(--line);background:var(--card)}
+.reviews-list{display:flex;flex-direction:column;gap:10px;max-height:640px;overflow-y:auto;padding-left:4px}
+.reviews-list::-webkit-scrollbar{width:6px}
+.reviews-list::-webkit-scrollbar-thumb{background:var(--line);border-radius:10px}
+.review-card{padding:14px;border-radius:16px;border:1px solid var(--line);background:var(--card);animation:reviewIn .35s ease both}
+@keyframes reviewIn{from{opacity:0;transform:translateY(8px)}}
 .review-head{display:flex;align-items:center;gap:10px;margin-bottom:8px}
 .avatar{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-weight:900;color:#fff;background:linear-gradient(135deg,var(--red),var(--purple));flex:none}
 .star-pick{display:flex;gap:4px;direction:ltr}
@@ -214,7 +221,8 @@ footer{border-top:1px solid var(--line);background:var(--bg2);padding:24px 0 90p
 
 .overlay{position:fixed;inset:0;background:var(--overlay);z-index:100;display:none}
 .overlay.show{display:block}
-.drawer{position:absolute;top:0;left:0;width:min(440px,100%);height:100%;overflow-y:auto;background:var(--panel);border-right:1px solid var(--line);padding:18px}
+.drawer{position:absolute;top:0;left:0;width:min(440px,100%);height:100%;overflow-y:auto;background:var(--panel);border-right:1px solid var(--line);padding:18px;animation:drawerIn .3s cubic-bezier(.2,.8,.2,1) both}
+@keyframes drawerIn{from{transform:translateX(-100%)}}
 .drawer-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:8px}
 .close{background:none;border:0;color:var(--text);font-size:24px;cursor:pointer}
 .cart-row{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);gap:8px}
@@ -224,6 +232,8 @@ footer{border-top:1px solid var(--line);background:var(--bg2);padding:24px 0 90p
 
 .modal{position:fixed;inset:0;z-index:200;background:var(--overlay);display:none;overflow-y:auto;padding:14px 10px}
 .modal.show{display:flex;align-items:center;justify-content:center}
+.modal.show .checkout{animation:modalIn .32s cubic-bezier(.2,.8,.2,1) both}
+@keyframes modalIn{from{opacity:0;transform:translateY(18px) scale(.97)}}
 .checkout{width:min(620px,100%);max-height:92vh;overflow-y:auto;background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:20px;box-shadow:0 20px 70px rgba(0,0,0,.8)}
 .checkout-head{display:flex;justify-content:space-between;align-items:center;gap:10px}
 .checkout h2{margin:0;font-size:19px}
@@ -248,6 +258,11 @@ footer{border-top:1px solid var(--line);background:var(--bg2);padding:24px 0 90p
 .checkout-actions{display:flex;gap:8px;margin-top:14px}
 .checkout-actions button{flex:1}
 
+.support-inline{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:12px;padding:10px 12px;border:1px dashed var(--line);border-radius:12px;background:var(--panel2);font-size:12px}
+.support-inline span{color:var(--muted);font-weight:700}
+.support-inline a{padding:6px 12px;border:1px solid var(--line);border-radius:20px;background:var(--panel);font-weight:700;font-size:11px;transition:.2s}
+.support-inline a:hover{border-color:var(--red);color:var(--red2)}
+
 .metal-card-wrap{perspective:1100px;margin:14px 0}
 .metal-card{position:relative;overflow:hidden;border-radius:18px;padding:20px 22px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.03) 0 2px,transparent 2px 5px),linear-gradient(135deg,#2a2026 0%,#4e3b44 18%,#121014 42%,#5c4852 64%,#1a1519 84%,#3d2e36 100%);border:1px solid rgba(255,200,210,.3);box-shadow:0 18px 45px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.45),inset 0 -2px 12px rgba(0,0,0,.7);color:#f0e6ea;transform-style:preserve-3d;transition:transform .35s cubic-bezier(.2,.7,.2,1);font-family:'Orbitron',sans-serif}
 .metal-card::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 15% 15%,rgba(255,255,255,.22),transparent 42%),radial-gradient(circle at 85% 85%,rgba(255,46,77,.22),transparent 45%);mix-blend-mode:screen}
@@ -269,18 +284,22 @@ footer{border-top:1px solid var(--line);background:var(--bg2);padding:24px 0 90p
 
 .live-ticker{position:fixed;bottom:76px;right:16px;z-index:95;max-width:calc(100% - 90px);pointer-events:none}
 .live-pill{display:flex;align-items:center;gap:9px;background:var(--panel);border:1px solid rgba(255,46,77,.65);border-radius:14px;padding:9px 13px;box-shadow:0 8px 24px rgba(0,0,0,.65);font-size:12px;color:var(--text);animation:liveIn .35s cubic-bezier(.2,.8,.2,1) both}
+.live-pill.real{border-color:var(--green);box-shadow:0 8px 24px rgba(0,0,0,.65),0 0 18px rgba(64,214,154,.35)}
 .live-pill.out{animation:liveOut .35s ease both}
 .live-ava{width:30px;height:30px;border-radius:50%;flex:none;display:grid;place-items:center;background:linear-gradient(135deg,var(--red),var(--purple));color:#fff;font-weight:900;font-size:13px}
 .live-pill b{color:var(--red2)}
 .live-dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 8px var(--green);flex:none}
+.live-real-tag{background:rgba(64,214,154,.18);color:var(--green);border:1px solid rgba(64,214,154,.4);border-radius:20px;padding:1px 7px;font-size:9px;font-weight:900;margin-right:4px}
 @keyframes liveIn{from{opacity:0;transform:translateY(18px) scale(.95)}}
 @keyframes liveOut{to{opacity:0;transform:translateY(12px) scale(.96)}}
 
 .sup-fab{position:fixed;bottom:18px;left:18px;z-index:110;display:flex;flex-direction:column-reverse;align-items:flex-start;gap:8px}
-.sup-toggle{width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,var(--red),var(--purple),var(--cyan));border:0;color:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:0 8px 22px rgba(255,46,77,.55)}
+.sup-toggle{width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,var(--red),var(--purple),var(--cyan));border:0;color:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:0 8px 22px rgba(255,46,77,.55);position:relative}
+.sup-toggle::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--red);animation:supPing 2.2s ease-out infinite;pointer-events:none}
+@keyframes supPing{0%{transform:scale(1);opacity:.75}100%{transform:scale(1.65);opacity:0}}
 .sup-toggle svg{width:26px;height:26px}
 .sup-panel{display:none;flex-direction:column;gap:8px}
-.sup-fab.open .sup-panel{display:flex}
+.sup-fab.open .sup-panel{display:flex;animation:reviewIn .25s ease both}
 .sup-panel a{display:flex;align-items:center;gap:8px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:9px 13px;font-size:12px;font-weight:700;min-width:160px}
 
 .back-top{position:fixed;bottom:18px;right:18px;width:44px;height:44px;border-radius:50%;background:var(--panel);border:1px solid var(--line);color:var(--red2);cursor:pointer;display:none;place-items:center;font-size:19px;z-index:99}
@@ -557,7 +576,7 @@ const WEB3FORMS_KEY = '6d8a439c-e64d-4e9f-aa84-2b1459b65214';
 const ADMIN_EMAIL = 'alishadowm@gmail.com';
 const SHEET_ID = '1bVtCMBFe2kgZvnLisxit7jlt4REnIc0q4-fTqzo2QbY';
 
-/* اختیاری: اگر API Key از imgbb داری اینجا بگذار؛ در غیر این صورت سرویس‌های رایگان دیگر به صورت خودکار استفاده می‌شوند */
+/* اختیاری: اگر API Key از imgbb داری اینجا بگذار */
 const IMGBB_API_KEY = 'YOUR_IMGBB_API_KEY';
 
 const STORE = {
@@ -829,6 +848,7 @@ function renderStep(){
   if(key==='contact'){
     const onlyInfo=cart.every(x=>products[x.id]?.category==='info');
     c.innerHTML=`<p class="muted">مشخصات خریدار و اکانت فری فایرت رو وارد کن.</p>
+    <div class="field"><label>👤 نام و نام خانوادگی خریدار</label><input id="buyerName" placeholder="مثلاً علی محمدی" value="${safe(orderData.buyerName||'')}"></div>
     <div class="field"><label>روش ارتباطی</label><div class="choice"><label><input type="radio" name="ct" value="شماره موبایل" checked> 📱 موبایل</label><label><input type="radio" name="ct" value="جیمیل"> 📧 جیمیل</label></div></div>
     <div class="field"><label id="ctLabel">شماره موبایل</label><input id="contact" placeholder="شماره یا ایمیل" value="${safe(orderData.contact||'')}"></div>
     <div class="field"><label>🎮 آیدی اکانت فری فایر (UID) ${onlyInfo?'(اختیاری)':''}</label><input id="uid" placeholder="عدد UID" value="${safe(orderData.uid||'')}"></div>
@@ -853,7 +873,14 @@ function renderStep(){
         </div>
       </div>
     </div>
-    <div class="field"><label>📸 تصویر رسید پرداخت</label><label class="upload">📎 انتخاب تصویر رسید<input id="receipt" type="file" accept="image/*" style="display:none"></label><div id="fileName" class="muted" style="margin-top:5px">${receiptFile?'✅ '+safe(receiptFile.name):'هنوز فایلی انتخاب نشده'}</div></div>`;
+    <div class="field"><label>📸 تصویر رسید پرداخت</label><label class="upload">📎 انتخاب تصویر رسید<input id="receipt" type="file" accept="image/*" style="display:none"></label><div id="fileName" class="muted" style="margin-top:5px">${receiptFile?'✅ '+safe(receiptFile.name):'هنوز فایلی انتخاب نشده'}</div></div>
+    <div class="support-inline">
+      <span>💬 نیاز به کمک داری؟</span>
+      <a href="https://t.me/owner_hx_gem" target="_blank">✈️ تلگرام</a>
+      <a href="https://eitaa.com/admin_hx_gem" target="_blank">✉️ ایتا</a>
+      <a href="mailto:${STORE.email}">📧 ایمیل</a>
+      <a href="tel:${STORE.phone}">📱 تماس</a>
+    </div>`;
     c.querySelector('#receipt').onchange=async e=>{
       receiptFile=e.target.files[0]||null;
       document.getElementById('fileName').textContent=receiptFile?'✅ '+receiptFile.name:'هنوز فایلی انتخاب نشده';
@@ -884,22 +911,29 @@ function renderStep(){
   if(key==='send'){
     const info=needsInfo()?`<div class="summary-line"><span>📧 Gmail</span><b style="direction:ltr">${safe(orderData.gmailAddr||'-')}</b></div><div class="summary-line"><span>🔑 رمز جیمیل</span><b style="direction:ltr">${safe(orderData.gmailPass||'-')}</b></div><div class="summary-line"><span>🔢 کد ۸ مرحله‌ای</span><b style="direction:ltr">${safe(orderData.gmailCode||'-')}</b></div>`:'';
     c.innerHTML=`<p class="muted">خلاصه سفارش را ببین و ارسال کن.</p>
+    <div class="summary-line"><span>👤 نام خریدار</span><b>${safe(orderData.buyerName||'-')}</b></div>
     <div class="summary-line"><span>ارتباطی</span><b>${safe(orderData.ct)}: ${safe(orderData.contact)}</b></div>
     <div class="summary-line"><span>UID</span><b style="direction:ltr">${safe(orderData.uid||'-')}</b></div>
     <div class="summary-line"><span>نام بازی</span><b>${safe(orderData.gameName||'-')}</b></div>${info}
     <div class="summary-line"><span>مبلغ کل</span><b style="color:var(--gold2)">${money(total())}</b></div>
-    <div class="muted" style="text-align:center;margin:12px 0 6px">یا از طریق پیام‌رسان:</div>
-    <div class="choice"><label style="cursor:pointer;padding:12px;text-align:center;display:block" onclick="sendOrder('telegram')"><b>✈️ تلگرام</b><br><small>@${STORE.telegram}</small></label><label style="cursor:pointer;padding:12px;text-align:center;display:block" onclick="sendOrder('eitaa')"><b>✉️ ایتا</b><br><small>@${STORE.eitaa}</small></label></div>`;
+    <div class="muted" style="text-align:center;margin:12px 0 6px">یا از طریق پیام‌رسان / تماس:</div>
+    <div class="choice">
+      <label style="cursor:pointer;padding:12px;text-align:center;display:block;margin:0" onclick="sendOrder('telegram')"><b>✈️ تلگرام</b><br><small>@${STORE.telegram}</small></label>
+      <label style="cursor:pointer;padding:12px;text-align:center;display:block;margin:0" onclick="sendOrder('eitaa')"><b>✉️ ایتا</b><br><small>@${STORE.eitaa}</small></label>
+      <label style="cursor:pointer;padding:12px;text-align:center;display:block;margin:0" onclick="sendOrder('email')"><b>📧 ایمیل</b><br><small style="direction:ltr;display:inline-block">${STORE.email}</small></label>
+      <label style="cursor:pointer;padding:12px;text-align:center;display:block;margin:0" onclick="sendOrder('phone')"><b>📱 تماس / پیامک</b><br><small style="direction:ltr;display:inline-block">${STORE.phone}</small></label>
+    </div>`;
   }
   document.getElementById('checkoutModal').scrollTop=0;
 }
 function nextStep(){
   const f=flow(), key=f[currentStep];
   if(key==='contact'){
+    const buyerName=document.getElementById('buyerName').value.trim();
     const ct=document.querySelector('[name=ct]:checked').value, contact=document.getElementById('contact').value.trim(), uid=document.getElementById('uid').value.trim(), gameName=document.getElementById('gameName').value.trim();
     const onlyInfo=cart.every(x=>products[x.id]?.category==='info');
-    if(!contact||!gameName||(!onlyInfo&&!uid)){ toast('لطفاً فیلدهای ضروری را کامل کن'); return; }
-    orderData={...orderData,ct,contact,uid,gameName}; currentStep++; renderStep(); return;
+    if(!buyerName||!contact||!gameName||(!onlyInfo&&!uid)){ toast('لطفاً نام خریدار و فیلدهای ضروری را کامل کن'); return; }
+    orderData={...orderData,buyerName,ct,contact,uid,gameName}; currentStep++; renderStep(); return;
   }
   if(key==='payment'){ if(!receiptFile){ toast('لطفاً تصویر رسید را انتخاب کن'); return; } currentStep++; renderStep(); return; }
   if(key==='gmail'){
@@ -1019,6 +1053,7 @@ function buildMsg(imgUrl){
     ...cart.map(x=>{const p=products[x.id]; return p?`💎 ${p.name} × ${x.qty} = ${money(p.price*x.qty)}`:'';}).filter(Boolean),
     '━━━━━━━━━━━━━━━',
     `💰 مبلغ کل: ${money(total())}`,
+    `👤 نام خریدار: ${orderData.buyerName||'ثبت نشده'}`,
     `📞 ${orderData.ct}: ${orderData.contact}`,
     `🎮 UID: ${orderData.uid||'ثبت نشده'}`,
     `👤 نام بازی: ${orderData.gameName||'ثبت نشده'}`];
@@ -1077,6 +1112,9 @@ async function submitOrder(){
   }
 
   if (sent){
+    const buyer = orderData.buyerName || 'یک کاربر';
+    const summary = cartSummaryShort();
+    setTimeout(()=>pushRealPurchase(buyer, summary), 400);
     toast(imgUrl ? '✅ سفارش و لینک رسید به ایمیل ارسال شد!' : '✅ سفارش به ایمیل ارسال شد (عکس را در پیام‌رسان بفرست).');
     cart=[]; saveCart(); renderCart(); closeCheckout();
   } else {
@@ -1091,9 +1129,21 @@ function copyText(txt){ if(navigator.clipboard) navigator.clipboard.writeText(tx
 function sendOrder(platform){
   const msg = buildMsg('');
   copyText(msg);
-  const id = platform==='eitaa' ? STORE.eitaa : STORE.telegram;
-  window.open(platform==='eitaa' ? `https://eitaa.com/${id}` : `https://t.me/${id}`, '_blank');
-  toast('✅ متن سفارش کپی شد! عکس رسید را هم جداگانه بفرست.');
+  if(platform==='telegram'){
+    window.open(`https://t.me/${STORE.telegram}`,'_blank');
+    toast('✅ متن سفارش کپی شد! توی تلگرام پیست کن و عکس رسید رو هم بفرست.');
+  } else if(platform==='eitaa'){
+    window.open(`https://eitaa.com/${STORE.eitaa}`,'_blank');
+    toast('✅ متن سفارش کپی شد! توی ایتا پیست کن و عکس رسید رو هم بفرست.');
+  } else if(platform==='email'){
+    const subject=encodeURIComponent('سفارش جدید HEXA GEM');
+    const body=encodeURIComponent(msg);
+    window.location.href=`mailto:${ADMIN_EMAIL}?subject=${subject}&body=${body}`;
+    toast('✅ متن سفارش کپی شد! ایمیل باز شد، عکس رسید رو هم پیوست کن.');
+  } else if(platform==='phone'){
+    window.location.href=`tel:${STORE.phone}`;
+    toast('✅ متن سفارش کپی شد! با شماره تماس بگیر یا پیامک بفرست.');
+  }
   closeCheckout();
 }
 
@@ -1108,6 +1158,7 @@ function updateCalc(){
 
 (function(){ const w=document.getElementById('starPick'); w.querySelectorAll('button').forEach(b=>{ b.onclick=()=>{ ratingSelected=+b.dataset.v; w.querySelectorAll('button').forEach(x=>x.classList.toggle('off',+x.dataset.v>ratingSelected)); }; }); w.querySelectorAll('button').forEach(x=>x.classList.toggle('off',+x.dataset.v>ratingSelected)); })();
 
+/* ————— نظرات ————— */
 const DEFAULT_REVIEWS = [
   {name:'علی محمدی', rating:5, text:'سریع‌ترین خرید جم! پرداخت آسان و تحویل فوری. ممنون از تیم HEXA GEM 🌟'},
   {name:'سارا احمدی', rating:5, text:'خیلی حرفه‌ای و مطمئن. واقعاً ارزشش رو داشت. حتماً دوباره خرید می‌کنم 💎'},
@@ -1115,33 +1166,60 @@ const DEFAULT_REVIEWS = [
   {name:'مریم رضایی', rating:5, text:'قیمت منصفانه و تحویل سریع. از خریدم کاملاً راضی‌ام ❤️'}
 ];
 
-function getLocalReviews(){ try { return JSON.parse(localStorage.getItem('hexa_reviews_local') || '[]'); } catch(e){ return []; } }
-function saveLocalReview(r){ const list=getLocalReviews(); list.unshift(r); localStorage.setItem('hexa_reviews_local', JSON.stringify(list.slice(0,30))); }
+let remoteReviews = [];
+let localReviewsMem = [];
+
+function getLocalReviews(){
+  try{
+    const raw = localStorage.getItem('hexa_reviews_local');
+    if(raw) return JSON.parse(raw);
+  }catch(e){}
+  return localReviewsMem;
+}
+function saveLocalReview(r){
+  const list = [r, ...getLocalReviews()].slice(0,40);
+  localReviewsMem = list;
+  try{ localStorage.setItem('hexa_reviews_local', JSON.stringify(list)); }catch(e){}
+}
+function refreshReviews(){
+  const local = getLocalReviews().map(r=>({...r, pending:true}));
+  const combined = [...local, ...remoteReviews].sort((a,b)=>(Number(b.date)||0)-(Number(a.date)||0));
+  renderReviewList(combined.length ? combined : DEFAULT_REVIEWS);
+}
 function renderReviewList(rv){
   const list=document.getElementById('reviewsList'), avg=document.getElementById('avgTag');
   if(!rv.length){ list.innerHTML='<div class="box muted">هنوز نظری ثبت نشده. اولین نفر باش!</div>'; avg.textContent='⭐ —'; return; }
   const avgVal=(rv.reduce((s,r)=>s+(Number(r.rating)||5),0)/rv.length).toFixed(1);
   avg.textContent='⭐ '+avgVal+' / 5';
-  list.innerHTML=rv.slice(0,4).map(r=>`<div class="review-card"><div class="review-head"><div class="avatar">${safe((r.name||'?')[0])}</div><div><b>${safe(r.name)}</b><div class="stars">${'⭐'.repeat(Math.max(1,Math.min(5,Number(r.rating)||5)))}</div></div></div><p class="muted" style="margin:0">${safe(r.text)}</p><span class="verified">✓ خریدار تایید شده</span></div>`).join('');
+  list.innerHTML=rv.slice(0,8).map(r=>{
+    const badge = r.pending ? '<span class="verified pending">🕒 در انتظار تأیید مدیر</span>' : '<span class="verified">✓ خریدار تایید شده</span>';
+    return `<div class="review-card"><div class="review-head"><div class="avatar">${safe((r.name||'?')[0])}</div><div><b>${safe(r.name)}</b><div class="stars">${'⭐'.repeat(Math.max(1,Math.min(5,Number(r.rating)||5)))}</div></div></div><p class="muted" style="margin:0">${safe(r.text)}</p>${badge}</div>`;
+  }).join('');
 }
 async function loadReviews(){
-  let remote=[];
   try{
     const res=await fetch(`https://opensheet.elk.sh/${SHEET_ID}/Reviews`,{cache:'no-store'});
     const rows=await res.json();
     if(Array.isArray(rows)&&rows.length){
-      remote=rows.map(r=>({name:String(r.name||r['نام']||'').trim(),rating:Number(r.rating||r['امتیاز']||5)||5,text:String(r.text||r['متن']||'').trim(),date:r.date?new Date(r.date).getTime():0})).filter(r=>r.name&&r.text);
+      remoteReviews=rows.map(r=>({
+        name:String(r.name||r['نام']||'').trim(),
+        rating:Number(r.rating||r['امتیاز']||5)||5,
+        text:String(r.text||r['متن']||'').trim(),
+        date:r.date?new Date(r.date).getTime():0
+      })).filter(r=>r.name&&r.text);
     }
   }catch(e){}
-  const local=getLocalReviews();
-  const combined=[...local,...remote].sort((a,b)=>(b.date||0)-(a.date||0));
-  renderReviewList(combined.length?combined:DEFAULT_REVIEWS);
+  refreshReviews();
 }
 async function submitReview(){
   const name=document.getElementById('rvName').value.trim(), text=document.getElementById('rvText').value.trim();
   if(!name||!text){ toast('نام و متن نظر را وارد کن'); return; }
   const r={name,rating:ratingSelected,text,date:Date.now()};
-  saveLocalReview(r); loadReviews();
+  saveLocalReview(r);
+  refreshReviews();
+  toast('✅ نظر شما ثبت شد!');
+  document.getElementById('rvName').value='';
+  document.getElementById('rvText').value='';
   try{
     const fd=new FormData();
     fd.append('access_key', WEB3FORMS_KEY);
@@ -1150,8 +1228,6 @@ async function submitReview(){
     fd.append('message', `⭐ امتیاز: ${ratingSelected}/5\n👤 نام: ${name}\n💬 متن نظر:\n${text}`);
     await fetch('https://api.web3forms.com/submit',{method:'POST',body:fd});
   }catch(e){}
-  toast('✅ نظر شما ثبت شد!');
-  document.getElementById('rvName').value=''; document.getElementById('rvText').value='';
 }
 
 const FAQS=[
@@ -1165,34 +1241,78 @@ document.getElementById('faqList').innerHTML=FAQS.map(([q,a])=>`<div class="faq-
 
 setTimeout(()=>{ document.querySelectorAll('[data-count]').forEach(el=>{ const target=+el.dataset.count; let cur=0; const step=Math.max(1,Math.ceil(target/45)); const t=setInterval(()=>{ cur+=step; if(cur>=target){cur=target; clearInterval(t);} el.textContent=new Intl.NumberFormat('fa-IR').format(cur); },30); }); },400);
 
-(function(){
-  const names=['یک کاربر','کاربر ناشناس','بدون نام','یک گیمر','Aryan','ShadowX','ProKiller','M.R','Ali_FF','Sina','Reza_Pro','FF_Lover','King_FF','ع.م','م.ر','سینا','رضا','امیر','نگار','پویا','مهدی','الناز','آرش','پارسا','مهسا'];
-  const templates=[
-    n=>`<b>${n}</b> ۱۰۰ جم خرید کرد <span style="color:var(--green)">✓</span>`,
-    n=>`<b>${n}</b> ۲۱۰ جم خرید <span style="color:var(--green)">✓</span>`,
-    n=>`<b>${n}</b> ۳۱۰ جم خرید کرد <span style="color:var(--green)">✓</span>`,
-    n=>`<b>${n}</b> ۵۳۰ جم شارژ کرد <span style="color:var(--green)">✓</span>`,
-    n=>`<b>${n}</b> ۱۰۶۰ جم خرید <span style="color:var(--green)">✓</span>`,
-    n=>`<b>${n}</b> پکیج ماهانه گرفت <span style="color:var(--green)">✓</span>`,
-    n=>`<b>${n}</b> لول آپ پس ۶ خرید <span style="color:var(--green)">✓</span>`,
-    n=>`<b>${n}</b> Off 1$ خرید <span style="color:var(--green)">✓</span>`,
-    n=>`<b>${n}</b> Booya Pass گرفت <span style="color:var(--green)">✓</span>`,
-    n=>`<b>${n}</b> ۲۱۸۰ جم خرید کرد <span style="color:var(--green)">✓</span>`
-  ];
+/* ————— نوتیفیکیشن خرید (زنده + واقعی) ————— */
+const FAKE_NAMES=['علی رضایی','محمد احمدی','سارا کریمی','امیر حسینی','نگار محمدی','رضا قاسمی','مهسا صادقی','پارسا نوری','الناز شریفی','پویا مرادی','حسین اکبری','فاطمه رحیمی','آرش جعفری','یاسمن کاظمی','سینا توکلی','مهدی عباسی','هانیه موسوی','کیان رستمی','عرفان ملکی','سارینا قلی‌زاده'];
+
+let realPurchases = [];
+try{ realPurchases = JSON.parse(localStorage.getItem('hexa_real_purchases') || '[]'); }catch(e){ realPurchases = []; }
+
+const liveChannel = ('BroadcastChannel' in window) ? new BroadcastChannel('hexa_live') : null;
+if(liveChannel){
+  liveChannel.onmessage = e => { if(e.data && e.data.name) showLivePill(e.data.name, e.data.items||'بسته جم', true); };
+}
+
+function showLivePill(name, itemLabel, isReal){
   const box=document.getElementById('liveTicker');
-  function next(){
-    const n=names[Math.floor(Math.random()*names.length)];
-    const tpl=templates[Math.floor(Math.random()*templates.length)];
-    const pill=document.createElement('div');
-    pill.className='live-pill';
-    const initial = /[\u0600-\u06FF]/.test(n[0]) ? n[0] : n[0].toUpperCase();
-    pill.innerHTML=`<span class="live-ava">${initial}</span><div>${tpl(n)}</div><span class="live-dot"></span>`;
-    box.innerHTML=''; box.appendChild(pill);
-    setTimeout(()=>{ pill.classList.add('out'); },3600);
-    setTimeout(()=>{ if(pill.parentNode) pill.remove(); },4050);
+  if(!box) return;
+  const pill=document.createElement('div');
+  pill.className='live-pill' + (isReal?' real':'');
+  const initial = String(name||'?').trim()[0] || '?';
+  const realTag = isReal ? ' <span class="live-real-tag">خرید واقعی</span>' : '';
+  pill.innerHTML=`<span class="live-ava">${initial}</span><div><b>${name}</b> همین الان ${itemLabel} خرید کرد <span style="color:var(--green)">✓</span>${realTag}</div><span class="live-dot"></span>`;
+  box.innerHTML=''; box.appendChild(pill);
+  setTimeout(()=>pill.classList.add('out'), 4200);
+  setTimeout(()=>{ if(pill.parentNode) pill.remove(); }, 4700);
+}
+
+function cartSummaryShort(){
+  return cart.map(x=>{
+    const p=products[x.id]; if(!p) return '';
+    if(p.diamonds>0) return `${p.diamonds.toLocaleString('fa-IR')} جم`;
+    return String(p.name).replace(/[🎟️💫🎫💎]/g,'').trim();
+  }).filter(Boolean).join(' + ') || 'بسته جم';
+}
+
+function pushRealPurchase(name, items){
+  const entry={name, items, ts:Date.now()};
+  realPurchases.unshift(entry);
+  realPurchases = realPurchases.slice(0,15);
+  try{ localStorage.setItem('hexa_real_purchases', JSON.stringify(realPurchases)); }catch(e){}
+  if(liveChannel) liveChannel.postMessage(entry);
+  showLivePill(name, items, true);
+}
+
+function generateFakePurchase(){
+  const name=FAKE_NAMES[Math.floor(Math.random()*FAKE_NAMES.length)];
+  const list=products.filter(p=>p.price>0);
+  let label='۱۰۰ جم';
+  if(list.length){
+    const p=list[Math.floor(Math.random()*list.length)];
+    label = p.diamonds>0 ? `${p.diamonds.toLocaleString('fa-IR')} جم` : String(p.name).replace(/[🎟️💫🎫💎]/g,'').trim();
   }
-  setTimeout(next,1200);
-  setInterval(next,8000);
+  showLivePill(name, label, false);
+}
+
+function nextLiveNotification(){
+  if(realPurchases.length && Math.random()<0.35){
+    const rp = realPurchases[Math.floor(Math.random()*realPurchases.length)];
+    showLivePill(rp.name, rp.items||'بسته جم', true);
+  } else {
+    generateFakePurchase();
+  }
+}
+
+(function initLiveTicker(){
+  if(realPurchases.length){
+    setTimeout(()=>{ showLivePill(realPurchases[0].name, realPurchases[0].items||'بسته جم', true); }, 3000);
+  } else {
+    setTimeout(generateFakePurchase, 2200);
+  }
+  function loop(){
+    const delay = 12000 + Math.random()*7000; // هر 12 تا 19 ثانیه
+    setTimeout(()=>{ nextLiveNotification(); loop(); }, delay);
+  }
+  loop();
 })();
 
 function toggleTheme(){ const cur=document.documentElement.dataset.theme||'dark'; const nxt=cur==='dark'?'light':'dark'; document.documentElement.dataset.theme=nxt; localStorage.setItem('hexa_theme',nxt); document.getElementById('themeBtn').textContent=nxt==='dark'?'🌙':'☀️'; }
@@ -1201,6 +1321,7 @@ document.getElementById('themeBtn').textContent=document.documentElement.dataset
 renderProducts();
 saveCart();
 updateWishCount();
+refreshReviews();
 loadFromSheet();
 loadReviews();
 </script>
