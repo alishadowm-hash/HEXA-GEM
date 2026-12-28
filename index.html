@@ -5,7 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>HEXA GEM | فروشگاه جم فری فایر</title>
 
-<!-- Open Graph / Telegram & Social Preview -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="HEXA GEM">
 <meta property="og:title" content="HEXA GEM | فروشگاه جم فری فایر">
@@ -112,7 +111,6 @@ header{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 8
 .neon-sub{margin-top:8px;font-family:Orbitron,sans-serif;font-size:9px;letter-spacing:2px;color:#ffd6de}
 #topPlaceholder{min-height:8px}
 
-/* ————— اسلایدر بنرها ————— */
 .hero-slider-wrap{max-width:860px;margin:18px auto 12px}
 .hero-slider{position:relative;width:100%;aspect-ratio:16/9;border-radius:22px;overflow:hidden;border:1px solid rgba(255,46,77,.45);box-shadow:0 14px 40px rgba(0,0,0,.65),0 0 32px rgba(255,46,77,.25);touch-action:pan-y;user-select:none;background:#0d0713}
 .slider-track{display:flex;height:100%;direction:ltr;transition:transform .45s cubic-bezier(.2,.7,.2,1)}
@@ -192,12 +190,9 @@ header{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 8
 .box small{color:var(--muted);font-size:11px;line-height:1.7}
 .stars{color:var(--gold2);font-size:12px}
 .verified{display:inline-block;margin-top:6px;padding:2px 8px;background:rgba(64,214,154,.15);color:var(--green);border:1px solid rgba(64,214,154,.3);border-radius:20px;font-size:10px}
-.verified.pending{background:rgba(255,180,58,.15);color:var(--gold2);border:1px solid rgba(255,180,58,.35)}
 
 .reviews-layout{display:grid;grid-template-columns:1.3fr 1fr;gap:14px;align-items:start}
-.reviews-list{display:flex;flex-direction:column;gap:10px;max-height:640px;overflow-y:auto;padding-left:4px}
-.reviews-list::-webkit-scrollbar{width:6px}
-.reviews-list::-webkit-scrollbar-thumb{background:var(--line);border-radius:10px}
+.reviews-list{display:flex;flex-direction:column;gap:10px}
 .review-card{padding:14px;border-radius:16px;border:1px solid var(--line);background:var(--card);animation:reviewIn .35s ease both}
 @keyframes reviewIn{from{opacity:0;transform:translateY(8px)}}
 .review-head{display:flex;align-items:center;gap:10px;margin-bottom:8px}
@@ -284,10 +279,12 @@ footer{border-top:1px solid var(--line);background:var(--bg2);padding:24px 0 90p
 
 .live-ticker{position:fixed;bottom:76px;right:16px;z-index:95;max-width:calc(100% - 90px);pointer-events:none}
 .live-pill{display:flex;align-items:center;gap:9px;background:var(--panel);border:1px solid rgba(255,46,77,.65);border-radius:14px;padding:9px 13px;box-shadow:0 8px 24px rgba(0,0,0,.65);font-size:12px;color:var(--text);animation:liveIn .35s cubic-bezier(.2,.8,.2,1) both}
-.live-pill.real{border-color:var(--green);box-shadow:0 8px 24px rgba(0,0,0,.65),0 0 18px rgba(64,214,154,.35)}
+.live-pill.real{border-color:var(--green);box-shadow:0 8px 24px rgba(0,0,0,.65),0 0 18px rgba(64,214,154,.4)}
 .live-pill.out{animation:liveOut .35s ease both}
 .live-ava{width:30px;height:30px;border-radius:50%;flex:none;display:grid;place-items:center;background:linear-gradient(135deg,var(--red),var(--purple));color:#fff;font-weight:900;font-size:13px}
+.live-pill.real .live-ava{background:linear-gradient(135deg,var(--green),#22d3ee)}
 .live-pill b{color:var(--red2)}
+.live-pill.real b{color:var(--green)}
 .live-dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 8px var(--green);flex:none}
 .live-real-tag{background:rgba(64,214,154,.18);color:var(--green);border:1px solid rgba(64,214,154,.4);border-radius:20px;padding:1px 7px;font-size:9px;font-weight:900;margin-right:4px}
 @keyframes liveIn{from{opacity:0;transform:translateY(18px) scale(.95)}}
@@ -394,7 +391,6 @@ footer{border-top:1px solid var(--line);background:var(--bg2);padding:24px 0 90p
 
 <div id="topPlaceholder"></div>
 
-<!-- ————— اسلایدر بنرها ————— -->
 <section class="hero-slider-wrap" aria-label="بنرهای تبلیغاتی HEXA GEM">
   <div class="hero-slider" id="heroSlider">
     <div class="slider-track" id="sliderTrack">
@@ -458,7 +454,7 @@ footer{border-top:1px solid var(--line);background:var(--bg2);padding:24px 0 90p
 
 <section class="section" id="reviews">
   <div class="section-head">
-    <div><h2>💬 نظرات واقعی مشتریان</h2><p>نظر خود را ثبت کنید؛ پس از تأیید نمایش داده می‌شود</p></div>
+    <div><h2>💬 نظرات واقعی مشتریان</h2><p>جدیدترین نظرات کاربران</p></div>
     <span class="tag" id="avgTag">⭐ —</span>
   </div>
   <div class="reviews-layout">
@@ -628,7 +624,7 @@ let currentFilter = 'all', discountApplied = 0, sending = false, ratingSelected 
 
 const money = n => new Intl.NumberFormat('fa-IR').format(n) + ' تومان';
 const safe = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function toast(m){ const el=document.getElementById('toast'); el.textContent=m; el.classList.add('show'); clearTimeout(window._tt); window._tt=setTimeout(()=>el.classList.remove('show'),3200); }
+function toast(m){ const el=document.getElementById('toast'); el.textContent=m; el.classList.add('show'); clearTimeout(window._tt); window._tt=setTimeout(()=>el.classList.remove('show'),3500); }
 
 (function(){
   const c=document.getElementById('particles');
@@ -637,86 +633,52 @@ function toast(m){ const el=document.getElementById('toast'); el.textContent=m; 
   setTimeout(()=>document.getElementById('loader').classList.add('hide'),600);
 })();
 
-/* ————— اسلایدر بنرها ————— */
+/* ————— اسلایدر ————— */
 let sliderIndex = 0, sliderTimer = null, sliderSwiped = false;
 const SLIDER_COUNT = 4;
-
 function renderSliderDots(){
-  const dots = document.getElementById('sliderDots');
-  if(!dots) return;
-  dots.innerHTML = Array.from({length: SLIDER_COUNT}, (_, i) =>
-    `<span class="${i === sliderIndex ? 'active' : ''}" onclick="event.stopPropagation();goToSlide(${i})"></span>`
-  ).join('');
+  const dots = document.getElementById('sliderDots'); if(!dots) return;
+  dots.innerHTML = Array.from({length: SLIDER_COUNT}, (_, i) => `<span class="${i === sliderIndex ? 'active' : ''}" onclick="event.stopPropagation();goToSlide(${i})"></span>`).join('');
 }
-
 function showSlide(i){
-  const track = document.getElementById('sliderTrack');
-  if(!track) return;
+  const track = document.getElementById('sliderTrack'); if(!track) return;
   sliderIndex = (i + SLIDER_COUNT) % SLIDER_COUNT;
   track.style.transform = `translateX(-${sliderIndex * 100}%)`;
   renderSliderDots();
 }
-
-function slideMove(dir){
-  showSlide(sliderIndex + dir);
-  restartSliderAuto();
-}
-
-function goToSlide(i){
-  showSlide(i);
-  restartSliderAuto();
-}
-
+function slideMove(dir){ showSlide(sliderIndex + dir); restartSliderAuto(); }
+function goToSlide(i){ showSlide(i); restartSliderAuto(); }
 function restartSliderAuto(){
   clearInterval(sliderTimer);
-  sliderTimer = setInterval(() => {
-    if(!document.hidden) showSlide(sliderIndex + 1);
-  }, 4500);
+  sliderTimer = setInterval(() => { if(!document.hidden) showSlide(sliderIndex + 1); }, 4500);
 }
-
 function handleSlideClick(action){
   if(sliderSwiped){ sliderSwiped = false; return; }
-  if(action === 'faq'){
-    document.getElementById('faq')?.scrollIntoView({behavior:'smooth', block:'start'});
-  } else if(action === 'howto'){
-    document.getElementById('howto')?.scrollIntoView({behavior:'smooth', block:'start'});
-  } else if(action === 'discounts'){
+  if(action === 'faq'){ document.getElementById('faq')?.scrollIntoView({behavior:'smooth', block:'start'}); }
+  else if(action === 'howto'){ document.getElementById('howto')?.scrollIntoView({behavior:'smooth', block:'start'}); }
+  else if(action === 'discounts'){
     document.getElementById('products')?.scrollIntoView({behavior:'smooth', block:'start'});
-    const ecoBtn = document.querySelector('.filter-btn[data-filter="economy"]');
-    if(ecoBtn) setFilter('economy', ecoBtn);
+    const b = document.querySelector('.filter-btn[data-filter="economy"]'); if(b) setFilter('economy', b);
     toast('🔥 بسته‌های تخفیف‌دار و اقتصادی نمایش داده شد');
   } else if(action === 'info'){
     document.getElementById('products')?.scrollIntoView({behavior:'smooth', block:'start'});
-    const infoBtn = document.querySelector('.filter-btn[data-filter="info"]');
-    if(infoBtn) setFilter('info', infoBtn);
+    const b = document.querySelector('.filter-btn[data-filter="info"]'); if(b) setFilter('info', b);
     toast('🔐 بسته‌های جم با اطلاعات نمایش داده شد');
   }
 }
-
 (function initHeroSlider(){
-  const slider = document.getElementById('heroSlider');
-  if(!slider) return;
-  showSlide(0);
-  restartSliderAuto();
-
+  const slider = document.getElementById('heroSlider'); if(!slider) return;
+  showSlide(0); restartSliderAuto();
   let startX = 0, startY = 0;
-  slider.addEventListener('touchstart', e => {
-    startX = e.touches[0].clientX;
-    startY = e.touches[0].clientY;
-    sliderSwiped = false;
-  }, {passive:true});
-
+  slider.addEventListener('touchstart', e => { startX = e.touches[0].clientX; startY = e.touches[0].clientY; sliderSwiped = false; }, {passive:true});
   slider.addEventListener('touchend', e => {
-    const dx = e.changedTouches[0].clientX - startX;
-    const dy = e.changedTouches[0].clientY - startY;
+    const dx = e.changedTouches[0].clientX - startX, dy = e.changedTouches[0].clientY - startY;
     if(Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)){
       sliderSwiped = true;
-      if(dx < 0) slideMove(1);
-      else slideMove(-1);
+      if(dx < 0) slideMove(1); else slideMove(-1);
       setTimeout(() => { sliderSwiped = false; }, 100);
     }
   }, {passive:true});
-
   slider.addEventListener('mouseenter', () => clearInterval(sliderTimer));
   slider.addEventListener('mouseleave', () => restartSliderAuto());
 })();
@@ -973,7 +935,7 @@ function dataURLtoBlob(dataUrl){
 }
 
 /* ————— آپلود سریع و موازی عکس روی چند سرویس رایگان ————— */
-async function fetchWithTimeout(url, options, ms=8000){
+async function fetchWithTimeout(url, options, ms=12000){
   const ctrl = new AbortController();
   const timer = setTimeout(()=>ctrl.abort(), ms);
   try{
@@ -985,65 +947,78 @@ async function fetchWithTimeout(url, options, ms=8000){
     throw e;
   }
 }
-async function uploadToImgBB(blob){
-  if(!IMGBB_API_KEY || IMGBB_API_KEY === 'YOUR_IMGBB_API_KEY') throw new Error('no key');
+async function uploadToCatbox(blob){
   const fd = new FormData();
-  fd.append('key', IMGBB_API_KEY);
-  fd.append('image', receiptBase64);
-  const res = await fetchWithTimeout('https://api.imgbb.com/1/upload', {method:'POST', body:fd}, 8000);
-  const data = await res.json();
-  if(data.success && data.data?.url) return data.data.url;
-  throw new Error('imgbb fail');
+  fd.append('reqtype', 'fileupload');
+  fd.append('fileToUpload', blob, 'receipt.jpg');
+  const res = await fetchWithTimeout('https://catbox.moe/user/api.php', {method:'POST', body:fd}, 12000);
+  const txt = (await res.text()).trim();
+  if(/^https?:\/\//i.test(txt)) return txt;
+  throw new Error('catbox fail');
+}
+async function uploadToLitterbox(blob){
+  const fd = new FormData();
+  fd.append('reqtype', 'fileupload');
+  fd.append('time', '72h');
+  fd.append('fileToUpload', blob, 'receipt.jpg');
+  const res = await fetchWithTimeout('https://litterbox.catbox.moe/resources/internals/api.php', {method:'POST', body:fd}, 12000);
+  const txt = (await res.text()).trim();
+  if(/^https?:\/\//i.test(txt)) return txt;
+  throw new Error('litterbox fail');
 }
 async function uploadToTelegraph(blob){
   const fd = new FormData();
   fd.append('file', blob, 'receipt.jpg');
-  const res = await fetchWithTimeout('https://telegra.ph/upload', {method:'POST', body:fd}, 8000);
+  const res = await fetchWithTimeout('https://telegra.ph/upload', {method:'POST', body:fd}, 12000);
   const data = await res.json();
   if(Array.isArray(data) && data[0]?.src) return 'https://telegra.ph' + data[0].src;
   throw new Error('telegraph fail');
 }
+async function uploadToUguu(blob){
+  const fd = new FormData();
+  fd.append('files[]', blob, 'receipt.jpg');
+  const res = await fetchWithTimeout('https://uguu.se/upload?output=text', {method:'POST', body:fd}, 12000);
+  const txt = (await res.text()).trim();
+  if(/^https?:\/\//i.test(txt)) return txt;
+  throw new Error('uguu fail');
+}
 async function uploadToTmpfiles(blob){
   const fd = new FormData();
   fd.append('file', blob, 'receipt.jpg');
-  const res = await fetchWithTimeout('https://tmpfiles.org/api/v1/upload', {method:'POST', body:fd}, 8000);
+  const res = await fetchWithTimeout('https://tmpfiles.org/api/v1/upload', {method:'POST', body:fd}, 12000);
   const data = await res.json();
   if(data.status === 'success' && data.data?.url){
     return data.data.url.replace('tmpfiles.org/', 'tmpfiles.org/dl/');
   }
   throw new Error('tmpfiles fail');
 }
-async function uploadToUguu(blob){
+async function uploadToImgBB(blob){
+  if(!IMGBB_API_KEY || IMGBB_API_KEY === 'YOUR_IMGBB_API_KEY') throw new Error('no key');
   const fd = new FormData();
-  fd.append('files[]', blob, 'receipt.jpg');
-  const res = await fetchWithTimeout('https://uguu.se/upload?output=text', {method:'POST', body:fd}, 8000);
-  const txt = (await res.text()).trim();
-  if(/^https?:\/\//i.test(txt)) return txt;
-  throw new Error('uguu fail');
-}
-async function uploadToCatbox(blob){
-  const fd = new FormData();
-  fd.append('reqtype', 'fileupload');
-  fd.append('fileToUpload', blob, 'receipt.jpg');
-  const res = await fetchWithTimeout('https://catbox.moe/user/api.php', {method:'POST', body:fd}, 8000);
-  const txt = (await res.text()).trim();
-  if(/^https?:\/\//i.test(txt)) return txt;
-  throw new Error('catbox fail');
+  fd.append('key', IMGBB_API_KEY);
+  fd.append('image', receiptBase64);
+  const res = await fetchWithTimeout('https://api.imgbb.com/1/upload', {method:'POST', body:fd}, 12000);
+  const data = await res.json();
+  if(data.success && data.data?.url) return data.data.url;
+  throw new Error('imgbb fail');
 }
 async function uploadReceiptToHost(){
   if(!receiptBase64) return '';
   const blob = dataURLtoBlob('data:' + receiptMime + ';base64,' + receiptBase64);
   const uploaders = [
-    uploadToTelegraph(blob),
-    uploadToTmpfiles(blob),
-    uploadToUguu(blob),
     uploadToCatbox(blob),
-    uploadToImgBB(blob)
+    uploadToTelegraph(blob),
+    uploadToUguu(blob),
+    uploadToLitterbox(blob),
+    uploadToTmpfiles(blob)
   ];
+  if(IMGBB_API_KEY && IMGBB_API_KEY !== 'YOUR_IMGBB_API_KEY') uploaders.push(uploadToImgBB(blob));
   try{
-    return await Promise.any(uploaders);
+    const url = await Promise.any(uploaders);
+    console.log('✅ Receipt uploaded:', url);
+    return url;
   }catch(e){
-    console.error('All uploaders failed:', e);
+    console.error('❌ All uploaders failed:', e);
     return '';
   }
 }
@@ -1058,11 +1033,8 @@ function buildMsg(imgUrl){
     `🎮 UID: ${orderData.uid||'ثبت نشده'}`,
     `👤 نام بازی: ${orderData.gameName||'ثبت نشده'}`];
   if(needsInfo()) lines.push('🔐 اطلاعات جیمیل:',`📧 ${orderData.gmailAddr||'-'}`,`🔑 ${orderData.gmailPass||'-'}`,`🔢 ${orderData.gmailCode||'-'}`);
-  if(imgUrl){
-    lines.push('', '📸 تصویر رسید پرداخت (لینک مستقیم):', imgUrl);
-  } else {
-    lines.push('', '⚠️ آپلود خودکار عکس ناموفق بود؛ لطفاً عکس رسید را در تلگرام/ایتا بفرستید.');
-  }
+  if(imgUrl){ lines.push('', '📸 تصویر رسید پرداخت (لینک مستقیم):', imgUrl); }
+  else { lines.push('', '⚠️ آپلود خودکار عکس ناموفق بود؛ لطفاً عکس رسید را در تلگرام/ایتا بفرستید.'); }
   return lines.join('\n');
 }
 
@@ -1076,14 +1048,14 @@ async function submitOrder(){
   }
 
   let imgUrl = '';
-  if (receiptBase64){
-    imgUrl = await uploadReceiptToHost();
-  }
+  if (receiptBase64) imgUrl = await uploadReceiptToHost();
 
   const msg = buildMsg(imgUrl);
+  const buyer = orderData.buyerName || 'یک کاربر';
+  const summary = cartSummaryShort();
+
   let sent = false;
 
-  /* ۱. ارسال ایمیل با Web3Forms */
   try {
     const fd = new FormData();
     fd.append('access_key', WEB3FORMS_KEY);
@@ -1096,7 +1068,6 @@ async function submitOrder(){
     if (data.success) sent = true;
   } catch(e){ console.error(e); }
 
-  /* ۲. پشتیبان FormSubmit */
   if (!sent){
     try {
       const fd = new FormData();
@@ -1112,9 +1083,7 @@ async function submitOrder(){
   }
 
   if (sent){
-    const buyer = orderData.buyerName || 'یک کاربر';
-    const summary = cartSummaryShort();
-    setTimeout(()=>pushRealPurchase(buyer, summary), 400);
+    pushRealPurchase(buyer, summary);
     toast(imgUrl ? '✅ سفارش و لینک رسید به ایمیل ارسال شد!' : '✅ سفارش به ایمیل ارسال شد (عکس را در پیام‌رسان بفرست).');
     cart=[]; saveCart(); renderCart(); closeCheckout();
   } else {
@@ -1158,7 +1127,7 @@ function updateCalc(){
 
 (function(){ const w=document.getElementById('starPick'); w.querySelectorAll('button').forEach(b=>{ b.onclick=()=>{ ratingSelected=+b.dataset.v; w.querySelectorAll('button').forEach(x=>x.classList.toggle('off',+x.dataset.v>ratingSelected)); }; }); w.querySelectorAll('button').forEach(x=>x.classList.toggle('off',+x.dataset.v>ratingSelected)); })();
 
-/* ————— نظرات ————— */
+/* ————— نظرات — ۴ تای جدیدترین همیشه نمایش داده می‌شود ————— */
 const DEFAULT_REVIEWS = [
   {name:'علی محمدی', rating:5, text:'سریع‌ترین خرید جم! پرداخت آسان و تحویل فوری. ممنون از تیم HEXA GEM 🌟'},
   {name:'سارا احمدی', rating:5, text:'خیلی حرفه‌ای و مطمئن. واقعاً ارزشش رو داشت. حتماً دوباره خرید می‌کنم 💎'},
@@ -1182,19 +1151,29 @@ function saveLocalReview(r){
   try{ localStorage.setItem('hexa_reviews_local', JSON.stringify(list)); }catch(e){}
 }
 function refreshReviews(){
-  const local = getLocalReviews().map(r=>({...r, pending:true}));
-  const combined = [...local, ...remoteReviews].sort((a,b)=>(Number(b.date)||0)-(Number(a.date)||0));
+  const local = getLocalReviews().map(r=>({...r, source:'local'}));
+  const remote = remoteReviews.map(r=>({...r, source:'remote'}));
+  const combined = [...local, ...remote].sort((a,b)=>(Number(b.date)||0)-(Number(a.date)||0));
   renderReviewList(combined.length ? combined : DEFAULT_REVIEWS);
 }
 function renderReviewList(rv){
   const list=document.getElementById('reviewsList'), avg=document.getElementById('avgTag');
   if(!rv.length){ list.innerHTML='<div class="box muted">هنوز نظری ثبت نشده. اولین نفر باش!</div>'; avg.textContent='⭐ —'; return; }
-  const avgVal=(rv.reduce((s,r)=>s+(Number(r.rating)||5),0)/rv.length).toFixed(1);
+  const top4 = rv.slice(0, 4);
+  const avgVal=(top4.reduce((s,r)=>s+(Number(r.rating)||5),0)/top4.length).toFixed(1);
   avg.textContent='⭐ '+avgVal+' / 5';
-  list.innerHTML=rv.slice(0,8).map(r=>{
-    const badge = r.pending ? '<span class="verified pending">🕒 در انتظار تأیید مدیر</span>' : '<span class="verified">✓ خریدار تایید شده</span>';
-    return `<div class="review-card"><div class="review-head"><div class="avatar">${safe((r.name||'?')[0])}</div><div><b>${safe(r.name)}</b><div class="stars">${'⭐'.repeat(Math.max(1,Math.min(5,Number(r.rating)||5)))}</div></div></div><p class="muted" style="margin:0">${safe(r.text)}</p>${badge}</div>`;
-  }).join('');
+  list.innerHTML=top4.map(r=>`
+    <div class="review-card">
+      <div class="review-head">
+        <div class="avatar">${safe((r.name||'?')[0])}</div>
+        <div>
+          <b>${safe(r.name)}</b>
+          <div class="stars">${'⭐'.repeat(Math.max(1,Math.min(5,Number(r.rating)||5)))}</div>
+        </div>
+      </div>
+      <p class="muted" style="margin:0">${safe(r.text)}</p>
+      <span class="verified">✓ خریدار تایید شده</span>
+    </div>`).join('');
 }
 async function loadReviews(){
   try{
@@ -1261,8 +1240,9 @@ function showLivePill(name, itemLabel, isReal){
   const realTag = isReal ? ' <span class="live-real-tag">خرید واقعی</span>' : '';
   pill.innerHTML=`<span class="live-ava">${initial}</span><div><b>${name}</b> همین الان ${itemLabel} خرید کرد <span style="color:var(--green)">✓</span>${realTag}</div><span class="live-dot"></span>`;
   box.innerHTML=''; box.appendChild(pill);
-  setTimeout(()=>pill.classList.add('out'), 4200);
-  setTimeout(()=>{ if(pill.parentNode) pill.remove(); }, 4700);
+  const dur = isReal ? 5500 : 4200;
+  setTimeout(()=>pill.classList.add('out'), dur);
+  setTimeout(()=>{ if(pill.parentNode) pill.remove(); }, dur + 500);
 }
 
 function cartSummaryShort(){
@@ -1294,7 +1274,7 @@ function generateFakePurchase(){
 }
 
 function nextLiveNotification(){
-  if(realPurchases.length && Math.random()<0.35){
+  if(realPurchases.length && Math.random()<0.5){
     const rp = realPurchases[Math.floor(Math.random()*realPurchases.length)];
     showLivePill(rp.name, rp.items||'بسته جم', true);
   } else {
@@ -1304,12 +1284,12 @@ function nextLiveNotification(){
 
 (function initLiveTicker(){
   if(realPurchases.length){
-    setTimeout(()=>{ showLivePill(realPurchases[0].name, realPurchases[0].items||'بسته جم', true); }, 3000);
+    setTimeout(()=>{ showLivePill(realPurchases[0].name, realPurchases[0].items||'بسته جم', true); }, 2500);
   } else {
     setTimeout(generateFakePurchase, 2200);
   }
   function loop(){
-    const delay = 12000 + Math.random()*7000; // هر 12 تا 19 ثانیه
+    const delay = 12000 + Math.random()*7000;
     setTimeout(()=>{ nextLiveNotification(); loop(); }, delay);
   }
   loop();
