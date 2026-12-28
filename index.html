@@ -4,6 +4,22 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>HEXA GEM | فروشگاه جم فری فایر</title>
+
+<!-- Open Graph / Telegram & Social Preview -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="HEXA GEM">
+<meta property="og:title" content="HEXA GEM | فروشگاه جم فری فایر">
+<meta property="og:description" content="خرید سریع، امن و حرفه‌ای جم فری فایر با پشتیبانی از روش آیدی و ورود با اطلاعات.">
+<meta property="og:url" content="https://hexa-gem.github.io/">
+<meta property="og:image" content="https://hexa-gem.github.io/og-cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="HEXA GEM | فروشگاه جم فری فایر">
+<meta name="twitter:description" content="خرید سریع، امن و حرفه‌ای جم فری فایر">
+<meta name="twitter:image" content="https://hexa-gem.github.io/og-cover.jpg">
+
+<link rel="icon" type="image/png" href="https://hexa-gem.github.io/favicon.png">
+<link rel="apple-touch-icon" href="https://hexa-gem.github.io/favicon.png">
+
 <script>
 document.documentElement.dataset.theme = localStorage.getItem('hexa_theme') || 'dark';
 </script>
@@ -490,6 +506,9 @@ const WEB3FORMS_KEY = '6d8a439c-e64d-4e9f-aa84-2b1459b65214';
 const ADMIN_EMAIL = 'alishadowm@gmail.com';
 const SHEET_ID = '1bVtCMBFe2kgZvnLisxit7jlt4REnIc0q4-fTqzo2QbY';
 
+/* اختیاری: اگر API Key از imgbb داری اینجا بگذار؛ در غیر این صورت از catbox.moe استفاده می‌شود */
+const IMGBB_API_KEY = 'YOUR_IMGBB_API_KEY';
+
 const STORE = {
   cardNumber:'6219861959430975', cardHolder:'فخری',
   telegram:'owner_hx_gem', eitaa:'admin_hx_gem',
@@ -534,7 +553,7 @@ let products = [
 
 let cart = JSON.parse(localStorage.getItem('hexa_cart') || '[]');
 let wishlist = JSON.parse(localStorage.getItem('hexa_wishlist') || '[]');
-let currentStep = 0, orderData = {}, receiptFile = null, receiptBase64 = null, receiptMime = 'image/jpeg';
+let currentStep = 0, orderData = {}, receiptFile = null, receiptBase64 = null, receiptMime = 'image/jpeg', receiptHostedUrl = '';
 let currentFilter = 'all', discountApplied = 0, sending = false, ratingSelected = 5;
 
 const money = n => new Intl.NumberFormat('fa-IR').format(n) + ' تومان';
@@ -657,7 +676,7 @@ function applyDiscount(){ const c=(document.getElementById('discountInput').valu
 
 function needsInfo(){ return cart.some(x=>products[x.id]?.category==='info'); }
 function flow(){ return needsInfo()?['contact','payment','gmail','send']:['contact','payment','send']; }
-function startCheckout(){ if(!cart.length) return; closeCart(); currentStep=0; orderData={}; receiptFile=null; receiptBase64=null; renderStep(); document.getElementById('checkoutModal').classList.add('show'); lockBody(true); }
+function startCheckout(){ if(!cart.length) return; closeCart(); currentStep=0; orderData={}; receiptFile=null; receiptBase64=null; receiptHostedUrl=''; renderStep(); document.getElementById('checkoutModal').classList.add('show'); lockBody(true); }
 function closeCheckout(){ document.getElementById('checkoutModal').classList.remove('show'); lockBody(false); }
 function prevStep(){ if(currentStep>0){ currentStep--; renderStep(); } }
 
@@ -702,7 +721,7 @@ function renderStep(){
     c.querySelector('#receipt').onchange=async e=>{
       receiptFile=e.target.files[0]||null;
       document.getElementById('fileName').textContent=receiptFile?'✅ '+receiptFile.name:'هنوز فایلی انتخاب نشده';
-      receiptBase64=null;
+      receiptBase64=null; receiptHostedUrl='';
       if(receiptFile){
         try{
           const out=await compressToBase64(receiptFile);
@@ -768,39 +787,80 @@ function compressToBase64(file){
         const cv=document.createElement('canvas'); cv.width=w; cv.height=h;
         cv.getContext('2d').drawImage(img,0,0,w,h);
         const dataUrl=cv.toDataURL('image/jpeg',0.62);
-        res({base64:dataUrl.split(',')[1], mime:'image/jpeg'});
+        res({base64:dataUrl.split(',')[1], mime:'image/jpeg', blob:dataURLtoBlob(dataUrl)});
       };
       img.onerror=rej; img.src=r.result;
     };
     r.onerror=rej; r.readAsDataURL(file);
   });
 }
+function dataURLtoBlob(dataUrl){
+  const [head, b64] = dataUrl.split(',');
+  const mime = head.match(/:(.*?);/)[1];
+  const bin = atob(b64);
+  const arr = new Uint8Array(bin.length);
+  for(let i=0;i<bin.length;i++) arr[i]=bin.charCodeAt(i);
+  return new Blob([arr], {type:mime});
+}
 
-function buildMsg(withImage){
+/* آپلود عکس در فضای ابری و گرفتن لینک مستقیم */
+async function uploadReceiptToHost(){
+  if(!receiptBase64) return '';
+  /* ۱. ImgBB (اگر کلید داری) */
+  if (IMGBB_API_KEY && IMGBB_API_KEY !== 'YOUR_IMGBB_API_KEY'){
+    try{
+      const fd = new FormData();
+      fd.append('key', IMGBB_API_KEY);
+      fd.append('image', receiptBase64);
+      const res = await fetch('https://api.imgbb.com/1/upload', {method:'POST', body:fd});
+      const data = await res.json();
+      if (data.success && data.data && data.data.url){
+        return data.data.url;
+      }
+    }catch(e){}
+  }
+  /* ۲. Catbox.moe (بدون نیاز به کلید) */
+  try{
+    const fd = new FormData();
+    const blob = dataURLtoBlob('data:'+receiptMime+';base64,'+receiptBase64);
+    fd.append('reqtype', 'fileupload');
+    fd.append('fileToUpload', new File([blob],'receipt.jpg',{type:receiptMime}));
+    const res = await fetch('https://catbox.moe/user/api.php', {method:'POST', body:fd});
+    const txt = await res.text();
+    if (txt && /^https?:\/\//i.test(txt.trim())) return txt.trim();
+  }catch(e){}
+  return '';
+}
+
+function buildMsg(imgUrl){
   const lines=['🛒 سفارش جدید HEXA GEM','━━━━━━━━━━━━━━━',...cart.map(x=>{const p=products[x.id]; return p?`💎 ${p.name} × ${x.qty} = ${money(p.price*x.qty)}`:'';}).filter(Boolean),'━━━━━━━━━━━━━━━',`💰 مبلغ کل: ${money(total())}`,`📞 ${orderData.ct}: ${orderData.contact}`,`🎮 UID: ${orderData.uid||'ثبت نشده'}`,`👤 نام بازی: ${orderData.gameName||'ثبت نشده'}`];
   if(needsInfo()) lines.push('🔐 اطلاعات جیمیل:',`📧 ${orderData.gmailAddr||'-'}`,`🔑 ${orderData.gmailPass||'-'}`,`🔢 ${orderData.gmailCode||'-'}`);
-  lines.push('', withImage ? '📸 تصویر رسید در ادامه همین ایمیل نمایش داده شده است.' : '⚠️ تصویر رسید ارسال نشد؛ لطفاً از پیام‌رسان بفرست.');
+  if (imgUrl) {
+    lines.push('', '📸 تصویر رسید پرداخت:', imgUrl);
+  } else {
+    lines.push('', '⚠️ تصویر رسید آپلود نشد؛ لطفاً از پیام‌رسان بفرست.');
+  }
   return lines.join('\n');
 }
 
-/* ارسال متن + عکس به صورت Base64 داخل ایمیل */
 async function submitOrder(){
   if(sending) return; sending=true;
   const btn=document.getElementById('submitOrderBtn');
-  if(btn){ btn.disabled=true; btn.textContent='⏳ در حال ارسال...'; }
+  if(btn){ btn.disabled=true; btn.textContent='⏳ در حال آپلود و ارسال...'; }
 
-  const hasImg = !!receiptBase64;
-  let msg = buildMsg(hasImg);
-  if (hasImg){
-    msg += '\n\n🖼 تصویر رسید (Base64):\ndata:' + receiptMime + ';base64,' + receiptBase64;
+  /* ۱. آپلود عکس و گرفتن لینک */
+  if (receiptBase64 && !receiptHostedUrl){
+    receiptHostedUrl = await uploadReceiptToHost();
   }
 
-  /* ۱. Web3Forms (متن + Base64 تصویر در متن) */
+  const msg = buildMsg(receiptHostedUrl);
+
+  /* ۲. ارسال به ایمیل با Web3Forms */
   let sent = false;
   try {
     const fd = new FormData();
     fd.append('access_key', WEB3FORMS_KEY);
-    fd.append('subject', 'سفارش جدید HEXA GEM' + (hasImg ? ' — با رسید' : ''));
+    fd.append('subject', 'سفارش جدید HEXA GEM');
     fd.append('from_name', 'HEXA GEM Store');
     fd.append('replyto', orderData.contact && orderData.contact.includes('@') ? orderData.contact : ADMIN_EMAIL);
     fd.append('message', msg);
@@ -809,20 +869,13 @@ async function submitOrder(){
     if (data.success) sent = true;
   } catch(e){}
 
-  /* ۲. FormSubmit پشتیبان (متن + تلاش برای پیوست) */
+  /* ۳. پشتیبان با FormSubmit */
   if (!sent){
     try {
       const fd = new FormData();
       fd.append('_subject', 'سفارش جدید HEXA GEM');
       fd.append('_captcha', 'false');
       fd.append('message', msg);
-      if (receiptBase64){
-        const byteChars = atob(receiptBase64);
-        const byteNums = new Array(byteChars.length);
-        for (let i=0;i<byteChars.length;i++) byteNums[i] = byteChars.charCodeAt(i);
-        const blob = new Blob([new Uint8Array(byteNums)], {type: receiptMime});
-        fd.append('attachment', new File([blob],'receipt.jpg',{type:receiptMime}));
-      }
       const res = await fetch('https://formsubmit.co/ajax/' + ADMIN_EMAIL, {
         method:'POST', headers:{'Accept':'application/json'}, body: fd
       });
@@ -832,11 +885,11 @@ async function submitOrder(){
   }
 
   if (sent){
-    toast(hasImg ? '✅ سفارش و رسید (به‌صورت تصویر) به جیمیل ارسال شد!' : '✅ سفارش به جیمیل ارسال شد!');
+    toast(receiptHostedUrl ? '✅ سفارش و لینک رسید به جیمیل ارسال شد!' : '✅ سفارش به جیمیل ارسال شد (عکس در پیام‌رسان بفرست).');
     cart=[]; saveCart(); renderCart(); closeCheckout();
   } else {
     toast('❌ خطا در ارسال — لطفاً از تلگرام/ایتا بفرست');
-    copyText(buildMsg(hasImg));
+    copyText(msg);
   }
   sending=false;
   if(btn){ btn.disabled=false; btn.textContent='📤 ارسال نهایی سفارش'; }
@@ -844,7 +897,7 @@ async function submitOrder(){
 
 function copyText(txt){ if(navigator.clipboard) navigator.clipboard.writeText(txt).catch(()=>{}); }
 function sendOrder(platform){
-  const msg=buildMsg(!!receiptBase64); copyText(msg);
+  const msg=buildMsg(receiptHostedUrl); copyText(msg);
   const id=platform==='eitaa'?STORE.eitaa:STORE.telegram;
   window.open(platform==='eitaa'?`https://eitaa.com/${id}`:`https://t.me/${id}`,'_blank');
   toast('✅ متن سفارش کپی شد! توی چت پیست کن.');
