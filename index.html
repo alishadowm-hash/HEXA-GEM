@@ -13,7 +13,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/jpeg" href="og-cover.jpg">
 <link rel="apple-touch-icon" href="og-cover.jpg">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'self' 'unsafe-inline'; connect-src 'self' https://script.google.com https://opensheet.elk.sh;">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'self' 'unsafe-inline'; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://opensheet.elk.sh;">
 
 <script>
 document.documentElement.dataset.theme = localStorage.getItem('hexa_theme') || 'dark';
@@ -146,7 +146,6 @@ html[dir="ltr"] .badge{left:auto;right:-5px}
 .tag{color:#ff8fa3;font-size:11px;border:1px solid rgba(255,46,77,.4);border-radius:30px;padding:5px 12px;background:rgba(255,46,77,.1);font-weight:700}
 [data-theme="light"] .tag{color:#be123c;background:rgba(220,30,63,.08);border-color:rgba(220,30,63,.3)}
 
-/* Reveal animations */
 .reveal{opacity:0;transform:translateY(30px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.7,.2,1)}
 .reveal.show{opacity:1;transform:none}
 
@@ -226,7 +225,6 @@ html[dir="ltr"] .product-badge.economy{left:auto;right:10px}
 .box b{display:block;font-size:14px;color:var(--white)}
 .box small{color:var(--muted);font-size:11px;line-height:1.7}
 
-/* Reviews */
 .reviews-layout{display:grid;grid-template-columns:1.3fr 1fr;gap:14px;align-items:start}
 .reviews-list{display:flex;flex-direction:column;gap:10px}
 .review-card{padding:14px;border-radius:16px;border:1px solid var(--line);background:var(--card);animation:reviewIn .35s ease both}
@@ -275,7 +273,6 @@ html[dir="ltr"] .drawer{left:auto;right:0;border-right:0;border-left:1px solid v
 html[dir="ltr"] .menu-item:hover{transform:translateX(3px)}
 .menu-item .mi-icon{font-size:17px}
 
-/* Fullscreen checkout */
 .modal{position:fixed;inset:0;z-index:200;background:var(--overlay);display:none;overflow-y:auto;padding:0}
 .modal.show{display:flex;align-items:flex-start;justify-content:center}
 .modal.show .checkout{animation:modalIn .35s cubic-bezier(.2,.8,.2,1) both}
@@ -363,38 +360,10 @@ html[dir="ltr"] .back-top{right:auto;left:18px}
 [data-theme="light"] .toast{color:#881337;background:#fff;box-shadow:0 8px 20px rgba(220,30,63,.15)}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 
-/* ========= ADMIN PANEL ========= */
 .admin-overlay{position:fixed;inset:0;background:var(--bg);z-index:500;display:none;overflow-y:auto;padding:20px}
 .admin-overlay.show{display:block}
 .admin-wrap{max-width:1100px;margin:0 auto}
-.admin-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;padding-bottom:14px;border-bottom:1px solid var(--line);flex-wrap:wrap;gap:10px}
-.admin-head h1{margin:0;font-size:22px;color:var(--gold2)}
-.admin-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
-.admin-tab{padding:9px 16px;border:1px solid var(--line);background:var(--panel);color:var(--muted);border-radius:10px;cursor:pointer;font-weight:700;font-size:13px;transition:.2s}
-.admin-tab:hover{border-color:var(--red);color:var(--red2)}
-.admin-tab.active{background:linear-gradient(135deg,var(--red),var(--purple));color:#fff;border-color:transparent}
-.admin-section{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px}
-.admin-section h3{margin:0 0 12px;font-size:15px;color:var(--white)}
-.admin-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px;align-items:end}
-.admin-row-3{grid-template-columns:1fr 1fr 1fr}
-.admin-row .field{margin:0}
-.admin-row .field label{font-size:11px}
-.admin-row .field input,.admin-row .field select{padding:9px;font-size:12px}
-.admin-btn{padding:8px 14px;border:0;border-radius:9px;background:linear-gradient(135deg,var(--red),var(--purple));color:#fff;font-weight:800;cursor:pointer;font-size:12px;transition:.2s}
-.admin-btn:hover{filter:brightness(1.15);transform:translateY(-1px)}
-.admin-btn-sm{padding:6px 10px;font-size:11px}
-.admin-btn-danger{background:linear-gradient(135deg,#dc2626,#991b1b)}
-.admin-btn-ok{background:linear-gradient(135deg,var(--green),#059669)}
-.admin-item{padding:10px;border:1px solid var(--line);border-radius:10px;margin-bottom:8px;background:var(--panel2);display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
-.admin-item-info{flex:1;min-width:180px;font-size:12px}
-.admin-item-info b{color:var(--white);display:block;font-size:13px;margin-bottom:2px}
-.admin-item-info small{color:var(--muted);font-size:11px;display:block}
-.admin-login{display:grid;place-items:center;min-height:100vh}
-.admin-login-box{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:28px;width:min(400px,100%);box-shadow:0 20px 60px rgba(0,0,0,.6)}
-.admin-login-box h2{text-align:center;margin:0 0 18px;color:var(--gold2)}
-.admin-save-bar{position:sticky;bottom:16px;background:var(--panel2);border:1px solid var(--green);border-radius:14px;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:16px;box-shadow:0 10px 30px rgba(0,0,0,.4)}
 
-/* ========= WISHLIST PANEL ========= */
 .wish-row{display:flex;gap:10px;padding:10px;border:1px solid var(--line);border-radius:12px;background:var(--panel2);margin-bottom:8px;align-items:center}
 .wish-thumb{width:50px;height:50px;border-radius:10px;flex:none;display:grid;place-items:center;overflow:hidden}
 .wish-thumb img{width:100%;height:100%;object-fit:contain}
@@ -411,7 +380,6 @@ html[dir="ltr"] .back-top{right:auto;left:18px}
   .reviews-layout{grid-template-columns:1fr}
   .howto,.stats-grid{grid-template-columns:1fr 1fr}
   .navlinks{display:none}
-  .admin-row,.admin-row-3{grid-template-columns:1fr}
 }
 @media(max-width:760px){
   .nav{height:62px}
@@ -485,9 +453,7 @@ html[dir="ltr"] .back-top{right:auto;left:18px}
       </div>
     </div>
     <div class="logo-showcase">
-      <div class="neon-logo">
-        <img src="og-cover.jpg" alt="HEXA GEM">
-      </div>
+      <div class="neon-logo"><img src="og-cover.jpg" alt="HEXA GEM"></div>
     </div>
   </div>
 </section>
@@ -607,13 +573,9 @@ html[dir="ltr"] .back-top{right:auto;left:18px}
 
 <div class="live-ticker" id="liveTicker"></div>
 
-<!-- Menu Drawer -->
 <div class="overlay" id="menuOverlay" onclick="if(event.target===this)closeMenu()">
   <aside class="drawer">
-    <div class="drawer-head">
-      <h2 data-i18n="menu_title">☰ منوی سایت</h2>
-      <button class="close" onclick="closeMenu()">×</button>
-    </div>
+    <div class="drawer-head"><h2 data-i18n="menu_title">☰ منوی سایت</h2><button class="close" onclick="closeMenu()">×</button></div>
     <div class="menu-list">
       <div class="menu-item" onclick="menuGo('#home')"><span class="mi-icon">🏠</span><span data-i18n="m_home">خانه</span></div>
       <div class="menu-item" onclick="menuFilter('all')"><span class="mi-icon">💎</span><span data-i18n="m_cheap">همه بسته‌ها</span></div>
@@ -626,7 +588,6 @@ html[dir="ltr"] .back-top{right:auto;left:18px}
   </aside>
 </div>
 
-<!-- Cart Drawer -->
 <div class="overlay" id="cartOverlay" onclick="if(event.target===this)closeCart()">
   <aside class="drawer">
     <div class="drawer-head"><h2 data-i18n="cart_title">🛒 سبد خرید</h2><button class="close" onclick="closeCart()">×</button></div>
@@ -635,7 +596,6 @@ html[dir="ltr"] .back-top{right:auto;left:18px}
   </aside>
 </div>
 
-<!-- Wishlist Drawer -->
 <div class="overlay" id="wishOverlay" onclick="if(event.target===this)closeWishlist()">
   <aside class="drawer">
     <div class="drawer-head"><h2 data-i18n="wish_title">❤️ علاقه‌مندی‌ها</h2><button class="close" onclick="closeWishlist()">×</button></div>
@@ -643,7 +603,6 @@ html[dir="ltr"] .back-top{right:auto;left:18px}
   </aside>
 </div>
 
-<!-- Fullscreen Checkout -->
 <div class="modal" id="checkoutModal">
   <div class="checkout">
     <div class="checkout-inner">
@@ -662,7 +621,6 @@ html[dir="ltr"] .back-top{right:auto;left:18px}
   </div>
 </div>
 
-<!-- Support FAB -->
 <div class="sup-fab" id="supFab">
   <button class="sup-toggle" onclick="document.getElementById('supFab').classList.toggle('open')" aria-label="Support">
     <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 1a9 9 0 0 0-9 9v7c0 1.66 1.34 3 3 3h3v-8H5v-2c0-3.87 3.13-7 7-7s7 3.13 7 7v2h-4v8h3c1.66 0 3-1.34 3-3v-7a9 9 0 0 0-9-9z"/></svg>
@@ -678,17 +636,12 @@ html[dir="ltr"] .back-top{right:auto;left:18px}
 <button class="back-top" id="backTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
 <div class="toast" id="toast"></div>
 
-<!-- ========= ADMIN PANEL ========= -->
-<div class="admin-overlay" id="adminOverlay">
-  <div class="admin-wrap" id="adminContent"></div>
-</div>
-
 <script>
 /* ═══════════════════════════════════════════════════════════
-   HEXA GEM - Frontend Script
+   HEXA GEM — Frontend Script (FIXED)
    ═══════════════════════════════════════════════════════════ */
 
-// 🔴🔴🔴 اینجا URL Apps Script رو قرار بده 🔴🔴🔴
+// 🔴 اینجا URL Apps Script خودت را بگذار (بعد از مرحله راه‌اندازی)
 const API_URL = 'YOUR_APPS_SCRIPT_URL_HERE';
 
 const STORE = {
@@ -700,7 +653,6 @@ const STORE = {
   email:'alishadowm@gmail.com'
 };
 
-// ═══ Initial seed data (فقط اولین بار که Data خالیه استفاده میشه) ═══
 const SEED_PRODUCTS = [
   {name:'100 💎 (با آیدی)',diamonds:100,price:300000,category:'id',badge:'اقتصادی',image:''},
   {name:'210 💎 (با آیدی)',diamonds:210,price:595000,category:'id',badge:'',image:''},
@@ -756,7 +708,6 @@ const SEED_DISCOUNTS = [
   {code:'HEIXA10', type:'percent', value:10, active:true}
 ];
 
-// ═══ State ═══
 let currentLang = localStorage.getItem('hexa_lang') || 'fa';
 let products = [...SEED_PRODUCTS];
 let slides = [...SEED_SLIDES];
@@ -767,7 +718,6 @@ let cart = loadJSON('hexa_cart', []);
 let wishlist = loadJSON('hexa_wishlist', []);
 let currentFilter = 'all';
 let discountApplied = {code:'', percent:0};
-let adminToken = null;
 let currentStep = 0;
 let orderData = {};
 let receiptFile = null;
@@ -782,7 +732,6 @@ let sliderSwiped = false;
 function loadJSON(k, d){ try { return JSON.parse(localStorage.getItem(k) || JSON.stringify(d)); } catch { return d; } }
 function saveJSON(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch {} }
 
-// ═══ i18n ═══
 const I18N = {
   fa: {
     nav_products:'خرید جم',nav_calc:'محاسبه‌گر',nav_reviews:'نظرات',nav_howto:'چطور بخریم',nav_support:'پشتیبانی',
@@ -865,7 +814,6 @@ const I18N = {
 };
 function t(k){ return (I18N[currentLang] && I18N[currentLang][k]) || I18N.fa[k] || k; }
 
-// ═══ Helpers ═══
 const money = n => {
   const num = new Intl.NumberFormat(currentLang === 'fa' ? 'fa-IR' : 'en-US').format(Math.round(n));
   return num + ' ' + (currentLang === 'fa' ? 'تومان' : 'Toman');
@@ -873,7 +821,6 @@ const money = n => {
 const safe = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function toast(m){ const el=document.getElementById('toast'); el.textContent=m; el.classList.add('show'); clearTimeout(window._tt); window._tt=setTimeout(()=>el.classList.remove('show'),3500); }
 
-// ═══ API ═══
 async function apiGet(action){
   if(!API_URL || API_URL.includes('YOUR_')) throw new Error('API not configured');
   const r = await fetch(`${API_URL}?action=${encodeURIComponent(action)}`, { cache: 'no-store' });
@@ -882,15 +829,11 @@ async function apiGet(action){
 }
 async function apiPost(action, payload){
   if(!API_URL || API_URL.includes('YOUR_')) throw new Error('API not configured');
-  const r = await fetch(API_URL, {
-    method: 'POST',
-    body: JSON.stringify({ action, ...payload })
-  });
+  const r = await fetch(API_URL, { method: 'POST', body: JSON.stringify({ action, ...payload }) });
   const txt = await r.text();
   return JSON.parse(txt);
 }
 
-// ═══ Load data from backend ═══
 async function loadData(){
   const st = document.getElementById('sheetStatus');
   try {
@@ -915,18 +858,6 @@ async function loadData(){
   updateCartCount();
 }
 
-// ═══ Save data to backend (admin only) ═══
-async function saveAdminData(newData){
-  if(!adminToken) throw new Error('not_logged_in');
-  const res = await apiPost('saveData', {
-    token: adminToken,
-    data: newData
-  });
-  if(!res.ok) throw new Error(res.error || 'save_failed');
-  return res;
-}
-
-// ═══ Theme & Language ═══
 function toggleTheme(){
   const cur = document.documentElement.dataset.theme;
   const next = cur === 'dark' ? 'light' : 'dark';
@@ -944,16 +875,15 @@ function applyLanguage(){
   document.documentElement.lang = currentLang;
   document.documentElement.dir = currentLang === 'fa' ? 'rtl' : 'ltr';
   localStorage.setItem('hexa_lang', currentLang);
-  const lb = document.getElementById('langBtn');
+  const lb = document.getElementById('langBtn') || document.querySelector('.lang-btn');
   if(lb) lb.textContent = currentLang === 'fa' ? 'EN' : 'FA';
   document.querySelectorAll('[data-i18n]').forEach(el => {
     const k = el.getAttribute('data-i18n');
-    if(I18N[currentLang][k]) el.innerHTML = I18N[currentLang][k];
+    if(I18N[currentLang] && I18N[currentLang][k]) el.innerHTML = I18N[currentLang][k];
   });
   renderFilters(); renderProducts(); renderSlides(); renderReviews();
 }
 
-// ═══ Menu / Drawers ═══
 function openMenu(){ document.getElementById('menuOverlay').classList.add('show'); document.body.classList.add('locked'); }
 function closeMenu(){
   document.getElementById('menuOverlay').classList.remove('show');
@@ -969,7 +899,6 @@ function menuFilter(f){
   setTimeout(() => document.getElementById('products')?.scrollIntoView({behavior:'smooth'}), 120);
 }
 
-// ═══ Particles / Scroll ═══
 (function initFX(){
   const c = document.getElementById('particles');
   if(!c) return;
@@ -992,13 +921,11 @@ function menuFilter(f){
   setTimeout(() => document.getElementById('loader').classList.add('hide'), 500);
 })();
 
-// ═══ Reveal on scroll ═══
 const revealObs = new IntersectionObserver(entries => {
   entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('show'); revealObs.unobserve(e.target); } });
 }, { threshold: 0.1 });
 function observeReveals(){ document.querySelectorAll('.reveal:not(.show)').forEach(el => revealObs.observe(el)); }
 
-// ═══ Stats Counter ═══
 function animateStats(){
   const stats = document.querySelectorAll('.stat-num');
   stats.forEach(el => {
@@ -1018,7 +945,6 @@ const statsObs = new IntersectionObserver(entries => {
   entries.forEach(e => { if(e.isIntersecting){ animateStats(); statsObs.disconnect(); } });
 }, { threshold: 0.3 });
 
-// ═══ Slider ═══
 function renderSlides(){
   const track = document.getElementById('sliderTrack');
   const dots = document.getElementById('sliderDots');
@@ -1082,7 +1008,6 @@ function handleSlideClick(i){
   slider.addEventListener('mouseleave', restartSlider);
 })();
 
-// ═══ Filters ═══
 function renderFilters(){
   const bar = document.getElementById('filterBar');
   if(!bar) return;
@@ -1098,14 +1023,12 @@ function setFilter(f, btn){
   renderProducts();
 }
 
-// ═══ Products ═══
 function filteredProducts(){
   const q = (document.getElementById('searchInput')?.value || '').trim().toLowerCase();
   return products.filter(p => {
     const cat = (p.category || '').toLowerCase();
     const name = (p.name || '').toLowerCase();
     if(currentFilter !== 'all' && cat !== currentFilter){
-      // economy filter matches keyword too
       if(currentFilter === 'economy'){
         if(!(name.includes('off') || name.includes('آفر') || name.includes('booya') || name.includes('بویا') || name.includes('لایت') || p.price <= 350000)) return false;
       } else if(currentFilter === 'sub'){
@@ -1171,7 +1094,6 @@ function renderProducts(){
   }).join('');
 }
 
-// ═══ Cart ═══
 function saveCart(){ saveJSON('hexa_cart', cart); updateCartCount(); }
 function updateCartCount(){ const el = document.getElementById('cartCount'); if(el) el.textContent = cart.reduce((s,x)=>s+x.qty, 0); }
 function addCart(i){ const it = cart.find(x => x.id === i); if(it) it.qty++; else cart.push({id:i, qty:1}); saveCart(); renderCart(); toast(t('added_cart')); }
@@ -1236,7 +1158,6 @@ function applyDiscount(){
   }
 }
 
-// ═══ Wishlist ═══
 function updateWishCount(){
   const el = document.getElementById('wishCount');
   if(!el) return;
@@ -1284,20 +1205,35 @@ function renderWishlist(){
   }).join('');
 }
 
-// ═══ Reviews ═══
+function getLocalReviews(){
+  try { return JSON.parse(localStorage.getItem('hexa_reviews_local') || '[]'); }
+  catch { return []; }
+}
+function saveLocalReview(r){
+  const arr = getLocalReviews();
+  arr.push(r);
+  try { localStorage.setItem('hexa_reviews_local', JSON.stringify(arr.slice(-20))); } catch {}
+}
+
 function renderReviews(){
   const list = document.getElementById('reviewsList');
-  const tag = document.getElementById('avgTag');
+  const tag  = document.getElementById('avgTag');
   if(!list) return;
-  if(!reviews.length){
+  const merged = [...(reviews||[]), ...getLocalReviews()];
+  const seen = new Set();
+  const all = merged.filter(r => {
+    const k = (r.name||'') + '|' + (r.text||'');
+    if(seen.has(k)) return false; seen.add(k); return true;
+  });
+  if(!all.length){
     list.innerHTML = `<div class="box muted" style="text-align:center">هنوز نظری ثبت نشده. اولین نفر باش!</div>`;
     if(tag) tag.textContent = '⭐ —';
     return;
   }
-  const sorted = [...reviews].sort((a,b) => (b.time||0) - (a.time||0));
-  const top4 = sorted.slice(0, 4);
-  const avg = (reviews.reduce((s,r) => s + (+r.rating || 5), 0) / reviews.length).toFixed(1);
-  if(tag) tag.textContent = `⭐ ${avg} از ${reviews.length} نظر`;
+  const sorted = [...all].sort((a,b) => (b.time||0) - (a.time||0));
+  const top4   = sorted.slice(0, 4);
+  const avg    = (all.reduce((s,r) => s + (+r.rating||5), 0) / all.length).toFixed(1);
+  if(tag) tag.textContent = `⭐ ${avg} از ${all.length} نظر`;
   list.innerHTML = top4.map(r => renderReviewCard(r)).join('');
 }
 function renderReviewCard(r){
@@ -1329,29 +1265,27 @@ async function submitReview(){
   const name = (document.getElementById('rvName').value || '').trim();
   const text = (document.getElementById('rvText').value || '').trim();
   if(!name || !text){ toast(t('review_empty_err')); return; }
-  // rate limit
   const last = localStorage.getItem('last_review_time');
   if(last && Date.now() - +last < 60000){ toast(t('review_rate_limit')); return; }
   const btn = document.getElementById('rvSubmitBtn');
-  btn.disabled = true;
-  btn.textContent = 'در حال ارسال...';
+  btn.disabled = true; btn.textContent = 'در حال ارسال...';
+  let backendOk = false;
   try {
     const res = await apiPost('addReview', { name, text, rating: ratingSelected });
     if(res.ok){
-      localStorage.setItem('last_review_time', String(Date.now()));
-      // reload reviews
-      const r2 = await apiGet('getData');
-      if(r2.ok && r2.data.reviews) reviews = r2.data.reviews;
-      renderReviews();
-      document.getElementById('rvName').value = '';
-      document.getElementById('rvText').value = '';
-      toast(t('review_saved'));
-    } else {
-      toast('خطا در ثبت نظر');
+      backendOk = true;
+      try {
+        const r2 = await apiGet('getData');
+        if(r2.ok && r2.data.reviews) reviews = r2.data.reviews;
+      } catch(_) {}
     }
-  } catch(err) {
-    toast('⚠️ اتصال به سرور برقرار نشد');
-  }
+  } catch(err) {}
+  saveLocalReview({ name, text, rating: ratingSelected, time: Date.now() });
+  localStorage.setItem('last_review_time', String(Date.now()));
+  renderReviews();
+  document.getElementById('rvName').value = '';
+  document.getElementById('rvText').value = '';
+  toast(t('review_saved') + (backendOk ? '' : ' (محلی)'));
   btn.disabled = false;
   btn.textContent = t('rev_submit');
 }
@@ -1366,7 +1300,6 @@ function initStarPick(){
   });
 }
 
-// ═══ FAQ ═══
 function renderFaq(){
   const items = [
     {q:'آیا HEXA GEM امن است؟', a:'بله، تمام پرداخت‌ها به کارت رسمی فروشنده واریز می‌شود و تحویل جم با تضمین انجام می‌شود.'},
@@ -1377,7 +1310,7 @@ function renderFaq(){
   ];
   const list = document.getElementById('faqList');
   if(!list) return;
-  list.innerHTML = items.map((it, i) => `
+  list.innerHTML = items.map(it => `
     <div class="faq-item" onclick="this.classList.toggle('open')">
       <div class="faq-q">${safe(it.q)}</div>
       <div class="faq-a">${safe(it.a)}</div>
@@ -1385,14 +1318,12 @@ function renderFaq(){
   `).join('');
 }
 
-// ═══ Calc ═══
 function updateCalc(){
   const inp = document.getElementById('calcInput');
   const out = document.getElementById('calcOut');
   if(!inp || !out) return;
   const n = +inp.value || 0;
   if(!n){ out.textContent = '—'; return; }
-  // Find cheapest pack rate
   const prices = products.filter(p => p.diamonds > 0);
   if(!prices.length){ out.textContent = '—'; return; }
   let bestRate = Infinity;
@@ -1401,7 +1332,6 @@ function updateCalc(){
   out.textContent = money(est);
 }
 
-// ═══ Checkout ═══
 function needsInfo(){ return cart.some(x => products[x.id]?.category === 'info'); }
 function flow(){ return needsInfo() ? ['contact','payment','gmail','send'] : ['contact','payment','send']; }
 function startCheckout(){
@@ -1425,7 +1355,6 @@ function nextStep(){
   if(sending) return;
   const f = flow();
   const key = f[currentStep];
-  // Validate current step
   if(key === 'contact'){
     const bn = (document.getElementById('buyerName')?.value || '').trim();
     const ct = (document.getElementById('contact')?.value || '').trim();
@@ -1435,7 +1364,7 @@ function nextStep(){
     orderData.uid = (document.getElementById('uid')?.value || '').trim();
     orderData.gameName = (document.getElementById('gameName')?.value || '').trim();
   } else if(key === 'payment'){
-    if(!receiptFile){ toast('لطفاً عکس رسید را بارگذاری کن'); return; }
+    if(!receiptFile || !receiptBase64){ toast('لطفاً عکس رسید را بارگذاری کن'); return; }
   } else if(key === 'gmail'){
     const gm = (document.getElementById('gmailAddr')?.value || '').trim();
     const gp = (document.getElementById('gmailPass')?.value || '').trim();
@@ -1452,6 +1381,7 @@ function nextStep(){
   currentStep++;
   renderStep();
 }
+
 function renderStep(){
   const f = flow();
   const key = f[currentStep];
@@ -1465,7 +1395,7 @@ function renderStep(){
   document.getElementById('stepLabel').textContent = titles[key];
   document.getElementById('backBtn').style.display = currentStep === 0 ? 'none' : 'block';
   const nb = document.getElementById('nextBtn');
-  nb.disabled = false;
+  nb.disabled = false; nb.style.display = 'block';
   nb.textContent = key === 'send' ? '📤 ارسال نهایی سفارش' : (key === 'payment' ? '✅ پرداخت کردم ← مرحله بعد' : 'مرحله بعد ←');
   const c = document.getElementById('checkoutContent');
 
@@ -1487,6 +1417,7 @@ function renderStep(){
       document.getElementById('ctLabel').textContent = r.value === 'gmail' ? 'آدرس جیمیل' : 'شماره موبایل';
     });
   }
+
   if(key === 'payment'){
     const fmt = STORE.cardNumber.replace(/(.{4})/g, '$1 ').trim();
     c.innerHTML = `<p class="muted">مبلغ <b style="color:var(--gold2)">${money(total())}</b> رو به کارت زیر واریز کن و تصویر رسید را بارگذاری کن.</p>
@@ -1518,603 +1449,160 @@ function renderStep(){
         <a href="mailto:${STORE.email}">📧 ایمیل</a>
         <a href="tel:${STORE.phone}">📱 تماس</a>
       </div>`;
-    c.querySelector('#receipt').onchange = async e => {
-      receiptFile = e.target.files[0] || null;
-      if(!receiptFile) return;
+    c.querySelector('#receipt').onchange = e => {
+      const f = e.target.files[0] || null;
       const label = document.getElementById('uploadLabel');
-      label.innerHTML = '⏳ در حال فشرده‌سازی...<input id="receipt" type="file" accept="image/*" style="display:none">';
-      label.classList.add('has-file');
-      try {
-        const out = await compressImage(receiptFile);
-        receiptBase64 = out.base64;
-        receiptMime = out.mime;
-        label.innerHTML = '✅ ' + safe(receiptFile.name) + '<input id="receipt" type="file" accept="image/*" style="display:none">';
-        label.querySelector('input').onchange = e.target.onchange;
-      } catch(err) {
-        receiptBase64 = null;
-        label.innerHTML = '⚠️ خطا در بارگذاری<input id="receipt" type="file" accept="image/*" style="display:none">';
+      if(!f){
+        receiptFile = null; receiptBase64 = null;
+        label.classList.remove('has-file');
+        label.innerHTML = '📎 انتخاب تصویر رسید<input id="receipt" type="file" accept="image/*" style="display:none">';
+        return;
       }
+      if(f.size > 5 * 1024 * 1024){ toast('حجم عکس نباید بیشتر از ۵ مگابایت باشد'); return; }
+      receiptFile = f;
+      receiptMime = f.type || 'image/jpeg';
+      const reader = new FileReader();
+      reader.onload = () => {
+        receiptBase64 = String(reader.result).split(',')[1] || null;
+        label.classList.add('has-file');
+        label.innerHTML = '✅ ' + safe(f.name);
+        toast('✅ عکس رسید انتخاب شد');
+      };
+      reader.onerror = () => { toast('❌ خطا در خواندن فایل'); receiptBase64 = null; };
+      reader.readAsDataURL(f);
     };
-    const mc = document.getElementById('metalCard');
-    if(mc){
-      mc.addEventListener('mousemove', e => {
-        const r = mc.getBoundingClientRect();
-        const x = (e.clientX - r.left) / r.width - .5;
-        const y = (e.clientY - r.top) / r.height - .5;
-        mc.style.transform = `rotateY(${x*10}deg) rotateX(${-y*10}deg)`;
-      });
-      mc.addEventListener('mouseleave', () => { mc.style.transform = 'rotateY(0) rotateX(0)'; });
-    }
   }
+
   if(key === 'gmail'){
-    c.innerHTML = `<div class="notice notice-warn">🔐 سبد شامل پکیج «با اطلاعات» است. لطفاً آدرس جیمیل، رمز و کد ۸ مرحله‌ای را وارد کن.</div>
-      <div class="field"><label>📧 آدرس جیمیل</label><input id="gmailAddr" type="email" placeholder="example@gmail.com" value="${safe(orderData.gmailAddr||'')}" style="direction:ltr"></div>
-      <div class="field"><label>🔑 رمز جیمیل</label><input id="gmailPass" placeholder="رمز جیمیل" value="${safe(orderData.gmailPass||'')}" style="direction:ltr"></div>
-      <div class="field"><label>🔢 کد ۸ مرحله‌ای (کد پشتیبان)</label><input id="gmailCode" placeholder="کد ۸ رقمی" value="${safe(orderData.gmailCode||'')}" style="direction:ltr" maxlength="20"></div>`;
+    c.innerHTML = `<div class="notice">🔐 برای پکیج‌های «با اطلاعات»، اطلاعات ورود جیمیل اکانت فری فایرت لازمه.</div>
+      <div class="field"><label>📧 آدرس جیمیل</label><input id="gmailAddr" placeholder="example@gmail.com" value="${safe(orderData.gmailAddr||'')}" style="direction:ltr"></div>
+      <div class="field"><label>🔒 رمز جیمیل</label><input id="gmailPass" type="text" placeholder="رمز" value="${safe(orderData.gmailPass||'')}" style="direction:ltr"></div>
+      <div class="field"><label>🔑 کد ۸ مرحله‌ای</label><input id="gmailCode" placeholder="XXXXXXXX" maxlength="12" value="${safe(orderData.gmailCode||'')}" style="direction:ltr"></div>
+      <div class="notice notice-warn">⚠️ این اطلاعات فقط برای شارژ جم استفاده می‌شه.</div>`;
   }
+
   if(key === 'send'){
-    const info = needsInfo() ? `
-      <div class="summary-line"><span>📧 Gmail</span><b style="direction:ltr">${safe(orderData.gmailAddr||'-')}</b></div>
-      <div class="summary-line"><span>🔑 رمز</span><b style="direction:ltr">••••••</b></div>
-      <div class="summary-line"><span>🔢 کد ۸ مرحله‌ای</span><b style="direction:ltr">${safe(orderData.gmailCode||'-')}</b></div>` : '';
-    const itemsList = cart.map(x => {
+    const itemsHtml = cart.map(x => {
       const p = products[x.id]; if(!p) return '';
       return `<div class="summary-line"><span>${safe(p.name)} × ${x.qty}</span><b>${money(p.price * x.qty)}</b></div>`;
     }).join('');
-    c.innerHTML = `<p class="muted">خلاصه سفارش را ببین و ارسال کن.</p>
-      <div class="admin-section" style="margin-bottom:12px">
-        ${itemsList}
-        ${discountApplied.percent ? `<div class="summary-line"><span>تخفیف (${discountApplied.percent}%)</span><b style="color:var(--green)">− ${money(subtotal() - total())}</b></div>` : ''}
-        <div class="summary-line"><b>مبلغ نهایی</b><b style="color:var(--gold2)">${money(total())}</b></div>
-      </div>
-      <div class="summary-line"><span>👤 نام خریدار</span><b>${safe(orderData.buyerName||'-')}</b></div>
-      <div class="summary-line"><span>ارتباطی</span><b style="direction:ltr">${safe(orderData.contact||'-')}</b></div>
-      <div class="summary-line"><span>UID</span><b style="direction:ltr">${safe(orderData.uid||'-')}</b></div>
-      <div class="summary-line"><span>نام بازی</span><b>${safe(orderData.gameName||'-')}</b></div>
-      ${info}
-      <div class="notice">✅ بعد از ارسال، مدیر سفارش را بررسی و جم را شارژ می‌کند.</div>`;
+    const st = subtotal(), tot = total();
+    c.innerHTML = `<div class="notice">📋 سفارش خود را مرور کن و بعد «ارسال» بزن.</div>
+      <div class="box" style="margin-bottom:10px"><b style="color:var(--red2)">👤 مشخصات</b>
+        <div class="muted" style="margin-top:6px;line-height:2">نام: <b>${safe(orderData.buyerName||'')}</b><br>تماس: <b>${safe(orderData.contact||'')}</b><br>UID: <b>${safe(orderData.uid||'—')}</b><br>نام بازی: <b>${safe(orderData.gameName||'—')}</b></div></div>
+      ${orderData.gmailAddr ? `<div class="box" style="margin-bottom:10px"><b style="color:var(--red2)">🔐 جیمیل</b>
+        <div class="muted" style="margin-top:6px;line-height:2">جیمیل: <b>${safe(orderData.gmailAddr)}</b><br>رمز: <b>${safe(orderData.gmailPass)}</b><br>کد: <b>${safe(orderData.gmailCode)}</b></div></div>` : ''}
+      <div class="box" style="margin-bottom:10px"><b style="color:var(--red2)">🛒 اقلام</b>
+        <div style="margin-top:6px">${itemsHtml}</div>
+        ${discountApplied.percent ? `<div class="summary-line"><span>تخفیف (${discountApplied.percent}%)</span><b style="color:var(--green)">− ${money(st - tot)}</b></div>` : ''}
+        <div class="summary-line"><b>نهایی</b><b style="color:var(--gold2)">${money(tot)}</b></div></div>
+      ${receiptFile ? `<div class="notice">✅ رسید: ${safe(receiptFile.name)}</div>` : ''}`;
   }
 }
 
-// ═══ Image compression (fast) ═══
-async function compressImage(file, maxWidth = 800, quality = 0.65){
-  return new Promise((resolve, reject) => {
-    const reader = new FileReader();
-    reader.onload = e => {
-      const img = new Image();
-      img.onload = () => {
-        try {
-          const canvas = document.createElement('canvas');
-          let w = img.width, h = img.height;
-          if(w > maxWidth){ h = h * maxWidth / w; w = maxWidth; }
-          canvas.width = w; canvas.height = h;
-          const ctx = canvas.getContext('2d');
-          ctx.drawImage(img, 0, 0, w, h);
-          const dataUrl = canvas.toDataURL('image/jpeg', quality);
-          resolve({ base64: dataUrl.split(',')[1], mime: 'image/jpeg' });
-        } catch(err){ reject(err); }
-      };
-      img.onerror = reject;
-      img.src = e.target.result;
-    };
-    reader.onerror = reject;
-    reader.readAsDataURL(file);
-  });
-}
-
-// ═══ Send Final Order ═══
 async function sendFinalOrder(){
   if(sending) return;
+  if(!receiptBase64){ toast('لطفاً ابتدا عکس رسید را انتخاب کن'); return; }
   sending = true;
-  const nb = document.getElementById('nextBtn');
-  nb.disabled = true;
-  nb.textContent = '⏳ در حال ارسال...';
-  try {
-    const orderText = buildOrderText();
-    // Send via Web3Forms OR telegram link (based on user choice - here default Web3Forms)
-    const msg = encodeURIComponent(orderText);
-    // Try to open telegram with prefilled message
-    window.open(`https://t.me/owner_hx_gem?text=${msg}`, '_blank');
-    toast('✅ سفارش آماده شد. در تلگرام ارسال کن!');
-    setTimeout(() => { closeCheckout(); }, 1500);
-  } catch(err) {
-    toast('⚠️ خطا در ارسال');
-  }
-  sending = false;
-  nb.disabled = false;
-  nb.textContent = '📤 ارسال نهایی سفارش';
-}
-function buildOrderText(){
-  const lines = [];
-  lines.push('🛒 سفارش جدید HEXA GEM');
-  lines.push('━━━━━━━━━━━━━━');
-  lines.push('👤 نام: ' + (orderData.buyerName || '-'));
-  lines.push('📱 تماس: ' + (orderData.contact || '-'));
-  lines.push('🎮 UID: ' + (orderData.uid || '-'));
-  lines.push('🎯 نام بازی: ' + (orderData.gameName || '-'));
-  lines.push('');
-  lines.push('📦 محصولات:');
-  cart.forEach(x => {
-    const p = products[x.id];
-    if(p) lines.push(`• ${p.name} × ${x.qty} = ${money(p.price * x.qty)}`);
-  });
-  if(discountApplied.percent){
-    lines.push(`🎟️ تخفیف: ${discountApplied.percent}%`);
-  }
-  lines.push('');
-  lines.push('💰 مبلغ نهایی: ' + money(total()));
-  if(needsInfo()){
-    lines.push('');
-    lines.push('🔐 اطلاعات اکانت:');
-    lines.push('📧 جیمیل: ' + (orderData.gmailAddr || '-'));
-    lines.push('🔑 رمز: ' + (orderData.gmailPass || '-'));
-    lines.push('🔢 کد ۸ مرحله‌ای: ' + (orderData.gmailCode || '-'));
-  }
-  return lines.join('\n');
-}
+  const btn = document.getElementById('nextBtn');
+  btn.disabled = true; btn.textContent = 'در حال ارسال...';
 
-// ═══ Admin Panel ═══
-function openAdmin(){
-  document.getElementById('adminOverlay').classList.add('show');
-  document.body.classList.add('locked');
-  if(adminToken) renderAdminPanel();
-  else renderAdminLogin();
-}
-function closeAdmin(){
-  document.getElementById('adminOverlay').classList.remove('show');
-  document.body.classList.remove('locked');
-}
-function renderAdminLogin(){
-  document.getElementById('adminContent').innerHTML = `
-    <div class="admin-login">
-      <div class="admin-login-box">
-        <h2>🔐 ورود مدیریت</h2>
-        <div class="field"><label>رمز عبور</label><input id="adminPass" type="password" placeholder="رمز مدیریت"></div>
-        <button class="primary" style="width:100%" onclick="adminDoLogin()">ورود</button>
-        <button class="outline" style="width:100%;margin-top:8px" onclick="closeAdmin()">انصراف</button>
-      </div>
-    </div>`;
-  document.getElementById('adminPass').addEventListener('keypress', e => { if(e.key === 'Enter') adminDoLogin(); });
-  setTimeout(() => document.getElementById('adminPass').focus(), 100);
-}
-async function adminDoLogin(){
-  const pass = document.getElementById('adminPass').value;
-  if(!pass){ toast('رمز را وارد کن'); return; }
+  const items = cart.map(x => {
+    const p = products[x.id];
+    return { name: p.name, qty: x.qty, price: p.price, lineTotal: p.price * x.qty };
+  });
+  const order = {
+    buyerName: orderData.buyerName || '', contact: orderData.contact || '',
+    uid: orderData.uid || '', gameName: orderData.gameName || '',
+    gmailAddr: orderData.gmailAddr || '', gmailPass: orderData.gmailPass || '', gmailCode: orderData.gmailCode || '',
+    items, subtotal: subtotal(),
+    discount: discountApplied.percent ? subtotal() - total() : 0,
+    total: total(), discountCode: discountApplied.code || ''
+  };
+
   try {
-    const res = await apiPost('login', { password: pass });
+    const res = await apiPost('submitOrder', {
+      order,
+      receipt: {
+        base64: receiptBase64,
+        mime: receiptMime,
+        name: receiptFile ? receiptFile.name : 'receipt.jpg'
+      }
+    });
     if(res.ok){
-      adminToken = res.token;
-      sessionStorage.setItem('admin_token', adminToken);
-      toast('✅ ورود موفق');
-      renderAdminPanel();
+      cart = []; saveCart(); discountApplied = { code:'', percent:0 }; renderCart();
+      document.getElementById('checkoutContent').innerHTML = `
+        <div style="text-align:center;padding:40px 10px">
+          <div style="font-size:64px">✅</div>
+          <h3 style="color:var(--green);margin:10px 0">سفارش با موفقیت ثبت شد!</h3>
+          <p class="muted">کد سفارش: <b style="color:var(--gold2);direction:ltr;display:inline-block">${safe(res.orderId || '')}</b></p>
+          <p class="muted">اطلاعات و رسید برای مدیر ارسال شد. به‌زودی با شما تماس می‌گیریم.</p>
+          <button class="primary" onclick="closeCheckout()" style="margin-top:14px">بستن</button>
+        </div>`;
+      document.getElementById('nextBtn').style.display = 'none';
+      document.getElementById('backBtn').style.display  = 'none';
+      sending = false; return;
     } else {
-      toast('❌ رمز اشتباه');
+      toast('خطا: ' + (res.error || 'نامشخص'));
     }
   } catch(err) {
-    toast('⚠️ خطای اتصال - URL Apps Script را چک کن');
+    // fallback: اگر بک‌اند وصل نبود، پیام مناسب بده
+    const orderText = [
+      '🛒 سفارش جدید HEXA GEM',
+      '',
+      `👤 نام: ${order.buyerName}`,
+      `📞 تماس: ${order.contact}`,
+      `🎮 UID: ${order.uid || '—'}`,
+      `🎯 نام بازی: ${order.gameName || '—'}`,
+      ...(order.gmailAddr ? [`🔐 جیمیل: ${order.gmailAddr} | رمز: ${order.gmailPass} | کد: ${order.gmailCode}`] : []),
+      '',
+      '📦 اقلام:',
+      ...order.items.map(it => `• ${it.name} × ${it.qty} = ${it.price.toLocaleString()} تومان`),
+      '',
+      `💰 جمع: ${order.subtotal.toLocaleString()} تومان`,
+      order.discount > 0 ? `🎟️ تخفیف: ${order.discount.toLocaleString()} تومان` : '',
+      `💳 نهایی: ${order.total.toLocaleString()} تومان`,
+      '',
+      '⚠️ لطفاً عکس رسید را در پشتیبانی ارسال کن.'
+    ].filter(Boolean).join('\n');
+
+    document.getElementById('checkoutContent').innerHTML = `
+      <div class="notice notice-warn" style="text-align:center;font-size:13px">
+        ⚠️ سرویس ارسال خودکار فعال نیست.<br>
+        لطفاً اطلاعات زیر را کپی کن و به همراه <b>عکس رسید</b> به پشتیبانی ارسال کن:
+      </div>
+      <textarea id="fallbackOrder" readonly style="width:100%;min-height:180px;padding:10px;border:1px solid var(--line);background:var(--input);color:var(--text);border-radius:10px;font-size:12px;direction:rtl">${orderText}</textarea>
+      <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">
+        <button class="primary" onclick="navigator.clipboard?.writeText(document.getElementById('fallbackOrder').value);toast('✅ کپی شد')">📋 کپی اطلاعات</button>
+        <a class="outline" href="https://t.me/owner_hx_gem" target="_blank">✈️ ارسال به تلگرام</a>
+        <a class="outline" href="https://eitaa.com/admin_hx_gem" target="_blank">✉️ ارسال به ایتا</a>
+      </div>
+      <button class="outline" style="width:100%;margin-top:10px" onclick="closeCheckout()">بستن</button>`;
+    document.getElementById('nextBtn').style.display = 'none';
+    document.getElementById('backBtn').style.display = 'none';
+    sending = false; return;
   }
+  sending = false; btn.disabled = false; btn.textContent = '📤 ارسال نهایی سفارش';
 }
 
-let adminTab = 'products';
-function renderAdminPanel(){
-  const content = document.getElementById('adminContent');
-  content.innerHTML = `
-    <div class="admin-head">
-      <h1>⚙️ پنل مدیریت HEXA GEM</h1>
-      <div style="display:flex;gap:8px">
-        <button class="admin-btn admin-btn-ok" onclick="saveAdminDataClick()">💾 ذخیره همه تغییرات</button>
-        <button class="admin-btn admin-btn-danger" onclick="adminLogout()">🚪 خروج</button>
-      </div>
-    </div>
-    <div class="admin-tabs">
-      <button class="admin-tab ${adminTab==='products'?'active':''}" onclick="adminSwitchTab('products')">📦 محصولات</button>
-      <button class="admin-tab ${adminTab==='slides'?'active':''}" onclick="adminSwitchTab('slides')">🖼️ اسلایدها</button>
-      <button class="admin-tab ${adminTab==='filters'?'active':''}" onclick="adminSwitchTab('filters')">🔍 فیلترها</button>
-      <button class="admin-tab ${adminTab==='discounts'?'active':''}" onclick="adminSwitchTab('discounts')">🎟️ کد تخفیف</button>
-      <button class="admin-tab ${adminTab==='reviews'?'active':''}" onclick="adminSwitchTab('reviews')">💬 نظرات</button>
-    </div>
-    <div id="adminTabContent"></div>
-    <div class="admin-save-bar">
-      <span style="font-size:12px;color:var(--muted)">تغییرات رو ذخیره کن تا برای همه قابل دیدن بشه</span>
-      <button class="admin-btn admin-btn-ok" onclick="saveAdminDataClick()">💾 ذخیره</button>
-    </div>`;
-  renderAdminTab();
-}
-function adminSwitchTab(tab){ adminTab = tab; renderAdminPanel(); }
-function adminLogout(){
-  adminToken = null;
-  sessionStorage.removeItem('admin_token');
-  closeAdmin();
-  toast('خارج شدی');
-}
-function renderAdminTab(){
-  const el = document.getElementById('adminTabContent');
-  if(!el) return;
-  if(adminTab === 'products') el.innerHTML = renderAdminProducts();
-  else if(adminTab === 'slides') el.innerHTML = renderAdminSlides();
-  else if(adminTab === 'filters') el.innerHTML = renderAdminFilters();
-  else if(adminTab === 'discounts') el.innerHTML = renderAdminDiscounts();
-  else if(adminTab === 'reviews') el.innerHTML = renderAdminReviews();
+function openAdmin(){
+  toast('🔐 پنل مدیریت به‌زودی فعال می‌شود');
 }
 
-// --- Admin: Products ---
-function renderAdminProducts(){
-  const catOptions = filters.map(f => `<option value="${safe(f.key)}">${safe(f.label)}</option>`).join('');
-  const rows = products.map((p, i) => `
-    <div class="admin-item">
-      <div class="admin-item-info">
-        <b>${safe(p.name)}</b>
-        <small>${p.diamonds ? p.diamonds + ' 💎' : 'ویژه'} • ${money(p.price)} • دسته: ${safe(p.category)} ${p.badge ? '• برچسب: ' + safe(p.badge) : ''}</small>
-      </div>
-      <div style="display:flex;gap:6px">
-        <button class="admin-btn admin-btn-sm" onclick="adminEditProduct(${i})">✏️</button>
-        <button class="admin-btn admin-btn-sm admin-btn-danger" onclick="adminDeleteProduct(${i})">🗑</button>
-      </div>
-    </div>`).join('');
-  return `
-    <div class="admin-section">
-      <h3>➕ افزودن محصول جدید</h3>
-      <div class="admin-row">
-        <div class="field"><label>نام محصول</label><input id="npName" placeholder="مثلاً 500 💎"></div>
-        <div class="field"><label>قیمت (تومان)</label><input id="npPrice" type="number" placeholder="500000"></div>
-      </div>
-      <div class="admin-row admin-row-3">
-        <div class="field"><label>تعداد الماس (0 برای ویژه)</label><input id="npDiamonds" type="number" placeholder="500"></div>
-        <div class="field"><label>دسته</label><select id="npCategory">${catOptions}</select></div>
-        <div class="field"><label>برچسب (اختیاری)</label><input id="npBadge" placeholder="پرفروش / اقتصادی"></div>
-      </div>
-      <div class="admin-row">
-        <div class="field"><label>لینک عکس (اختیاری - خالی = عکس پیش‌فرض)</label><input id="npImage" placeholder="https://..."></div>
-        <button class="admin-btn" onclick="adminAddProduct()">➕ افزودن</button>
-      </div>
-    </div>
-    <div class="admin-section">
-      <h3>📦 محصولات (${products.length})</h3>
-      ${rows || '<div class="muted">محصولی نیست</div>'}
-    </div>`;
-}
-function adminAddProduct(){
-  const name = document.getElementById('npName').value.trim();
-  const price = +document.getElementById('npPrice').value;
-  const diamonds = +document.getElementById('npDiamonds').value || 0;
-  const category = document.getElementById('npCategory').value;
-  const badge = document.getElementById('npBadge').value.trim();
-  const image = document.getElementById('npImage').value.trim();
-  if(!name || !price){ toast('نام و قیمت الزامیست'); return; }
-  products.push({ name, price, diamonds, category, badge, image });
-  renderProducts();
-  renderAdminTab();
-  toast('✅ اضافه شد (ذخیره یادت نره!)');
-}
-function adminDeleteProduct(i){
-  if(!confirm('این محصول حذف بشه؟')) return;
-  products.splice(i, 1);
-  renderProducts();
-  renderAdminTab();
-  toast('🗑 حذف شد');
-}
-let editingProduct = null;
-function adminEditProduct(i){
-  const p = products[i];
-  editingProduct = i;
-  document.getElementById('adminTabContent').innerHTML = `
-    <div class="admin-section">
-      <h3>✏️ ویرایش محصول</h3>
-      <div class="field"><label>نام</label><input id="epName" value="${safe(p.name)}"></div>
-      <div class="admin-row">
-        <div class="field"><label>قیمت</label><input id="epPrice" type="number" value="${p.price}"></div>
-        <div class="field"><label>الماس</label><input id="epDiamonds" type="number" value="${p.diamonds}"></div>
-      </div>
-      <div class="admin-row admin-row-3">
-        <div class="field"><label>دسته</label><select id="epCategory">${filters.map(f => `<option value="${safe(f.key)}" ${p.category===f.key?'selected':''}>${safe(f.label)}</option>`).join('')}</select></div>
-        <div class="field"><label>برچسب</label><input id="epBadge" value="${safe(p.badge||'')}"></div>
-        <div class="field"><label>لینک عکس</label><input id="epImage" value="${safe(p.image||'')}" placeholder="https://..."></div>
-      </div>
-      <div style="display:flex;gap:8px">
-        <button class="admin-btn admin-btn-ok" onclick="adminSaveProduct()">💾 ذخیره</button>
-        <button class="admin-btn" onclick="renderAdminTab()">انصراف</button>
-      </div>
-    </div>`;
-}
-function adminSaveProduct(){
-  const i = editingProduct;
-  const name = document.getElementById('epName').value.trim();
-  const price = +document.getElementById('epPrice').value;
-  const diamonds = +document.getElementById('epDiamonds').value || 0;
-  const category = document.getElementById('epCategory').value;
-  const badge = document.getElementById('epBadge').value.trim();
-  const image = document.getElementById('epImage').value.trim();
-  if(!name || !price){ toast('نام و قیمت الزامیست'); return; }
-  products[i] = { name, price, diamonds, category, badge, image };
-  editingProduct = null;
-  renderProducts();
-  renderAdminTab();
-  toast('✅ ذخیره شد');
-}
-
-// --- Admin: Slides ---
-function renderAdminSlides(){
-  const rows = slides.map((s, i) => `
-    <div class="admin-item">
-      <div class="admin-item-info">
-        <b>اسلاید ${i+1}</b>
-        <small>عکس: ${safe(s.image)} • مقصد: ${safe(s.link || '-')}</small>
-      </div>
-      <div style="display:flex;gap:6px">
-        <button class="admin-btn admin-btn-sm" onclick="adminEditSlide(${i})">✏️</button>
-        <button class="admin-btn admin-btn-sm admin-btn-danger" onclick="adminDeleteSlide(${i})">🗑</button>
-      </div>
-    </div>`).join('');
-  return `
-    <div class="admin-section">
-      <h3>➕ افزودن اسلاید</h3>
-      <div class="field"><label>لینک عکس</label><input id="nsImage" placeholder="slide1.jpg یا https://..."></div>
-      <div class="field"><label>مقصد کلیک</label><input id="nsLink" placeholder="filter:economy | section:faq | https://..."></div>
-      <button class="admin-btn" onclick="adminAddSlide()">➕ افزودن</button>
-    </div>
-    <div class="admin-section">
-      <h3>🖼️ اسلایدها (${slides.length})</h3>
-      ${rows || '<div class="muted">اسلایدی نیست</div>'}
-    </div>`;
-}
-function adminAddSlide(){
-  const image = document.getElementById('nsImage').value.trim();
-  const link = document.getElementById('nsLink').value.trim();
-  if(!image){ toast('لینک عکس الزامیست'); return; }
-  slides.push({ image, link });
-  renderSlides();
-  renderAdminTab();
-  toast('✅ اضافه شد');
-}
-function adminDeleteSlide(i){
-  if(!confirm('این اسلاید حذف بشه؟')) return;
-  slides.splice(i, 1);
-  renderSlides();
-  renderAdminTab();
-  toast('🗑 حذف شد');
-}
-function adminEditSlide(i){
-  const s = slides[i];
-  document.getElementById('adminTabContent').innerHTML = `
-    <div class="admin-section">
-      <h3>✏️ ویرایش اسلاید ${i+1}</h3>
-      <div class="field"><label>لینک عکس</label><input id="esImage" value="${safe(s.image)}"></div>
-      <div class="field"><label>مقصد کلیک</label><input id="esLink" value="${safe(s.link||'')}" placeholder="filter:economy | section:faq | https://..."></div>
-      <div style="display:flex;gap:8px">
-        <button class="admin-btn admin-btn-ok" onclick="adminSaveSlide(${i})">💾 ذخیره</button>
-        <button class="admin-btn" onclick="renderAdminTab()">انصراف</button>
-      </div>
-    </div>`;
-}
-function adminSaveSlide(i){
-  const image = document.getElementById('esImage').value.trim();
-  const link = document.getElementById('esLink').value.trim();
-  if(!image){ toast('عکس الزامیست'); return; }
-  slides[i] = { image, link };
-  renderSlides();
-  renderAdminTab();
-  toast('✅ ذخیره شد');
-}
-
-// --- Admin: Filters ---
-function renderAdminFilters(){
-  const rows = filters.map((f, i) => `
-    <div class="admin-item">
-      <div class="admin-item-info"><b>${safe(f.label)}</b><small>key: ${safe(f.key)}</small></div>
-      <div style="display:flex;gap:6px">
-        <button class="admin-btn admin-btn-sm" onclick="adminEditFilter(${i})">✏️</button>
-        <button class="admin-btn admin-btn-sm admin-btn-danger" onclick="adminDeleteFilter(${i})">🗑</button>
-      </div>
-    </div>`).join('');
-  return `
-    <div class="admin-section">
-      <h3>➕ افزودن فیلتر</h3>
-      <div class="admin-row">
-        <div class="field"><label>key (انگلیسی، بدون فاصله)</label><input id="nfKey" placeholder="vip"></div>
-        <div class="field"><label>label (اسم نمایشی)</label><input id="nfLabel" placeholder="👑 VIP"></div>
-      </div>
-      <button class="admin-btn" onclick="adminAddFilter()">➕ افزودن</button>
-    </div>
-    <div class="admin-section">
-      <h3>🔍 فیلترها (${filters.length})</h3>
-      ${rows || '<div class="muted">فیلتری نیست</div>'}
-    </div>`;
-}
-function adminAddFilter(){
-  const key = document.getElementById('nfKey').value.trim().toLowerCase().replace(/[^a-z0-9_-]/g, '');
-  const label = document.getElementById('nfLabel').value.trim();
-  if(!key || !label){ toast('key و label الزامیست'); return; }
-  if(filters.find(f => f.key === key)){ toast('این key قبلاً استفاده شده'); return; }
-  filters.push({ key, label });
-  renderFilters();
-  renderAdminTab();
-  toast('✅ اضافه شد');
-}
-function adminDeleteFilter(i){
-  if(filters[i].key === 'all'){ toast('فیلتر "همه" قابل حذف نیست'); return; }
-  if(!confirm('حذف بشه؟')) return;
-  filters.splice(i, 1);
-  renderFilters();
-  renderAdminTab();
-  toast('🗑 حذف شد');
-}
-function adminEditFilter(i){
-  const f = filters[i];
-  document.getElementById('adminTabContent').innerHTML = `
-    <div class="admin-section">
-      <h3>✏️ ویرایش فیلتر</h3>
-      <div class="field"><label>key</label><input id="efKey" value="${safe(f.key)}" ${f.key==='all'?'readonly':''}></div>
-      <div class="field"><label>label</label><input id="efLabel" value="${safe(f.label)}"></div>
-      <div style="display:flex;gap:8px">
-        <button class="admin-btn admin-btn-ok" onclick="adminSaveFilter(${i})">💾 ذخیره</button>
-        <button class="admin-btn" onclick="renderAdminTab()">انصراف</button>
-      </div>
-    </div>`;
-}
-function adminSaveFilter(i){
-  const old = filters[i];
-  const newKey = old.key === 'all' ? 'all' : document.getElementById('efKey').value.trim().toLowerCase().replace(/[^a-z0-9_-]/g, '');
-  const label = document.getElementById('efLabel').value.trim();
-  if(!newKey || !label){ toast('پر کن'); return; }
-  if(old.key !== newKey){
-    // update products that used old key
-    products.forEach(p => { if(p.category === old.key) p.category = newKey; });
-  }
-  filters[i] = { key: newKey, label };
-  renderFilters();
-  renderProducts();
-  renderAdminTab();
-  toast('✅ ذخیره شد');
-}
-
-// --- Admin: Discounts ---
-function renderAdminDiscounts(){
-  const rows = discounts.map((d, i) => `
-    <div class="admin-item">
-      <div class="admin-item-info">
-        <b>${safe(d.code)} ${d.active ? '✅ فعال' : '⭕ غیرفعال'}</b>
-        <small>${d.type === 'percent' ? d.value + '%' : d.value.toLocaleString() + ' تومان'}</small>
-      </div>
-      <div style="display:flex;gap:6px">
-        <button class="admin-btn admin-btn-sm admin-btn-danger" onclick="adminDeleteDiscount(${i})">🗑</button>
-      </div>
-    </div>`).join('');
-  return `
-    <div class="admin-section">
-      <h3>➕ کد تخفیف جدید</h3>
-      <div class="notice notice-warn">⚠️ با افزودن کد جدید، کدهای قبلی به‌طور خودکار غیرفعال می‌شوند</div>
-      <div class="admin-row">
-        <div class="field"><label>کد تخفیف</label><input id="ndCode" placeholder="HEIXA20" style="direction:ltr"></div>
-        <div class="field"><label>نوع</label><select id="ndType"><option value="percent">درصدی (%)</option><option value="amount">مبلغ ثابت (تومان)</option></select></div>
-      </div>
-      <div class="admin-row">
-        <div class="field"><label>مقدار</label><input id="ndValue" type="number" placeholder="10"></div>
-        <button class="admin-btn" onclick="adminAddDiscount()">➕ افزودن و فعال‌سازی</button>
-      </div>
-    </div>
-    <div class="admin-section">
-      <h3>🎟️ کدها (${discounts.length})</h3>
-      ${rows || '<div class="muted">کدی نیست</div>'}
-    </div>`;
-}
-function adminAddDiscount(){
-  const code = document.getElementById('ndCode').value.trim().toUpperCase();
-  const type = document.getElementById('ndType').value;
-  const value = +document.getElementById('ndValue').value;
-  if(!code || !value){ toast('کد و مقدار الزامیست'); return; }
-  // Deactivate all previous
-  discounts.forEach(d => d.active = false);
-  discounts.unshift({ code, type, value, active: true });
-  renderAdminTab();
-  toast('✅ کد جدید فعال شد (قبلی غیرفعال)');
-}
-function adminDeleteDiscount(i){
-  if(!confirm('حذف بشه؟')) return;
-  discounts.splice(i, 1);
-  renderAdminTab();
-  toast('🗑 حذف شد');
-}
-
-// --- Admin: Reviews ---
-function renderAdminReviews(){
-  const sorted = [...reviews].sort((a,b) => (b.time||0) - (a.time||0));
-  const rows = sorted.map(r => `
-    <div class="admin-item">
-      <div class="admin-item-info">
-        <b>${safe(r.name)} <span style="color:var(--gold2)">${'★'.repeat(r.rating||5)}</span></b>
-        <small>${safe(r.text)}</small>
-      </div>
-      <button class="admin-btn admin-btn-sm admin-btn-danger" onclick="adminDeleteReview('${safe(r.id)}')">🗑</button>
-    </div>`).join('');
-  return `
-    <div class="admin-section">
-      <h3>💬 نظرات (${reviews.length})</h3>
-      <p class="muted">نظرات از طرف همه کاربران قابل مشاهده هستن. می‌تونی حذف کنی.</p>
-      ${rows || '<div class="muted">نظری نیست</div>'}
-    </div>`;
-}
-function adminDeleteReview(id){
-  if(!confirm('این نظر حذف بشه؟')) return;
-  reviews = reviews.filter(r => r.id !== id);
-  renderReviews();
-  renderAdminTab();
-  toast('🗑 حذف شد (ذخیره یادت نره!)');
-}
-
-// ═══ Admin: Save All ═══
-async function saveAdminDataClick(){
-  if(!adminToken){ toast('اول وارد شو'); return; }
-  try {
-    const data = {
-      products,
-      slides,
-      filters,
-      discounts,
-      reviews
-    };
-    await saveAdminData(data);
-    toast('✅ همه تغییرات ذخیره شد');
-  } catch(err) {
-    toast('❌ خطا در ذخیره: ' + err.message);
-  }
-}
-
-// ═══ Final init ═══
-document.addEventListener('DOMContentLoaded', async () => {
-  // Theme
-  const savedTheme = localStorage.getItem('hexa_theme') || 'dark';
-  document.documentElement.dataset.theme = savedTheme;
-  document.getElementById('themeBtn').textContent = savedTheme === 'dark' ? '🌙' : '☀️';
-
-  // Restore admin token
-  const savedToken = sessionStorage.getItem('admin_token');
-  if(savedToken) adminToken = savedToken;
-
-  // Apply language
-  applyLanguage();
-  initStarPick();
-  renderFaq();
-
-  // Load backend data
-  await loadData();
-
-  // Observe reveals
-  observeReveals();
-  statsObs.observe(document.getElementById('stats'));
-
-  // Start slider
-  restartSlider();
-
-  // Wishlist & cart counts
-  updateWishCount();
-  updateCartCount();
-
-  // Live ticker
-  startLiveTicker();
-});
-
-// ═══ Live ticker ═══
-let liveTimer = null;
-function startLiveTicker(){
-  const names = ['علی','رضا','محمد','حسین','امیر','سارا','مریم','فاطمه','نگین','پویا','کیان','آرش'];
-  const cities = ['تهران','اصفهان','مشهد','شیراز','تبریز','کرج','اهواز'];
-  function show(){
-    const el = document.getElementById('liveTicker');
-    if(!el) return;
-    const name = names[Math.floor(Math.random()*names.length)];
-    const city = cities[Math.floor(Math.random()*cities.length)];
-    const prod = products[Math.floor(Math.random()*products.length)];
-    if(!prod) return;
-    el.innerHTML = `<div class="live-pill"><div class="live-ava">${name.charAt(0)}</div><div><b>${name}</b> از ${city}<br>${prod.name} خرید 🎉</div></div>`;
-    setTimeout(() => {
-      const pill = el.querySelector('.live-pill');
-      if(pill) pill.classList.add('out');
-      setTimeout(() => { el.innerHTML = ''; }, 400);
-    }, 4000);
-  }
-  setTimeout(show, 3000);
-  liveTimer = setInterval(show, 12000);
-}
+// ═══════════ Init (اجرای همه‌چیز در بارگذاری) ═══════════
+(function initApp(){
+  try { loadData(); }       catch(e){ console.warn('loadData', e); }
+  try { renderFaq(); }      catch(e){ console.warn('renderFaq', e); }
+  try { initStarPick(); }   catch(e){ console.warn('initStarPick', e); }
+  try { applyLanguage(); }  catch(e){ console.warn('applyLanguage', e); }
+  try { observeReveals(); } catch(e){ console.warn('observeReveals', e); }
+  try { restartSlider(); }  catch(e){ console.warn('restartSlider', e); }
+  const statsEl = document.getElementById('stats');
+  if(statsEl && typeof statsObs !== 'undefined') statsObs.observe(statsEl);
+  // theme button icon
+  const tb = document.getElementById('themeBtn');
+  if(tb) tb.textContent = document.documentElement.dataset.theme === 'light' ? '☀️' : '🌙';
+})();
 </script>
 </body>
 </html>
