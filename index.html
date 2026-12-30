@@ -13,7 +13,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/jpeg" href="og-cover.jpg">
 <link rel="apple-touch-icon" href="og-cover.jpg">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https: blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'self' 'unsafe-inline'; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://opensheet.elk.sh;">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https: blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'self' 'unsafe-inline'; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://opensheet.elk.sh https://api.web3forms.com https://api.imgbb.com https://catbox.moe https://formsubmit.co;">
 
 <script>
 document.documentElement.dataset.theme = localStorage.getItem('hexa_theme') || 'dark';
@@ -94,7 +94,6 @@ header{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 8
 html[dir="ltr"] .badge{left:auto;right:-5px}
 .lang-btn{font-size:11px;font-family:'Russo One',sans-serif;width:auto;padding:0 10px}
 
-/* ─── HERO (بدون مستطیل چرخان) ─── */
 .hero{padding:20px 0 12px}
 .hero-box{position:relative;overflow:hidden;min-height:340px;border:1px solid rgba(255,46,77,.45);border-radius:26px;background:linear-gradient(125deg,#150810,#240f1e 48%,#0a1824);box-shadow:0 18px 50px rgba(0,0,0,.68),inset 0 0 55px rgba(255,46,77,.15);display:grid;grid-template-columns:1.15fr 1fr;align-items:center;padding:28px 5%}
 [data-theme="light"] .hero-box{background:linear-gradient(125deg,#fff1f5,#fce7f3 48%,#e0f2fe);box-shadow:0 14px 36px rgba(220,30,63,.12),inset 0 0 30px rgba(255,255,255,.8)}
@@ -637,19 +636,19 @@ html[dir="ltr"] .back-top{right:auto;left:18px}
 
 <script>
 /* ═══════════════════════════════════════════════════════════
-   HEXA GEM — Frontend Script (FIXED v2)
+   HEXA GEM — Complete Fixed Script v3
    ═══════════════════════════════════════════════════════════ */
 
-// 🔴 URL Apps Script خودت رو اینجا بذار (بعد از Deploy از مرحله ۱)
+/* ─── Config ─── */
+const WEB3FORMS_KEY = '6d8a439c-e64d-4e9f-aa84-2b1459b65214';
+const ADMIN_EMAIL = 'alishadowm@gmail.com';
 const API_URL = 'YOUR_APPS_SCRIPT_URL_HERE';
+const IMGBB_API_KEY = 'YOUR_IMGBB_API_KEY';
 
 const STORE = {
-  cardNumber:'6219861959430975',
-  cardHolder:'فخری',
-  telegram:'owner_hx_gem',
-  eitaa:'admin_hx_gem',
-  phone:'09381551692',
-  email:'alishadowm@gmail.com'
+  cardNumber:'6219861959430975', cardHolder:'فخری',
+  telegram:'owner_hx_gem', eitaa:'admin_hx_gem',
+  phone:'09381551692', email:'alishadowm@gmail.com'
 };
 
 const SEED_PRODUCTS = [
@@ -707,7 +706,6 @@ const SEED_DISCOUNTS = [
   {code:'HEIXA10', type:'percent', value:10, active:true}
 ];
 
-// ✅ نظرات نمونه (وقتی هیچ نظر واقعی وجود نداره نمایش داده میشن)
 const SEED_REVIEWS = [
   {name:'علی رضایی', text:'خیلی سریع جم رو شارژ کردن. عالی بود!', rating:5, time: Date.now() - 86400000*2},
   {name:'محمد کریمی', text:'قیمتش نسبت به بقیه جاها خیلی بهتره. ممنون از HEXA GEM', rating:5, time: Date.now() - 86400000*5},
@@ -715,6 +713,7 @@ const SEED_REVIEWS = [
   {name:'حسین محمدی', text:'دومین باره خرید می‌کنم، همیشه مطمئن و سریع.', rating:5, time: Date.now() - 86400000*12}
 ];
 
+/* ─── State ─── */
 let currentLang = localStorage.getItem('hexa_lang') || 'fa';
 let products = [...SEED_PRODUCTS];
 let slides = [...SEED_SLIDES];
@@ -739,6 +738,7 @@ let sliderSwiped = false;
 function loadJSON(k, d){ try { return JSON.parse(localStorage.getItem(k) || JSON.stringify(d)); } catch { return d; } }
 function saveJSON(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch {} }
 
+/* ─── i18n ─── */
 const I18N = {
   fa: {
     nav_products:'خرید جم',nav_calc:'محاسبه‌گر',nav_reviews:'نظرات',nav_howto:'چطور بخریم',nav_support:'پشتیبانی',
@@ -828,6 +828,7 @@ const money = n => {
 const safe = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function toast(m){ const el=document.getElementById('toast'); el.textContent=m; el.classList.add('show'); clearTimeout(window._tt); window._tt=setTimeout(()=>el.classList.remove('show'),3500); }
 
+/* ─── API ─── */
 async function apiGet(action){
   if(!API_URL || API_URL.includes('YOUR_')) throw new Error('API not configured');
   const r = await fetch(`${API_URL}?action=${encodeURIComponent(action)}`, { cache: 'no-store' });
@@ -838,7 +839,7 @@ async function apiPost(action, payload){
   if(!API_URL || API_URL.includes('YOUR_')) throw new Error('API not configured');
   const r = await fetch(API_URL, {
     method: 'POST',
-    headers: { 'Content-Type': 'text/plain;charset=utf-8' }, // ← برای Apps Script که CORS رو ساده کنه
+    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
     body: JSON.stringify({ action, ...payload })
   });
   const txt = await r.text();
@@ -910,7 +911,7 @@ function menuFilter(f){
   setTimeout(() => document.getElementById('products')?.scrollIntoView({behavior:'smooth'}), 120);
 }
 
-/* ─── FX INIT ─── */
+/* ─── FX ─── */
 (function initFX(){
   const c = document.getElementById('particles');
   if(c){
@@ -929,18 +930,16 @@ function menuFilter(f){
     const max = document.documentElement.scrollHeight - window.innerHeight;
     const p = document.getElementById('progress');
     if(p) p.style.width = (max > 0 ? (window.scrollY/max)*100 : 0) + '%';
-    document.getElementById('backTop').classList.toggle('show', window.scrollY > 350);
+    document.getElementById('backTop')?.classList.toggle('show', window.scrollY > 350);
   });
-  setTimeout(() => document.getElementById('loader').classList.add('hide'), 500);
+  setTimeout(() => document.getElementById('loader')?.classList.add('hide'), 500);
 })();
 
-/* ─── REVEAL ─── */
 const revealObs = new IntersectionObserver(entries => {
   entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('show'); revealObs.unobserve(e.target); } });
 }, { threshold: 0.1 });
 function observeReveals(){ document.querySelectorAll('.reveal:not(.show)').forEach(el => revealObs.observe(el)); }
 
-/* ─── STATS ANIM ─── */
 function animateStats(){
   document.querySelectorAll('.stat-num').forEach(el => {
     if(el.dataset.animated) return;
@@ -959,7 +958,7 @@ const statsObs = new IntersectionObserver(entries => {
   entries.forEach(e => { if(e.isIntersecting){ animateStats(); statsObs.disconnect(); } });
 }, { threshold: 0.3 });
 
-/* ─── SLIDER ─── */
+/* ─── Slider ─── */
 function renderSlides(){
   const track = document.getElementById('sliderTrack');
   const dots = document.getElementById('sliderDots');
@@ -972,7 +971,7 @@ function renderSlides(){
   `).join('');
   dots.innerHTML = slides.map((_, i) => `<span class="${i===sliderIndex?'active':''}" onclick="event.stopPropagation();goToSlide(${i})"></span>`).join('');
   showSlide(sliderIndex);
-  restartSlider(); // ✅ شروع خودکار
+  restartSlider();
 }
 function showSlide(i){
   const track = document.getElementById('sliderTrack');
@@ -989,8 +988,7 @@ function restartSlider(){
 }
 function handleSlideClick(i){
   if(sliderSwiped){ sliderSwiped = false; return; }
-  const s = slides[i];
-  if(!s) return;
+  const s = slides[i]; if(!s) return;
   const link = s.link || '';
   if(link.startsWith('filter:')){
     const f = link.slice(7);
@@ -998,8 +996,7 @@ function handleSlideClick(i){
     if(btn) setFilter(f, btn);
     document.getElementById('products')?.scrollIntoView({behavior:'smooth'});
   } else if(link.startsWith('section:')){
-    const s2 = link.slice(8);
-    document.getElementById(s2)?.scrollIntoView({behavior:'smooth'});
+    document.getElementById(link.slice(8))?.scrollIntoView({behavior:'smooth'});
   } else if(link.startsWith('#')){
     document.querySelector(link)?.scrollIntoView({behavior:'smooth'});
   } else if(link.startsWith('http')){
@@ -1024,14 +1021,13 @@ function handleSlideClick(i){
   slider.addEventListener('mouseleave', restartSlider);
 })();
 
-/* ─── FILTERS ─── */
+/* ─── Filters ─── */
 function renderFilters(){
   const bar = document.getElementById('filterBar');
   if(!bar) return;
-  const html = filters.map(f =>
+  bar.innerHTML = filters.map(f =>
     `<button class="filter-btn ${currentFilter===f.key?'active':''}" data-filter="${safe(f.key)}" onclick="setFilter('${safe(f.key)}',this)">${safe(f.label)}</button>`
   ).join('') + `<input class="search-input" id="searchInput" placeholder="جستجو..." oninput="renderProducts()">`;
-  bar.innerHTML = html;
 }
 function setFilter(f, btn){
   currentFilter = f;
@@ -1039,7 +1035,6 @@ function setFilter(f, btn){
   if(btn) btn.classList.add('active');
   renderProducts();
 }
-
 function filteredProducts(){
   const q = (document.getElementById('searchInput')?.value || '').trim().toLowerCase();
   return products.filter(p => {
@@ -1056,6 +1051,8 @@ function filteredProducts(){
     return true;
   });
 }
+
+/* ─── Products ─── */
 function getTier(p){
   const nm = (p.name || '').toLowerCase();
   if(p.category === 'levelup' || nm.includes('لول')) return 'level';
@@ -1104,20 +1101,17 @@ function renderProducts(){
     if(p.category === 'id') cb = `<div class="product-badge id">${t('cat_id')}</div>`;
     else if(p.category === 'levelup') cb = `<div class="product-badge levelup">${t('cat_level')}</div>`;
     else if(p.category === 'info') cb = `<div class="product-badge info">${t('cat_info')}</div>`;
-    const dLabel = p.diamonds
-      ? p.diamonds.toLocaleString(currentLang === 'fa' ? 'fa-IR' : 'en-US') + ' ' + t('diamond')
-      : t('special_pack');
+    const dLabel = p.diamonds ? p.diamonds.toLocaleString(currentLang === 'fa' ? 'fa-IR' : 'en-US') + ' ' + t('diamond') : t('special_pack');
     return `<article class="product">${cb}${badgeHtml(p)}<div class="prod-visual ${v.cls}">${v.html}</div><h3>${safe(p.name)}</h3><small>${dLabel}</small><div class="price">${money(p.price)}</div><div class="product-actions"><button onclick="addCart(${i})">${t('add_to_cart')}</button><button class="wish-btn ${isW?'active':''}" onclick="toggleWish(${i})">${isW?'❤️':'🤍'}</button></div></article>`;
   }).join('');
 }
 
-/* ─── CART ─── */
+/* ─── Cart ─── */
 function saveCart(){ saveJSON('hexa_cart', cart); updateCartCount(); }
 function updateCartCount(){ const el = document.getElementById('cartCount'); if(el) el.textContent = cart.reduce((s,x)=>s+x.qty, 0); }
 function addCart(i){ const it = cart.find(x => x.id === i); if(it) it.qty++; else cart.push({id:i, qty:1}); saveCart(); renderCart(); toast(t('added_cart')); }
 function changeQty(id, d){
-  const x = cart.find(x => x.id === id);
-  if(!x) return;
+  const x = cart.find(x => x.id === id); if(!x) return;
   x.qty += d;
   if(x.qty <= 0) cart = cart.filter(y => y.id !== id);
   saveCart(); renderCart();
@@ -1137,8 +1131,7 @@ function renderCart(){
   if(!items || !bottom) return;
   if(!cart.length){
     items.innerHTML = `<div class="empty">${t('empty_cart')}<button class="primary" style="margin-top:8px" onclick="closeCart();document.getElementById('products').scrollIntoView({behavior:'smooth'})">${t('view_products')}</button></div>`;
-    bottom.innerHTML = '';
-    return;
+    bottom.innerHTML = ''; return;
   }
   items.innerHTML = cart.map(x => {
     const p = products[x.id]; if(!p) return '';
@@ -1176,20 +1169,17 @@ function applyDiscount(){
   }
 }
 
-/* ─── WISHLIST ─── */
+/* ─── Wishlist ─── */
 function updateWishCount(){
-  const el = document.getElementById('wishCount');
-  if(!el) return;
+  const el = document.getElementById('wishCount'); if(!el) return;
   if(wishlist.length){ el.style.display = 'block'; el.textContent = wishlist.length; }
   else el.style.display = 'none';
 }
 function toggleWish(i){
   const idx = wishlist.indexOf(i);
-  if(idx > -1) wishlist.splice(idx, 1);
-  else wishlist.push(i);
+  if(idx > -1) wishlist.splice(idx, 1); else wishlist.push(i);
   saveJSON('hexa_wishlist', wishlist);
-  updateWishCount();
-  renderProducts();
+  updateWishCount(); renderProducts();
   if(document.getElementById('wishOverlay').classList.contains('show')) renderWishlist();
 }
 function openWishlist(){
@@ -1204,8 +1194,7 @@ function closeWishlist(){
      !document.getElementById('menuOverlay').classList.contains('show')) document.body.classList.remove('locked');
 }
 function renderWishlist(){
-  const el = document.getElementById('wishItems');
-  if(!el) return;
+  const el = document.getElementById('wishItems'); if(!el) return;
   if(!wishlist.length){
     el.innerHTML = `<div class="empty">${t('empty_wish')}<button class="primary" style="margin-top:8px" onclick="closeWishlist();document.getElementById('products').scrollIntoView({behavior:'smooth'})">${t('view_products')}</button></div>`;
     return;
@@ -1213,47 +1202,28 @@ function renderWishlist(){
   el.innerHTML = wishlist.map(i => {
     const p = products[i]; if(!p) return '';
     const v = visual(p, i);
-    return `<div class="wish-row">
-      <div class="wish-thumb ${v.cls}">${v.html}</div>
-      <div class="wish-info"><b>${safe(p.name)}</b><small>${money(p.price)}</small></div>
-      <div class="wish-actions">
-        <button class="wish-add" onclick="addCart(${i});renderWishlist()">${t('add_to_cart')}</button>
-        <button class="wish-remove" onclick="toggleWish(${i})">🗑</button>
-      </div>
-    </div>`;
+    return `<div class="wish-row"><div class="wish-thumb ${v.cls}">${v.html}</div><div class="wish-info"><b>${safe(p.name)}</b><small>${money(p.price)}</small></div><div class="wish-actions"><button class="wish-add" onclick="addCart(${i});renderWishlist()">${t('add_to_cart')}</button><button class="wish-remove" onclick="toggleWish(${i})">🗑</button></div></div>`;
   }).join('');
 }
 
-/* ─── REVIEWS (FIXED) ─── */
-function getLocalReviews(){
-  try { return JSON.parse(localStorage.getItem('hexa_reviews_local') || '[]'); }
-  catch { return []; }
-}
+/* ─── Reviews ─── */
+function getLocalReviews(){ try { return JSON.parse(localStorage.getItem('hexa_reviews_local') || '[]'); } catch { return []; } }
 function saveLocalReview(r){
   const arr = getLocalReviews();
   arr.push(r);
   try { localStorage.setItem('hexa_reviews_local', JSON.stringify(arr.slice(-20))); } catch {}
 }
-
 function renderReviews(){
   const list = document.getElementById('reviewsList');
   const tag  = document.getElementById('avgTag');
   if(!list) return;
-
-  // ادغام نظرات بک‌اند + محلی
   const merged = [...(reviews||[]), ...getLocalReviews()];
   const seen = new Set();
-  const deduped = merged.filter(r => {
-    const k = (r.name||'') + '|' + (r.text||'');
-    if(seen.has(k)) return false; seen.add(k); return true;
-  });
-
-  // ✅ اگه هیچ نظری نبود، نظرات نمونه نشون بده
+  const deduped = merged.filter(r => { const k = (r.name||'')+'|'+(r.text||''); if(seen.has(k)) return false; seen.add(k); return true; });
   const all = deduped.length ? deduped : SEED_REVIEWS;
-
   const sorted = [...all].sort((a,b) => (b.time||0) - (a.time||0));
-  const top4   = sorted.slice(0, 4);
-  const avg    = (all.reduce((s,r) => s + (+r.rating||5), 0) / all.length).toFixed(1);
+  const top4 = sorted.slice(0, 4);
+  const avg = (all.reduce((s,r) => s + (+r.rating||5), 0) / all.length).toFixed(1);
   if(tag) tag.textContent = `⭐ ${avg} از ${all.length} نظر`;
   list.innerHTML = top4.map(r => renderReviewCard(r)).join('');
 }
@@ -1261,14 +1231,7 @@ function renderReviewCard(r){
   const stars = '★'.repeat(r.rating || 5) + '☆'.repeat(5 - (r.rating || 5));
   const initial = (r.name || '?').charAt(0);
   const timeAgo = formatTimeAgo(r.time);
-  return `<div class="review-card">
-    <div class="review-head">
-      <div class="avatar">${safe(initial)}</div>
-      <div class="review-meta"><b>${safe(r.name)}</b><small>${timeAgo}</small></div>
-      <div class="stars">${stars}</div>
-    </div>
-    <div class="review-text">${safe(r.text)}</div>
-  </div>`;
+  return `<div class="review-card"><div class="review-head"><div class="avatar">${safe(initial)}</div><div class="review-meta"><b>${safe(r.name)}</b><small>${timeAgo}</small></div><div class="stars">${stars}</div></div><div class="review-text">${safe(r.text)}</div></div>`;
 }
 function formatTimeAgo(ms){
   if(!ms) return '';
@@ -1291,19 +1254,11 @@ async function submitReview(){
   if(last && Date.now() - +last < 60000){ toast(t('review_rate_limit')); return; }
   const btn = document.getElementById('rvSubmitBtn');
   btn.disabled = true; btn.textContent = 'در حال ارسال...';
-
   let backendOk = false;
   try {
     const res = await apiPost('addReview', { name, text, rating: ratingSelected });
-    if(res.ok){
-      backendOk = true;
-      try {
-        const r2 = await apiGet('getData');
-        if(r2.ok && r2.data.reviews) reviews = r2.data.reviews;
-      } catch(_) {}
-    }
+    if(res.ok){ backendOk = true; try { const r2 = await apiGet('getData'); if(r2.ok && r2.data.reviews) reviews = r2.data.reviews; } catch(_) {} }
   } catch(err) {}
-
   saveLocalReview({ name, text, rating: ratingSelected, time: Date.now() });
   localStorage.setItem('last_review_time', String(Date.now()));
   renderReviews();
@@ -1317,9 +1272,7 @@ function initStarPick(){
   document.querySelectorAll('#starPick button').forEach(b => {
     b.addEventListener('click', () => {
       ratingSelected = +b.dataset.v;
-      document.querySelectorAll('#starPick button').forEach(x => {
-        x.classList.toggle('off', +x.dataset.v > ratingSelected);
-      });
+      document.querySelectorAll('#starPick button').forEach(x => x.classList.toggle('off', +x.dataset.v > ratingSelected));
     });
   });
 }
@@ -1329,21 +1282,15 @@ function renderFaq(){
   const items = [
     {q:'آیا HEXA GEM امن است؟', a:'بله، تمام پرداخت‌ها به کارت رسمی فروشنده واریز می‌شود و تحویل جم با تضمین انجام می‌شود.'},
     {q:'چطور جم دریافت می‌کنم؟', a:'بعد از پرداخت و ارسال رسید، مدیر سفارش را بررسی و جم را به اکانت شما شارژ می‌کند.'},
-    {q:'تفاوت «با آیدی» و «با اطلاعات» چیست؟', a:'«با آیدی» یعنی فقط UID بازیت کافیست. «با اطلاعات» یعنی نیاز به جیمیل، رمز و کد ۸ مرحله‌ای دارد (برای پکیج‌های خاص).'},
+    {q:'تفاوت «با آیدی» و «با اطلاعات» چیست؟', a:'«با آیدی» یعنی فقط UID بازیت کافیست. «با اطلاعات» یعنی نیاز به جیمیل، رمز و کد ۸ مرحله‌ای دارد.'},
     {q:'چقدر طول می‌کشد؟', a:'معمولاً بین ۵ تا ۳۰ دقیقه پس از تایید پرداخت.'},
-    {q:'کد تخفیف چطور کار می‌کند؟', a:'در سبد خرید کد را وارد کن و روی «اعمال» بزن تا تخفیف اعمال شود.'}
+    {q:'کد تخفیف چطور کار می‌کند؟', a:'در سبد خرید کد را وارد کن و روی «اعمال» بزن.'}
   ];
-  const list = document.getElementById('faqList');
-  if(!list) return;
-  list.innerHTML = items.map(it => `
-    <div class="faq-item" onclick="this.classList.toggle('open')">
-      <div class="faq-q">${safe(it.q)}</div>
-      <div class="faq-a">${safe(it.a)}</div>
-    </div>
-  `).join('');
+  const list = document.getElementById('faqList'); if(!list) return;
+  list.innerHTML = items.map(it => `<div class="faq-item" onclick="this.classList.toggle('open')"><div class="faq-q">${safe(it.q)}</div><div class="faq-a">${safe(it.a)}</div></div>`).join('');
 }
 
-/* ─── CALCULATOR ─── */
+/* ─── Calculator ─── */
 function updateCalc(){
   const inp = document.getElementById('calcInput');
   const out = document.getElementById('calcOut');
@@ -1354,13 +1301,15 @@ function updateCalc(){
   if(!prices.length){ out.textContent = '—'; return; }
   let bestRate = Infinity;
   prices.forEach(p => { const r = p.price / p.diamonds; if(r < bestRate) bestRate = r; });
-  const est = n * bestRate;
-  out.textContent = money(est);
+  out.textContent = money(n * bestRate);
 }
 
-/* ─── CHECKOUT FLOW ─── */
+/* ═══════════════════════════════════════════
+   CHECKOUT FLOW
+   ═══════════════════════════════════════════ */
 function needsInfo(){ return cart.some(x => products[x.id]?.category === 'info'); }
 function flow(){ return needsInfo() ? ['contact','payment','gmail','send'] : ['contact','payment','send']; }
+
 function startCheckout(){
   if(!cart.length) return;
   closeCart();
@@ -1378,10 +1327,12 @@ function closeCheckout(){
   document.body.classList.remove('locked');
 }
 function prevStep(){ if(currentStep > 0){ currentStep--; renderStep(); } }
+
 function nextStep(){
   if(sending) return;
   const f = flow();
   const key = f[currentStep];
+
   if(key === 'contact'){
     const bn = (document.getElementById('buyerName')?.value || '').trim();
     const ct = (document.getElementById('contact')?.value || '').trim();
@@ -1391,7 +1342,8 @@ function nextStep(){
     orderData.uid = (document.getElementById('uid')?.value || '').trim();
     orderData.gameName = (document.getElementById('gameName')?.value || '').trim();
   } else if(key === 'payment'){
-    if(!receiptFile || !receiptBase64){ toast('لطفاً عکس رسید را بارگذاری کن'); return; }
+    if(!receiptFile){ toast('لطفاً عکس رسید را بارگذاری کن'); return; }
+    if(!receiptBase64){ toast('در حال پردازش عکس، لطفاً دوباره تلاش کن'); return; }
   } else if(key === 'gmail'){
     const gm = (document.getElementById('gmailAddr')?.value || '').trim();
     const gp = (document.getElementById('gmailPass')?.value || '').trim();
@@ -1401,6 +1353,7 @@ function nextStep(){
     orderData.gmailPass = gp;
     orderData.gmailCode = gc;
   }
+
   if(currentStep >= f.length - 1){
     sendFinalOrder();
     return;
@@ -1422,10 +1375,11 @@ function renderStep(){
   document.getElementById('stepLabel').textContent = titles[key];
   document.getElementById('backBtn').style.display = currentStep === 0 ? 'none' : 'block';
   const nb = document.getElementById('nextBtn');
-  nb.disabled = false; nb.style.display = 'block';
+  nb.disabled = false;
   nb.textContent = key === 'send' ? '📤 ارسال نهایی سفارش' : (key === 'payment' ? '✅ پرداخت کردم ← مرحله بعد' : 'مرحله بعد ←');
   const c = document.getElementById('checkoutContent');
 
+  /* STEP 1: CONTACT */
   if(key === 'contact'){
     const onlyInfo = cart.every(x => products[x.id]?.category === 'info');
     c.innerHTML = `<p class="muted">مشخصات خریدار و اکانت فری فایرت رو وارد کن.</p>
@@ -1445,6 +1399,7 @@ function renderStep(){
     });
   }
 
+  /* STEP 2: PAYMENT (FIXED FILE UPLOAD) */
   if(key === 'payment'){
     const fmt = STORE.cardNumber.replace(/(.{4})/g, '$1 ').trim();
     c.innerHTML = `<p class="muted">مبلغ <b style="color:var(--gold2)">${money(total())}</b> رو به کارت زیر واریز کن و تصویر رسید را بارگذاری کن.</p>
@@ -1458,17 +1413,19 @@ function renderStep(){
           <div class="metal-num">${fmt}</div>
           <div class="metal-bottom">
             <div><div class="metal-label">CARD HOLDER</div><div class="metal-val">${STORE.cardHolder}</div></div>
-            <button class="metal-copy" onclick="navigator.clipboard?.writeText('${STORE.cardNumber}');toast('✅ کپی شد')">📋 کپی</button>
+            <button class="metal-copy" type="button" onclick="navigator.clipboard?.writeText('${STORE.cardNumber}');toast('✅ کپی شد')">📋 کپی</button>
           </div>
         </div>
       </div>
       <div class="field">
         <label>📸 تصویر رسید پرداخت</label>
-        <label class="upload ${receiptFile ? 'has-file' : ''}" id="uploadLabel">
-          ${receiptFile ? '✅ ' + safe(receiptFile.name) : '📎 انتخاب تصویر رسید'}
+        <label class="upload ${receiptFile?'has-file':''}" id="uploadLabel">
+          <span id="uploadText">${receiptFile ? '✅ ' + safe(receiptFile.name) : '📎 انتخاب تصویر رسید'}</span>
           <input id="receipt" type="file" accept="image/*" style="display:none">
         </label>
-        <div id="receiptPreview" class="receipt-preview" style="display:none"></div>
+        <div id="receiptPreview" class="receipt-preview" style="display:${receiptBase64?'flex':'none'}">
+          ${receiptBase64 ? `<img src="data:${receiptMime};base64,${receiptBase64}" alt="receipt">` : ''}
+        </div>
       </div>
       <div class="support-inline">
         <span>💬 نیاز به کمک داری؟</span>
@@ -1477,38 +1434,44 @@ function renderStep(){
         <a href="mailto:${STORE.email}">📧 ایمیل</a>
         <a href="tel:${STORE.phone}">📱 تماس</a>
       </div>`;
+
     const inputEl = c.querySelector('#receipt');
+    const labelEl = c.querySelector('#uploadLabel');
+    const textEl  = c.querySelector('#uploadText');
+    const preview = c.querySelector('#receiptPreview');
+
     inputEl.onchange = e => {
-      const f = e.target.files[0] || null;
-      const label = document.getElementById('uploadLabel');
-      const preview = document.getElementById('receiptPreview');
-      if(!f){
+      const file = e.target.files[0];
+      if(!file){
         receiptFile = null; receiptBase64 = null;
-        label.classList.remove('has-file');
-        label.innerHTML = '📎 انتخاب تصویر رسید<input id="receipt" type="file" accept="image/*" style="display:none">';
+        labelEl.classList.remove('has-file');
+        textEl.textContent = '📎 انتخاب تصویر رسید';
         preview.style.display = 'none';
-        // rebind
-        label.querySelector('#receipt').onchange = inputEl.onchange;
+        preview.innerHTML = '';
         return;
       }
-      if(f.size > 5 * 1024 * 1024){ toast('حجم عکس نباید بیشتر از ۵ مگابایت باشد'); return; }
-      receiptFile = f;
-      receiptMime = f.type || 'image/jpeg';
+      if(file.size > 5 * 1024 * 1024){
+        toast('❌ حجم عکس نباید بیشتر از ۵ مگابایت باشد');
+        inputEl.value = '';
+        return;
+      }
+      receiptFile = file;
+      receiptMime = file.type || 'image/jpeg';
       const reader = new FileReader();
       reader.onload = () => {
         receiptBase64 = String(reader.result).split(',')[1] || null;
-        label.classList.add('has-file');
-        label.innerHTML = '✅ ' + safe(f.name);
-        // پیش‌نمایش
+        labelEl.classList.add('has-file');
+        textEl.textContent = '✅ ' + file.name;
         preview.style.display = 'flex';
         preview.innerHTML = `<img src="${reader.result}" alt="receipt">`;
         toast('✅ عکس رسید انتخاب شد');
       };
       reader.onerror = () => { toast('❌ خطا در خواندن فایل'); receiptBase64 = null; };
-      reader.readAsDataURL(f);
+      reader.readAsDataURL(file);
     };
   }
 
+  /* STEP 3: GMAIL INFO */
   if(key === 'gmail'){
     c.innerHTML = `<div class="notice">🔐 برای پکیج‌های «با اطلاعات»، اطلاعات ورود جیمیل اکانت فری فایرت لازمه.</div>
       <div class="field"><label>📧 آدرس جیمیل</label><input id="gmailAddr" placeholder="example@gmail.com" value="${safe(orderData.gmailAddr||'')}" style="direction:ltr"></div>
@@ -1517,171 +1480,243 @@ function renderStep(){
       <div class="notice notice-warn">⚠️ این اطلاعات فقط برای شارژ جم استفاده می‌شه.</div>`;
   }
 
+  /* STEP 4: SEND (SHOWS ITEMS) */
   if(key === 'send'){
     const itemsHtml = cart.map(x => {
       const p = products[x.id]; if(!p) return '';
       return `<div class="summary-line"><span>${safe(p.name)} × ${x.qty}</span><b>${money(p.price * x.qty)}</b></div>`;
     }).join('');
     const st = subtotal(), tot = total();
-    c.innerHTML = `<div class="notice">📋 سفارش خود را مرور کن و بعد «ارسال» بزن.</div>
-      <div class="box" style="margin-bottom:10px"><b style="color:var(--red2)">👤 مشخصات</b>
-        <div class="muted" style="margin-top:6px;line-height:2">نام: <b>${safe(orderData.buyerName||'')}</b><br>تماس: <b>${safe(orderData.contact||'')}</b><br>UID: <b>${safe(orderData.uid||'—')}</b><br>نام بازی: <b>${safe(orderData.gameName||'—')}</b></div></div>
-      ${orderData.gmailAddr ? `<div class="box" style="margin-bottom:10px"><b style="color:var(--red2)">🔐 جیمیل</b>
-        <div class="muted" style="margin-top:6px;line-height:2">جیمیل: <b>${safe(orderData.gmailAddr)}</b><br>رمز: <b>${safe(orderData.gmailPass)}</b><br>کد: <b>${safe(orderData.gmailCode)}</b></div></div>` : ''}
-      <div class="box" style="margin-bottom:10px"><b style="color:var(--red2)">🛒 اقلام</b>
+    c.innerHTML = `<div class="notice">📋 سفارش خود را مرور کن و بعد «ارسال نهایی» بزن.</div>
+      <div class="box" style="margin-bottom:10px">
+        <b style="color:var(--red2)">📦 اقلام سفارش</b>
         <div style="margin-top:6px">${itemsHtml}</div>
+        <div class="summary-line" style="margin-top:8px"><b>جمع</b><b>${money(st)}</b></div>
         ${discountApplied.percent ? `<div class="summary-line"><span>تخفیف (${discountApplied.percent}%)</span><b style="color:var(--green)">− ${money(st - tot)}</b></div>` : ''}
-        <div class="summary-line"><b>نهایی</b><b style="color:var(--gold2)">${money(tot)}</b></div></div>
-      ${receiptFile ? `<div class="notice notice-ok">✅ رسید: ${safe(receiptFile.name)} — این عکس به ایمیل مدیر پیوست می‌شود.</div>` : ''}`;
+        <div class="summary-line"><b>مبلغ کل</b><b style="color:var(--gold2)">${money(tot)}</b></div>
+      </div>
+      <div class="box" style="margin-bottom:10px">
+        <b style="color:var(--red2)">👤 مشخصات</b>
+        <div class="muted" style="margin-top:6px;line-height:2">
+          نام: <b>${safe(orderData.buyerName||'')}</b><br>
+          تماس: <b>${safe(orderData.contact||'')}</b><br>
+          UID: <b>${safe(orderData.uid||'—')}</b><br>
+          نام بازی: <b>${safe(orderData.gameName||'—')}</b>
+        </div>
+      </div>
+      ${orderData.gmailAddr ? `<div class="box" style="margin-bottom:10px">
+        <b style="color:var(--red2)">🔐 جیمیل</b>
+        <div class="muted" style="margin-top:6px;line-height:2">
+          جیمیل: <b style="direction:ltr;display:inline-block">${safe(orderData.gmailAddr)}</b><br>
+          رمز: <b style="direction:ltr;display:inline-block">${safe(orderData.gmailPass||'—')}</b><br>
+          کد ۸ مرحله‌ای: <b style="direction:ltr;display:inline-block">${safe(orderData.gmailCode||'—')}</b>
+        </div>
+      </div>` : ''}
+      <div class="notice notice-ok">📸 تصویر رسید آماده‌ی ارسال است.</div>`;
   }
 }
 
-/* ─── SEND FINAL ORDER (Gmail via Apps Script) ─── */
+/* ═══════════════════════════════════════════
+   IMAGE HOSTING
+   ═══════════════════════════════════════════ */
+function base64ToBlob(b64, mime){
+  const bin = atob(b64);
+  const arr = new Uint8Array(bin.length);
+  for(let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+  return new Blob([arr], {type: mime || 'image/jpeg'});
+}
+
+async function uploadReceiptToHost(){
+  if(!receiptBase64) return '';
+
+  /* ImgBB (if key configured) */
+  if(IMGBB_API_KEY && !IMGBB_API_KEY.includes('YOUR_')){
+    try {
+      const fd = new FormData();
+      fd.append('key', IMGBB_API_KEY);
+      fd.append('image', receiptBase64);
+      const res = await fetch('https://api.imgbb.com/1/upload', {method:'POST', body: fd});
+      const data = await res.json();
+      if(data.success && data.data && data.data.url) return data.data.url;
+    } catch(e){ console.warn('ImgBB failed:', e); }
+  }
+
+  /* Catbox (no key needed) */
+  try {
+    const blob = base64ToBlob(receiptBase64, receiptMime);
+    const fd = new FormData();
+    fd.append('reqtype', 'fileupload');
+    fd.append('fileToUpload', new File([blob], 'receipt.jpg', {type: receiptMime}));
+    const res = await fetch('https://catbox.moe/user/api.php', {method:'POST', body: fd});
+    const txt = await res.text();
+    if(txt && /^https?:\/\//i.test(txt.trim())) return txt.trim();
+  } catch(e){ console.warn('Catbox failed:', e); }
+
+  return '';
+}
+
+/* ═══════════════════════════════════════════
+   SEND FINAL ORDER
+   ═══════════════════════════════════════════ */
 async function sendFinalOrder(){
   if(sending) return;
-  if(!receiptBase64){ toast('لطفاً ابتدا عکس رسید را انتخاب کن'); return; }
   sending = true;
+
   const btn = document.getElementById('nextBtn');
-  btn.disabled = true; btn.textContent = 'در حال ارسال...';
+  if(btn){ btn.disabled = true; btn.textContent = '⏳ در حال آپلود عکس...'; }
 
-  const items = cart.map(x => {
+  const imageUrl = await uploadReceiptToHost();
+  if(btn) btn.textContent = '⏳ در حال ارسال...';
+
+  const itemsText = cart.map(x => {
     const p = products[x.id];
-    return { name: p.name, qty: x.qty, price: p.price, lineTotal: p.price * x.qty };
-  });
-  const order = {
-    buyerName: orderData.buyerName || '',
-    contact: orderData.contact || '',
-    uid: orderData.uid || '',
-    gameName: orderData.gameName || '',
-    gmailAddr: orderData.gmailAddr || '',
-    gmailPass: orderData.gmailPass || '',
-    gmailCode: orderData.gmailCode || '',
-    items,
-    subtotal: subtotal(),
-    discount: discountApplied.percent ? subtotal() - total() : 0,
-    total: total(),
-    discountCode: discountApplied.code || ''
-  };
+    return p ? `💎 ${p.name} × ${x.qty} = ${money(p.price * x.qty)}` : '';
+  }).filter(Boolean);
 
+  const lines = [
+    '🛒 سفارش جدید HEXA GEM',
+    '━━━━━━━━━━━━━━━',
+    ...itemsText,
+    '━━━━━━━━━━━━━━━',
+    `💰 مبلغ کل: ${money(total())}`,
+    `👤 نام خریدار: ${orderData.buyerName || '-'}`,
+    `📞 تماس: ${orderData.contact || '-'}`,
+    `🎮 UID: ${orderData.uid || '-'}`,
+    `👤 نام بازی: ${orderData.gameName || '-'}`
+  ];
+
+  if(needsInfo()){
+    lines.push(
+      '🔐 اطلاعات جیمیل:',
+      `📧 Gmail: ${orderData.gmailAddr || '-'}`,
+      `🔑 Pass: ${orderData.gmailPass || '-'}`,
+      `🔢 Code: ${orderData.gmailCode || '-'}`
+    );
+  }
+
+  if(imageUrl){
+    lines.push('', '📸 تصویر رسید پرداخت (لینک مستقیم):', imageUrl);
+  } else {
+    lines.push('', '⚠️ عکس رسید آپلود نشد — لطفاً از پیام‌رسان بفرست.');
+  }
+
+  const msg = lines.join('\n');
+  let sent = false;
+
+  /* Web3Forms */
   try {
-    const res = await apiPost('submitOrder', {
-      order,
-      receipt: receiptBase64,
-      receiptMime: receiptMime,
-      receiptName: receiptFile?.name || 'receipt.jpg'
-    });
-    if(!res.ok) throw new Error(res.error || 'Server error');
-    toast('✅ سفارش با موفقیت ثبت شد و به جیمیل مدیر ارسال شد');
-    // پاک‌سازی
+    const fd = new FormData();
+    fd.append('access_key', WEB3FORMS_KEY);
+    fd.append('subject', 'سفارش جدید HEXA GEM — ' + (orderData.gameName || 'نامشخص'));
+    fd.append('from_name', 'HEXA GEM Store');
+    fd.append('replyto', ADMIN_EMAIL);
+    fd.append('message', msg);
+    const res = await fetch('https://api.web3forms.com/submit', {method:'POST', body: fd});
+    const data = await res.json();
+    if(data.success) sent = true;
+  } catch(e){ console.warn('Web3Forms failed:', e); }
+
+  /* Fallback: Apps Script */
+  if(!sent && API_URL && !API_URL.includes('YOUR_')){
+    try {
+      const payload = {
+        buyerName: orderData.buyerName || '',
+        contact: orderData.contact || '',
+        uid: orderData.uid || '',
+        gameName: orderData.gameName || '',
+        gmailAddr: orderData.gmailAddr || '',
+        gmailPass: orderData.gmailPass || '',
+        gmailCode: orderData.gmailCode || '',
+        items: cart.map(x => ({
+          name: products[x.id]?.name || '',
+          qty: x.qty,
+          price: products[x.id]?.price || 0
+        })),
+        total: total(),
+        imageUrl: imageUrl,
+        receiptBase64: receiptBase64 || '',
+        receiptMime: receiptMime
+      };
+      const res = await apiPost('addOrder', payload);
+      if(res && res.ok) sent = true;
+    } catch(e){ console.warn('Apps Script failed:', e); }
+  }
+
+  sending = false;
+  if(btn){ btn.disabled = false; btn.textContent = '📤 ارسال نهایی سفارش'; }
+
+  if(sent){
+    toast(imageUrl ? '✅ سفارش و لینک رسید به جیمیل ارسال شد!' : '✅ سفارش ارسال شد (عکس در پیام‌رسان بفرست).');
     cart = [];
     discountApplied = {code:'', percent:0};
     saveCart();
+    renderCart();
     closeCheckout();
-    currentStep = 0;
-    orderData = {};
-    receiptFile = null;
-    receiptBase64 = null;
-  } catch(err) {
-    // Fallback: ذخیره محلی + پیشنهاد ارسال دستی
-    saveOrderLocally(order, receiptBase64, receiptMime, receiptFile?.name || 'receipt.jpg');
-    showFallbackSend(order);
-  } finally {
-    sending = false;
-    btn.disabled = false;
-    btn.textContent = '📤 ارسال نهایی سفارش';
+    closeCart();
+  } else {
+    toast('❌ خطا در ارسال — لطفاً از تلگرام/ایتا بفرست');
+    if(navigator.clipboard) navigator.clipboard.writeText(msg).catch(()=>{});
   }
 }
 
-function saveOrderLocally(order, receiptB64, mime, name){
-  try {
-    const arr = JSON.parse(localStorage.getItem('hexa_pending_orders') || '[]');
-    arr.push({ order, receipt: receiptB64, receiptMime: mime, receiptName: name, time: Date.now() });
-    localStorage.setItem('hexa_pending_orders', JSON.stringify(arr.slice(-5)));
-  } catch(_) {}
-}
-
-function showFallbackSend(order){
-  const itemsText = (order.items || []).map(i => `${i.name} × ${i.qty} = ${i.price * i.qty} تومان`).join('\n');
-  const body =
-`سفارش HEXA GEM
-================
-نام: ${order.buyerName}
-تماس: ${order.contact}
-UID: ${order.uid || '—'}
-نام بازی: ${order.gameName || '—'}
-${order.gmailAddr ? `جیمیل: ${order.gmailAddr}\nرمز: ${order.gmailPass}\nکد: ${order.gmailCode}\n` : ''}
-اقلام:
-${itemsText}
-
-جمع: ${order.subtotal} تومان
-${order.discount ? `تخفیف: ${order.discount} تومان\n` : ''}
-مبلغ نهایی: ${order.total} تومان
-`;
-  const mailto = `mailto:${STORE.email}?subject=${encodeURIComponent('سفارش HEXA GEM - ' + order.buyerName)}&body=${encodeURIComponent(body)}`;
-
-  const c = document.getElementById('checkoutContent');
-  c.innerHTML = `
-    <div class="notice notice-warn">
-      ⚠️ ارسال خودکار به سرور انجام نشد.<br>
-      سفارش در حافظه ذخیره شد. برای اطمینان ۱۰۰٪:
-    </div>
-    <ol style="line-height:2;font-size:13px;padding-right:20px">
-      <li>روی دکمه زیر بزن تا ایمیل باز شه (ایمیل به <b>${STORE.email}</b> آماده می‌شه).</li>
-      <li>عکس رسید رو که پایین preview هست، <b>دستی به ایمیل attach کن</b> و بفرست.</li>
-      <li>یا عکس رسید رو در تلگرام/ایتا برامون بفرست.</li>
-    </ol>
-    <div class="receipt-preview" style="display:flex;margin:10px 0">
-      <img src="data:${receiptMime};base64,${receiptBase64}" alt="receipt">
-    </div>
-    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
-      <a class="primary" href="${mailto}" style="flex:1;text-align:center;padding:12px 18px">📧 باز کردن ایمیل آماده</a>
-      <a class="outline" href="https://t.me/owner_hx_gem" target="_blank">✈️ تلگرام</a>
-      <a class="outline" href="https://eitaa.com/admin_hx_gem" target="_blank">✉️ ایتا</a>
-    </div>
-    <div class="notice" style="margin-top:10px;font-size:11px">
-      💡 اگر می‌خوای ارسال ۱۰۰٪ خودکار بشه، باید <b>Apps Script</b> رو یک بار راه‌اندازی کنی (دستورالعمل توضیح داده شده).
-    </div>
-  `;
-  // مخفی کردن دکمه‌های پیش‌فرض
-  document.getElementById('nextBtn').style.display = 'none';
-  document.getElementById('backBtn').style.display = 'none';
-}
-
-/* ─── ADMIN (placeholder) ─── */
-function openAdmin(){ toast('🔧 پنل مدیریت (به‌زودی)'); }
-
-/* ─── LIVE TICKER ─── */
-(function initTicker(){
-  const c = document.getElementById('liveTicker');
-  if(!c) return;
-  const names = ['علی', 'محمد', 'حسین', 'سارا', 'رضا', 'مهدی', 'فاطمه', 'امیر', 'نگار'];
-  const acts = ['یک بسته خرید', 'جم شارژ کرد', 'پرداخت موفق داشت', 'سفارش جدید ثبت کرد'];
-  function show(){
-    if(document.hidden) return;
-    const n = names[Math.floor(Math.random()*names.length)];
-    const a = acts[Math.floor(Math.random()*acts.length)];
+/* ─── Live Ticker ─── */
+(function(){
+  const names = ['یک کاربر','کاربر ناشناس','بدون نام','یک گیمر','Aryan','ShadowX','ProKiller','M.R','Ali_FF','Sina','Reza_Pro','FF_Lover','King_FF','ع.م','م.ر','سینا','رضا','امیر','نگار','پویا','مهدی','الناز','آرش','پارسا','مهسا'];
+  const templates = [
+    n => `<b>${n}</b> ۱۰۰ جم خرید کرد <span style="color:var(--green)">✓</span>`,
+    n => `<b>${n}</b> ۲۱۰ جم خرید <span style="color:var(--green)">✓</span>`,
+    n => `<b>${n}</b> ۳۱۰ جم خرید کرد <span style="color:var(--green)">✓</span>`,
+    n => `<b>${n}</b> ۵۳۰ جم شارژ کرد <span style="color:var(--green)">✓</span>`,
+    n => `<b>${n}</b> ۱۰۶۰ جم خرید <span style="color:var(--green)">✓</span>`,
+    n => `<b>${n}</b> پکیج ماهانه گرفت <span style="color:var(--green)">✓</span>`,
+    n => `<b>${n}</b> لول آپ پس ۶ خرید <span style="color:var(--green)">✓</span>`,
+    n => `<b>${n}</b> Off 1$ خرید <span style="color:var(--green)">✓</span>`,
+    n => `<b>${n}</b> Booya Pass گرفت <span style="color:var(--green)">✓</span>`,
+    n => `<b>${n}</b> ۲۱۸۰ جم خرید کرد <span style="color:var(--green)">✓</span>`
+  ];
+  const box = document.getElementById('liveTicker');
+  if(!box) return;
+  function next(){
+    const n = names[Math.floor(Math.random() * names.length)];
+    const tpl = templates[Math.floor(Math.random() * templates.length)];
     const pill = document.createElement('div');
     pill.className = 'live-pill';
-    pill.innerHTML = `<div class="live-ava">${n.charAt(0)}</div><div><b>${n}</b> ${a}</div>`;
-    c.appendChild(pill);
-    setTimeout(() => { pill.classList.add('out'); setTimeout(() => pill.remove(), 400); }, 5000);
+    const initial = /[\u0600-\u06FF]/.test(n[0]) ? n[0] : n[0].toUpperCase();
+    pill.innerHTML = `<span class="live-ava">${initial}</span><div>${tpl(n)}</div>`;
+    box.innerHTML = '';
+    box.appendChild(pill);
+    setTimeout(() => pill.classList.add('out'), 3600);
+    setTimeout(() => { if(pill.parentNode) pill.remove(); }, 4050);
   }
-  setTimeout(() => { show(); setInterval(show, 12000); }, 4000);
+  setTimeout(next, 1500);
+  setInterval(next, 8000);
 })();
 
-/* ─── INIT ─── */
-window.addEventListener('DOMContentLoaded', () => {
-  document.getElementById('themeBtn').textContent = (document.documentElement.dataset.theme === 'dark') ? '🌙' : '☀️';
-  applyLanguage();
-  renderFaq();
-  initStarPick();
+/* ─── Admin placeholder ─── */
+function openAdmin(){ toast('🔒 پنل مدیریت به‌زودی فعال می‌شود'); }
+
+/* ═══════════════════════════════════════════
+   INIT
+   ═══════════════════════════════════════════ */
+applyLanguage();
+document.getElementById('themeBtn').textContent = document.documentElement.dataset.theme === 'dark' ? '🌙' : '☀️';
+renderFilters();
+renderProducts();
+renderSlides();
+renderReviews();
+renderFaq();
+updateCalc();
+updateWishCount();
+updateCartCount();
+initStarPick();
+observeReveals();
+
+loadData().then(() => {
   observeReveals();
-  // observe stat cards
-  const firstStat = document.querySelector('.stat-num');
-  if(firstStat) statsObs.observe(firstStat.closest('.stat-card') || firstStat);
-  loadData();
-  // Start slider after slides render
-  setTimeout(() => restartSlider(), 1000);
+  setTimeout(() => {
+    const stats = document.getElementById('stats');
+    if(stats) statsObs.observe(stats);
+  }, 500);
 });
 </script>
 </body>
