@@ -13,7 +13,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/jpeg" href="og-cover.jpg">
 <link rel="apple-touch-icon" href="og-cover.jpg">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https: blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'self' 'unsafe-inline'; connect-src 'self' https://api.web3forms.com https://catbox.moe https://fonts.googleapis.com https://fonts.gstatic.com;">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https: blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'self' 'unsafe-inline'; connect-src 'self' https://api.web3forms.com https://fonts.googleapis.com https://fonts.gstatic.com;">
 
 <script>
 document.documentElement.dataset.theme = localStorage.getItem('hexa_theme') || 'dark';
@@ -636,7 +636,7 @@ html[dir="ltr"] .back-top{right:auto;left:18px}
 
 <script>
 /* ═══════════════════════════════════════════════════════════
-   HEXA GEM — Complete Fixed Script v4
+   HEXA GEM — Complete Fixed Script v5 (Web3Forms Direct Upload)
    ═══════════════════════════════════════════════════════════ */
 
 /* ─── Config ─── */
@@ -1223,7 +1223,7 @@ function renderFaq(){
 }
 
 /* ═══════════════════════════════════════════════════════════
-   CHECKOUT — 3 steps + Web3Forms + Catbox
+   CHECKOUT — 3 steps + Web3Forms Direct Attachment
    ═══════════════════════════════════════════════════════════ */
 function startCheckout(){
   if(!cart.length){ toast(currentLang==='fa'?'سبد خرید خالیه':'Cart is empty'); return; }
@@ -1285,36 +1285,38 @@ function renderCheckoutStep(){
     backBtn.style.display = 'block';
     nextBtn.textContent = currentLang==='fa'?'مرحله بعد ←':'Next Step →';
     const inp = document.getElementById('receiptInput');
-    if(inp) inp.addEventListener('change', handleReceipt);
+    if(inp) inp.value = '';
   }
   else if(currentStep === 2){
+    const st = subtotal();
     const items = cart.map(x => {
-      const p = products[x.id]; if(!p) return '';
+      const p = products[x.id];
       return `<div class="summary-line"><span>${safe(p.name)} × ${x.qty}</span><b>${money(p.price * x.qty)}</b></div>`;
     }).join('');
     content.innerHTML = `
-      <div class="notice notice-ok">${currentLang==='fa'?'✅ سفارش شما آماده ارسال است.':'✅ Your order is ready to be sent.'}</div>
-      <h3 style="margin:0 0 8px">${currentLang==='fa'?'خلاصه سفارش':'Order Summary'}</h3>
-      ${items}
-      <div class="summary-line"><b>${currentLang==='fa'?'جمع کل':'Subtotal'}</b><b>${money(subtotal())}</b></div>
-      ${discountApplied.percent ? `<div class="summary-line"><span>${currentLang==='fa'?'تخفیف':'Discount'} (${discountApplied.percent}%)</span><b style="color:var(--green)">− ${money(subtotal()-total())}</b></div>` : ''}
-      <div class="summary-line"><b>${currentLang==='fa'?'مبلغ نهایی':'Total'}</b><b style="color:var(--gold2)">${money(total())}</b></div>
-      <div class="notice" style="margin-top:14px">${currentLang==='fa'?'نام: ':'Name: '}${safe(orderData.name)}<br>${currentLang==='fa'?'تماس: ':'Contact: '}${safe(orderData.contact)}<br>${currentLang==='fa'?'UID: ':'UID: '}${safe(orderData.gameUid)}<br>${currentLang==='fa'?'نام بازی: ':'Game Name: '}${safe(orderData.gameName)}</div>
-      <div class="notice notice-warn">${currentLang==='fa'?'با کلیک روی «ارسال سفارش»، مشخصات و عکس رسید برای مدیر ارسال می‌شود.':'By clicking "Submit Order", your details and receipt will be sent to the admin.'}</div>
+      <div class="notice notice-ok">${currentLang==='fa'?'لطفاً اطلاعات زیر را بررسی و تایید کنید.':'Please review and confirm.'}</div>
+      <div class="box" style="margin-bottom:12px">
+        <b style="color:var(--red2);display:block;margin-bottom:8px">${currentLang==='fa'?'خلاصه سفارش':'Order Summary'}</b>
+        ${items}
+        ${discountApplied.percent ? `<div class="summary-line"><span>${t('discount')} (${discountApplied.percent}%)</span><b style="color:var(--green)">− ${money(st - total())}</b></div>` : ''}
+        <div class="summary-line" style="border-bottom:0"><b>${t('final_total')}</b><b style="color:var(--gold2)">${money(total())}</b></div>
+      </div>
+      <div class="box" style="margin-bottom:12px">
+        <b style="color:var(--red2);display:block;margin-bottom:8px">${currentLang==='fa'?'اطلاعات خریدار':'Buyer Info'}</b>
+        <div class="muted">${currentLang==='fa'?'نام':'Name'}: <b>${safe(orderData.name)}</b></div>
+        <div class="muted">${currentLang==='fa'?'تماس':'Contact'}: <b>${safe(orderData.contact)}</b></div>
+        <div class="muted">UID: <b>${safe(orderData.gameUid)}</b></div>
+        <div class="muted">${currentLang==='fa'?'نام بازی':'Game Name'}: <b>${safe(orderData.gameName)}</b></div>
+        ${orderData.note ? `<div class="muted">${currentLang==='fa'?'توضیحات':'Note'}: <b>${safe(orderData.note)}</b></div>` : ''}
+      </div>
+      ${receiptBase64 ? `<div class="box"><b style="color:var(--red2);display:block;margin-bottom:8px">${currentLang==='fa'?'رسید پرداخت':'Receipt'}</b><div class="receipt-preview"><img src="data:${receiptMime};base64,${receiptBase64}" alt="Receipt"></div></div>` : ''}
     `;
     backBtn.style.display = 'block';
     nextBtn.textContent = currentLang==='fa'?'📤 ارسال سفارش':'📤 Submit Order';
   }
-
-  if(backBtn) backBtn.onclick = prevStep;
-  if(nextBtn) nextBtn.onclick = nextStep;
 }
-function prevStep(){
-  if(currentStep > 0){ currentStep--; renderCheckoutStep(); }
-}
+function prevStep(){ if(currentStep > 0){ currentStep--; renderCheckoutStep(); } }
 function nextStep(){
-  if(sending) return;
-
   if(currentStep === 0){
     const name = (document.getElementById('coName')?.value || '').trim();
     const contact = (document.getElementById('coContact')?.value || '').trim();
@@ -1330,8 +1332,8 @@ function nextStep(){
     renderCheckoutStep();
   }
   else if(currentStep === 1){
-    if(!receiptFile){
-      toast(currentLang==='fa'?'لطفاً عکس رسید را بارگذاری کنید':'Please upload the receipt');
+    if(!receiptBase64){
+      toast(currentLang==='fa'?'لطفاً عکس رسید را بارگذاری کنید':'Please upload receipt');
       return;
     }
     currentStep = 2;
@@ -1341,225 +1343,187 @@ function nextStep(){
     submitOrder();
   }
 }
+function copyCard(){
+  navigator.clipboard?.writeText(STORE.cardNumber).then(() => toast(currentLang==='fa'?'✅ شماره کارت کپی شد':'✅ Card copied'));
+}
+
+/* ─── Receipt Handling ─── */
 function handleReceipt(e){
-  const f = e.target.files && e.target.files[0];
-  if(!f) return;
-  if(f.size > 5 * 1024 * 1024){ toast(currentLang==='fa'?'حجم عکس باید کمتر از ۵ مگابایت باشد':'Image must be under 5MB'); return; }
-  receiptFile = f;
+  const file = e.target.files?.[0];
+  if(!file) return;
+  if(!file.type.startsWith('image/')){ toast(currentLang==='fa'?'❌ فقط فایل تصویری مجاز است':'❌ Only image files allowed'); return; }
+  if(file.size > 5 * 1024 * 1024){ toast(currentLang==='fa'?'❌ حجم فایل باید کمتر از ۵ مگابایت باشد':'❌ File must be under 5MB'); return; }
+  receiptFile = file;
+  receiptMime = file.type || 'image/jpeg';
   const reader = new FileReader();
   reader.onload = () => {
-    receiptBase64 = reader.result;
-    receiptMime = f.type || 'image/jpeg';
+    const result = String(reader.result || '');
+    const idx = result.indexOf(',');
+    receiptBase64 = idx >= 0 ? result.slice(idx + 1) : result;
     const preview = document.getElementById('receiptPreview');
     const img = document.getElementById('receiptImg');
+    if(preview && img){ img.src = result; preview.style.display = 'flex'; }
     const label = document.getElementById('uploadLabel');
-    if(preview && img){
-      img.src = receiptBase64;
-      preview.style.display = 'flex';
-    }
-    if(label){
-      label.classList.add('has-file');
-      label.innerHTML = '✅ ' + (currentLang==='fa'?'عکس انتخاب شد':'Image selected');
-    }
+    if(label){ label.classList.add('has-file'); label.textContent = '✅ ' + (file.name || 'receipt'); }
+    toast(currentLang==='fa'?'✅ عکس رسید بارگذاری شد':'✅ Receipt uploaded');
   };
-  reader.readAsDataURL(f);
-}
-function copyCard(){
-  navigator.clipboard?.writeText(STORE.cardNumber).then(() => {
-    toast(currentLang==='fa'?'✅ شماره کارت کپی شد':'✅ Card number copied');
-  }).catch(() => {});
+  reader.onerror = () => { toast(currentLang==='fa'?'❌ خطا در خواندن فایل':'❌ Error reading file'); };
+  reader.readAsDataURL(file);
 }
 
-/* ─── Upload receipt to Catbox (free, no API key) ─── */
-async function uploadReceiptToCatbox(){
-  if(!receiptFile) return null;
-  const fd = new FormData();
-  fd.append('reqtype', 'fileupload');
-  fd.append('fileToUpload', receiptFile);
-  try {
-    const res = await fetch('https://catbox.moe/user/api.php', { method: 'POST', body: fd });
-    if(!res.ok) throw new Error('Catbox HTTP ' + res.status);
-    const url = (await res.text()).trim();
-    if(!url.startsWith('https://')) throw new Error('Catbox invalid response: ' + url);
-    return url;
-  } catch(err) {
-    console.warn('Catbox upload failed:', err);
-    return null;
-  }
-}
-
-/* ─── Submit order to Web3Forms (text + image URL) ─── */
+/* ─── Submit Order via Web3Forms (Direct Attachment) ─── */
 async function submitOrder(){
   if(sending) return;
+  if(!receiptBase64){ toast(currentLang==='fa'?'عکس رسید موجود نیست':'Receipt missing'); return; }
   sending = true;
-  const btn = document.getElementById('nextBtn');
-  if(btn){ btn.disabled = true; btn.textContent = currentLang==='fa'?'⏳ در حال ارسال...':'⏳ Sending...'; }
+  const nextBtn = document.getElementById('nextBtn');
+  const backBtn = document.getElementById('backBtn');
+  if(nextBtn){ nextBtn.disabled = true; nextBtn.textContent = currentLang==='fa'?'در حال ارسال...':'Sending...'; }
+  if(backBtn) backBtn.disabled = true;
+
+  const st = subtotal();
+  const itemsText = cart.map(x => {
+    const p = products[x.id];
+    return `${p.name} x${x.qty} = ${money(p.price * x.qty)}`;
+  }).join('\n');
+
+  const attachments = [{
+    filename: receiptFile?.name || 'receipt.jpg',
+    content: receiptBase64,
+    content_type: receiptMime
+  }];
+
+  const payload = {
+    access_key: WEB3FORMS_KEY,
+    subject: `HEXA GEM Order — ${orderData.name || 'Customer'}`,
+    from_name: 'HEXA GEM Checkout',
+    name: orderData.name || '',
+    contact: orderData.contact || '',
+    game_uid: orderData.gameUid || '',
+    game_name: orderData.gameName || '',
+    note: orderData.note || '',
+    items: itemsText,
+    subtotal: money(st),
+    discount: discountApplied.percent ? discountApplied.percent + '%' : '',
+    total: money(total()),
+    attachments: attachments
+  };
 
   try {
-    // 1) Upload receipt to Catbox
-    let receiptUrl = null;
-    if(receiptFile){
-      receiptUrl = await uploadReceiptToCatbox();
-    }
-
-    // 2) Build order text
-    const itemsText = cart.map(x => {
-      const p = products[x.id]; if(!p) return '';
-      return `${p.name} × ${x.qty} = ${money(p.price * x.qty)}`;
-    }).filter(Boolean).join('\n');
-
-    const message =
-`🛒 سفارش جدید HEXA GEM
-━━━━━━━━━━━━━━━━━━
-👤 نام: ${orderData.name}
-📞 تماس: ${orderData.contact}
-🎮 UID: ${orderData.gameUid}
-🕹 نام بازی: ${orderData.gameName}
-📝 توضیحات: ${orderData.note || '—'}
-
-📦 اقلام:
-${itemsText}
-
-💰 جمع کل: ${money(subtotal())}
-🎟 تخفیف: ${discountApplied.percent ? discountApplied.percent + '%' : '—'}
-💳 مبلغ نهایی: ${money(total())}
-🏦 شماره کارت: ${STORE.cardNumber}
-👤 به نام: ${STORE.cardHolder}
-
-🧾 لینک رسید: ${receiptUrl || '⚠️ آپلود رسید ناموفق بود — لطفاً به صورت دستی از مشتری بگیرید'}
-
-⏰ زمان: ${new Date().toLocaleString('fa-IR')}
-━━━━━━━━━━━━━━━━━━`;
-
-    const payload = {
-      access_key: WEB3FORMS_KEY,
-      subject: `🛒 سفارش HEXA GEM — ${orderData.name}`,
-      from_name: 'HEXA GEM Store',
-      name: orderData.name,
-      email: ADMIN_EMAIL,
-      message: message,
-      order_details: message,
-      receipt_url: receiptUrl || '',
-      // optional extra fields
-      game_uid: orderData.gameUid,
-      game_name: orderData.gameName,
-      total: total()
-    };
-
     const res = await fetch('https://api.web3forms.com/submit', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
       body: JSON.stringify(payload)
     });
-
-    const json = await res.json();
-    if(res.ok && json.success){
-      // Success
-      toast(currentLang==='fa'?'✅ سفارش با موفقیت ارسال شد!':'✅ Order sent successfully!');
-      cart = [];
-      saveCart();
-      discountApplied = {code:'', percent:0};
-      renderCart();
-      closeCheckout();
-      // Optionally reset
-      orderData = {};
-      receiptFile = null;
-      receiptBase64 = null;
-    } else {
-      console.error('Web3Forms error:', json);
-      throw new Error(json.message || 'Web3Forms failed');
+    const data = await res.json().catch(() => ({}));
+    if(!res.ok || data.success === false){
+      throw new Error(data.message || ('HTTP ' + res.status));
     }
-  } catch(err) {
-    console.error('Order submission error:', err);
-    toast(currentLang==='fa'?'❌ خطا در ارسال سفارش. لطفاً دوباره تلاش کنید یا از طریق پشتیبانی پیام دهید.':'❌ Failed to send order. Please try again or contact support.');
+    toast(currentLang==='fa'?'✅ سفارش با موفقیت ثبت شد!':'✅ Order submitted successfully!');
+    cart = [];
+    saveCart();
+    discountApplied = {code:'', percent:0};
+    renderCart();
+    closeCheckout();
+    currentStep = 0;
+    receiptFile = null;
+    receiptBase64 = null;
+  } catch(err){
+    console.error('Order submit error:', err);
+    toast(currentLang==='fa'?'❌ خطا در ارسال سفارش. لطفاً دوباره تلاش کنید.':'❌ Failed to submit order. Please try again.');
   } finally {
     sending = false;
-    if(btn){ btn.disabled = false; btn.textContent = currentLang==='fa'?'📤 ارسال سفارش':'📤 Submit Order'; }
+    if(nextBtn){ nextBtn.disabled = false; nextBtn.textContent = currentLang==='fa'?'📤 ارسال سفارش':'📤 Submit Order'; }
+    if(backBtn) backBtn.disabled = false;
   }
-}
-
-/* ─── Admin panel (simple) ─── */
-function openAdmin(){
-  const pwd = prompt(currentLang==='fa'?'رمز مدیر را وارد کنید:':'Enter admin password:');
-  if(pwd === 'hexa2026'){
-    toast(currentLang==='fa'?'🔧 پنل مدیریت (نمایشی)':'🔧 Admin panel (demo)');
-  } else {
-    toast(currentLang==='fa'?'❌ رمز اشتباه':'❌ Wrong password');
-  }
-}
-
-/* ─── Language / Theme ─── */
-function toggleTheme(){
-  const cur = document.documentElement.dataset.theme;
-  const next = cur === 'dark' ? 'light' : 'dark';
-  document.documentElement.dataset.theme = next;
-  localStorage.setItem('hexa_theme', next);
-  document.getElementById('themeBtn').textContent = next === 'dark' ? '🌙' : '☀️';
-  toast(next === 'dark' ? '🌙 حالت شب' : '☀️ حالت روز');
-}
-function toggleLanguage(){
-  currentLang = currentLang === 'fa' ? 'en' : 'fa';
-  applyLanguage();
-  toast(currentLang === 'fa' ? '✅ زبان فارسی' : '✅ English');
-}
-function applyLanguage(){
-  document.documentElement.lang = currentLang;
-  document.documentElement.dir = currentLang === 'fa' ? 'rtl' : 'ltr';
-  localStorage.setItem('hexa_lang', currentLang);
-  const lb = document.querySelector('.lang-btn');
-  if(lb) lb.textContent = currentLang === 'fa' ? 'EN' : 'FA';
-  document.querySelectorAll('[data-i18n]').forEach(el => {
-    const k = el.getAttribute('data-i18n');
-    if(I18N[currentLang] && I18N[currentLang][k]) el.innerHTML = I18N[currentLang][k];
-  });
-  renderFilters(); renderProducts(); renderSlides(); renderReviews();
-}
-
-/* ─── Menu / Overlay ─── */
-function openMenu(){ document.getElementById('menuOverlay').classList.add('show'); document.body.classList.add('locked'); }
-function closeMenu(){
-  document.getElementById('menuOverlay').classList.remove('show');
-  if(!document.getElementById('cartOverlay').classList.contains('show') &&
-     !document.getElementById('checkoutModal').classList.contains('show') &&
-     !document.getElementById('wishOverlay').classList.contains('show')) document.body.classList.remove('locked');
-}
-function menuGo(sel){ closeMenu(); setTimeout(() => document.querySelector(sel)?.scrollIntoView({behavior:'smooth'}), 120); }
-function menuFilter(f){
-  closeMenu();
-  const btn = document.querySelector(`.filter-btn[data-filter="${f}"]`);
-  if(btn) setFilter(f, btn);
-  setTimeout(() => document.getElementById('products')?.scrollIntoView({behavior:'smooth'}), 120);
 }
 
 /* ─── Init ─── */
 function init(){
+  if(currentLang === 'en'){
+    document.documentElement.lang = 'en';
+    document.documentElement.dir = 'ltr';
+  }
+  applyI18n();
   renderFilters();
   renderProducts();
   renderSlides();
   renderReviews();
   renderFaq();
-  updateCalc();
-  updateWishCount();
+  renderCart();
   updateCartCount();
+  updateWishCount();
   observeReveals();
-  statsObs.observe(document.querySelector('.stats-grid'));
-  initStarPick();
-  // live ticker
-  const ticker = document.getElementById('liveTicker');
-  if(ticker){
-    const names = ['علی','محمد','سارا','حسین','زهرا','امیر','نگار','رضا'];
-    setInterval(() => {
-      const n = names[Math.floor(Math.random()*names.length)];
-      ticker.innerHTML = `<div class="live-pill"><div class="live-ava">${n.charAt(0)}</div><div><b>${n}</b> همین حالا خرید کرد</div></div>`;
-    }, 9000);
-  }
-  // theme button initial
-  const tb = document.getElementById('themeBtn');
-  if(tb) tb.textContent = document.documentElement.dataset.theme === 'dark' ? '🌙' : '☀️';
-  // lang button initial
-  const lb = document.querySelector('.lang-btn');
-  if(lb) lb.textContent = currentLang === 'fa' ? 'EN' : 'FA';
+  statsObs.observe(document.querySelector('.stat-num')?.parentElement || document.body);
+  window.addEventListener('scroll', () => {
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    const p = document.getElementById('progress');
+    if(p) p.style.width = (max > 0 ? (window.scrollY/max)*100 : 0) + '%';
+    document.getElementById('backTop')?.classList.toggle('show', window.scrollY > 350);
+  });
+  document.getElementById('themeBtn').textContent = document.documentElement.dataset.theme === 'light' ? '☀️' : '🌙';
 }
+function applyI18n(){
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.getAttribute('data-i18n');
+    const val = t(key);
+    if(el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') el.placeholder = val;
+    else el.innerHTML = val;
+  });
+  const sheetStatus = document.getElementById('sheetStatus');
+  if(sheetStatus) sheetStatus.textContent = t('prices_ok');
+}
+function toggleLanguage(){
+  currentLang = currentLang === 'fa' ? 'en' : 'fa';
+  localStorage.setItem('hexa_lang', currentLang);
+  document.documentElement.lang = currentLang;
+  document.documentElement.dir = currentLang === 'fa' ? 'rtl' : 'ltr';
+  applyI18n();
+  renderFilters();
+  renderProducts();
+  renderCart();
+  toast(currentLang === 'fa' ? 'زبان فارسی' : 'English');
+}
+function toggleTheme(){
+  const cur = document.documentElement.dataset.theme || 'dark';
+  const next = cur === 'dark' ? 'light' : 'dark';
+  document.documentElement.dataset.theme = next;
+  localStorage.setItem('hexa_theme', next);
+  document.getElementById('themeBtn').textContent = next === 'light' ? '☀️' : '🌙';
+}
+
+/* ─── Global Event Listeners ─── */
+window.openMenu = function(){ document.getElementById('menuOverlay').classList.add('show'); document.body.classList.add('locked'); };
+window.closeMenu = function(){
+  document.getElementById('menuOverlay').classList.remove('show');
+  if(!document.getElementById('cartOverlay').classList.contains('show') &&
+     !document.getElementById('checkoutModal').classList.contains('show') &&
+     !document.getElementById('wishOverlay').classList.contains('show')) document.body.classList.remove('locked');
+};
+window.menuGo = function(sel){
+  closeMenu();
+  const el = document.querySelector(sel);
+  if(el) el.scrollIntoView({behavior:'smooth'});
+};
+window.menuFilter = function(f){
+  closeMenu();
+  const btn = document.querySelector(`.filter-btn[data-filter="${f}"]`);
+  if(btn) setFilter(f, btn);
+  document.getElementById('products')?.scrollIntoView({behavior:'smooth'});
+};
+
+/* ─── Star rating picker ─── */
+document.addEventListener('click', e => {
+  const b = e.target.closest('.star-pick button');
+  if(!b) return;
+  const v = +b.dataset.v;
+  ratingSelected = v;
+  document.querySelectorAll('.star-pick button').forEach(x => {
+    x.classList.toggle('off', +x.dataset.v > v);
+  });
+});
+
+/* ─── Run ─── */
 document.addEventListener('DOMContentLoaded', init);
 </script>
 </body>
