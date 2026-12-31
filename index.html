@@ -4,23 +4,23 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>HEXA GEM | فروشگاه جم فری فایر</title>
+
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="HEXA GEM">
 <meta property="og:title" content="HEXA GEM | فروشگاه جم فری فایر">
-<meta property="og:description" content="خرید سریع، امن و حرفه‌ای جم فری فایر">
+<meta property="og:description" content="خرید سریع، امن و حرفه‌ای جم فری فایر با پشتیبانی از روش آیدی و ورود با اطلاعات.">
 <meta property="og:url" content="https://hexa-gem.github.io/">
 <meta property="og:image" content="https://hexa-gem.github.io/og-cover.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" type="image/jpeg" href="og-cover.jpg">
-<link rel="apple-touch-icon" href="og-cover.jpg">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https: blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'self' 'unsafe-inline'; connect-src 'self' https://api.web3forms.com;">
+<meta name="twitter:title" content="HEXA GEM | فروشگاه جم فری فایر">
+<meta name="twitter:description" content="خرید سریع، امن و حرفه‌ای جم فری فایر">
+<meta name="twitter:image" content="https://hexa-gem.github.io/og-cover.jpg">
+<link rel="icon" type="image/png" href="https://hexa-gem.github.io/favicon.png">
+<link rel="apple-touch-icon" href="https://hexa-gem.github.io/favicon.png">
 
 <script>
 document.documentElement.dataset.theme = localStorage.getItem('hexa_theme') || 'dark';
-document.documentElement.lang = localStorage.getItem('hexa_lang') || 'fa';
-document.documentElement.dir = (localStorage.getItem('hexa_lang') || 'fa') === 'fa' ? 'rtl' : 'ltr';
 </script>
-
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800;900&family=Lalezar&family=Orbitron:wght@700;900&family=Russo+One&display=swap');
 
@@ -52,8 +52,7 @@ button,input,select,textarea{font:inherit}
 a{color:inherit;text-decoration:none}
 .wrap{width:min(1180px,93%);margin:auto}
 h1,h2,h3,.brand-text{font-family:'Lalezar',Vazirmatn,sans-serif;font-weight:400;letter-spacing:.3px}
-html[lang="en"] h1,html[lang="en"] h2,html[lang="en"] h3,html[lang="en"] .brand-text{font-family:'Russo One',Vazirmatn,sans-serif;letter-spacing:.6px}
-.num,.price,.bank-num,.stat-num,.neon-title,.brand{font-family:'Russo One',Orbitron,sans-serif}
+.num,.price,.bank-num,.stat-num,.cd-box,.neon-title,.brand{font-family:'Russo One',Orbitron,sans-serif}
 
 .bg-fx{position:fixed;inset:0;z-index:-2;pointer-events:none;background:
   radial-gradient(ellipse 60% 45% at 15% 12%,var(--glowRed),transparent 60%),
@@ -79,112 +78,67 @@ html[lang="en"] h1,html[lang="en"] h2,html[lang="en"] h3,html[lang="en"] .brand-
 
 header{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
 .nav{height:70px;display:flex;align-items:center;justify-content:space-between;gap:10px}
-.nav-right{display:flex;align-items:center;gap:8px}
 .brand{display:flex;align-items:center;gap:8px;color:var(--white);font-size:19px;letter-spacing:1.2px}
-.brand-logo{width:40px;height:40px;border-radius:12px;object-fit:cover;display:block;box-shadow:0 0 18px rgba(255,46,77,.6);border:1px solid rgba(255,46,77,.45)}
+.brand-logo{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,var(--red),var(--purple));font-family:'Russo One',sans-serif;font-weight:900;color:#fff;box-shadow:0 0 18px rgba(255,46,77,.6)}
 .brand-text{background:linear-gradient(180deg,#fff,#ffb4c2 55%,var(--red));-webkit-background-clip:text;background-clip:text;color:transparent}
 [data-theme="light"] .brand-text{background:linear-gradient(180deg,#7f1d1d,#be123c);-webkit-background-clip:text;background-clip:text;color:transparent}
 .navlinks{display:flex;gap:15px;font-size:13px;color:var(--muted)}
 .navlinks a:hover{color:var(--gold2)}
-.actions{display:flex;gap:8px;align-items:center}
-.iconbtn{border:1px solid var(--line);background:var(--panel);color:var(--text);width:39px;height:39px;border-radius:12px;cursor:pointer;display:grid;place-items:center;position:relative;font-size:15px;font-weight:800;transition:.2s}
-.iconbtn:hover{border-color:var(--red);color:var(--red2)}
-.menu-btn{font-size:20px;line-height:1}
+.actions{display:flex;gap:8px}
+.iconbtn{border:1px solid var(--line);background:var(--panel);color:var(--text);width:39px;height:39px;border-radius:12px;cursor:pointer;display:grid;place-items:center;position:relative;font-size:15px;font-weight:800}
+.iconbtn:hover{border-color:var(--red)}
 .badge{background:var(--red);color:#fff;border-radius:20px;padding:1px 6px;font-size:10px;position:absolute;top:-5px;left:-5px;font-weight:900;min-width:17px;text-align:center}
-html[dir="ltr"] .badge{left:auto;right:-5px}
-.lang-btn{font-size:11px;font-family:'Russo One',sans-serif;width:auto;padding:0 10px}
+.lang-btn{font-size:11px;font-family:'Russo One',sans-serif}
 
 .hero{padding:20px 0 12px}
 .hero-box{position:relative;overflow:hidden;min-height:340px;border:1px solid rgba(255,46,77,.45);border-radius:26px;background:linear-gradient(125deg,#150810,#240f1e 48%,#0a1824);box-shadow:0 18px 50px rgba(0,0,0,.68),inset 0 0 55px rgba(255,46,77,.15);display:grid;grid-template-columns:1.15fr 1fr;align-items:center;padding:28px 5%}
-[data-theme="light"] .hero-box{background:linear-gradient(125deg,#fff1f5,#fce7f3 48%,#e0f2fe);box-shadow:0 14px 36px rgba(220,30,63,.12),inset 0 0 30px rgba(255,255,255,.8)}
-.eyebrow{color:var(--gold2);font-weight:800;font-size:12px;padding:6px 14px;border:1px solid rgba(255,46,77,.45);border-radius:30px;background:rgba(255,46,77,.1);display:inline-block;position:relative;z-index:1}
-[data-theme="light"] .eyebrow{color:#b45309;background:rgba(217,119,6,.1);border-color:rgba(217,119,6,.35)}
-.hero h1{font-size:clamp(28px,5vw,50px);line-height:1.22;margin:12px 0 10px;color:var(--white);position:relative;z-index:1}
-.hero h1 span{color:var(--red2);text-shadow:0 0 22px rgba(255,46,77,.55);animation:glowPulse 2.5s ease-in-out infinite}
-@keyframes glowPulse{50%{text-shadow:0 0 32px rgba(255,46,77,.9)}}
-[data-theme="light"] .hero h1 span{color:var(--red);text-shadow:none}
-.hero p{color:var(--muted);line-height:1.9;max-width:470px;font-size:14px;margin:0 0 16px;position:relative;z-index:1}
-.btns{display:flex;gap:10px;flex-wrap:wrap;position:relative;z-index:1}
-.primary{border:0;border-radius:12px;padding:12px 22px;background:linear-gradient(135deg,var(--red),#c026d3 55%,var(--purple2));color:#fff;font-weight:900;cursor:pointer;box-shadow:0 8px 22px rgba(255,46,77,.4);display:inline-block;font-size:13px;transition:.2s;position:relative;overflow:hidden}
-.primary::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.35),transparent);transform:translateX(-100%);transition:transform .6s}
-.primary:hover::before{transform:translateX(100%)}
-.primary:hover{transform:translateY(-2px);filter:brightness(1.08)}
-.primary:disabled{opacity:.6;transform:none;cursor:not-allowed}
-.outline{border:1px solid var(--line);border-radius:12px;padding:11px 18px;background:transparent;color:var(--gold2);cursor:pointer;font-weight:700;font-size:13px;transition:.2s}
-.outline:hover{border-color:var(--red);transform:translateY(-1px)}
-.logo-showcase{display:flex;align-items:center;justify-content:center;position:relative;z-index:1}
-.neon-logo{position:relative;padding:12px;border-radius:22px;text-align:center;background:radial-gradient(circle at 50% 45%,rgba(255,46,77,.28),rgba(15,8,20,.6) 70%);border:1px solid rgba(255,46,77,.45);box-shadow:0 0 40px rgba(255,46,77,.35);animation:float 4s ease-in-out infinite}
-@keyframes float{50%{transform:translateY(-8px)}}
-[data-theme="light"] .neon-logo{background:radial-gradient(circle at 50% 45%,rgba(255,46,77,.12),rgba(255,255,255,.92) 72%);border-color:rgba(220,30,63,.35);box-shadow:0 12px 30px rgba(220,30,63,.15)}
-.neon-logo img{max-width:280px;width:100%;max-height:210px;object-fit:contain;border-radius:16px;display:block;filter:drop-shadow(0 0 16px rgba(255,46,77,.5))}
-[data-theme="light"] .neon-logo img{filter:drop-shadow(0 6px 14px rgba(220,30,63,.25))}
-
-.hero-slider-wrap{max-width:860px;margin:18px auto 12px}
-.hero-slider{position:relative;width:100%;aspect-ratio:16/9;border-radius:22px;overflow:hidden;border:1px solid rgba(255,46,77,.45);box-shadow:0 14px 40px rgba(0,0,0,.65),0 0 32px rgba(255,46,77,.25);touch-action:pan-y;user-select:none;background:var(--panel2)}
-[data-theme="light"] .hero-slider{box-shadow:0 12px 30px rgba(220,30,63,.16)}
-.slider-track{display:flex;height:100%;direction:ltr;transition:transform .45s cubic-bezier(.2,.7,.2,1)}
-.slide{min-width:100%;height:100%;position:relative;cursor:pointer;overflow:hidden}
-.slide img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s ease;pointer-events:none}
-.slide:hover img{transform:scale(1.03)}
-.slide-shine{position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(0,0,0,.32));pointer-events:none}
-.slider-arrow{position:absolute;top:50%;transform:translateY(-50%);width:42px;height:42px;border-radius:50%;background:rgba(15,8,20,.72);border:1px solid rgba(255,46,77,.55);color:#fff;font-size:26px;line-height:1;cursor:pointer;display:grid;place-items:center;z-index:3;backdrop-filter:blur(6px);transition:.2s;padding:0}
-.slider-arrow:hover{background:var(--red);transform:translateY(-50%) scale(1.08)}
-[data-theme="light"] .slider-arrow{background:rgba(255,255,255,.88);color:#21131c;border-color:rgba(220,30,63,.35);box-shadow:0 4px 12px rgba(0,0,0,.15)}
-[data-theme="light"] .slider-arrow:hover{background:var(--red);color:#fff}
-.slider-arrow.prev{right:12px}
-.slider-arrow.next{left:12px}
-.slider-dots{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);display:flex;gap:6px;z-index:3}
-.slider-dots span{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.55);cursor:pointer;transition:.25s;box-shadow:0 0 6px rgba(0,0,0,.5)}
-.slider-dots span.active{background:var(--red);width:24px;border-radius:8px;box-shadow:0 0 10px var(--red)}
+[data-theme="light"] .hero-box{background:linear-gradient(125deg,#fff1f5,#fce7f3 48%,#e0f2fe)}
+.eyebrow{color:var(--gold2);font-weight:800;font-size:12px;padding:6px 14px;border:1px solid rgba(255,46,77,.45);border-radius:30px;background:rgba(255,46,77,.1);display:inline-block}
+.hero h1{font-size:clamp(28px,5vw,50px);line-height:1.22;margin:12px 0 10px;color:var(--white)}
+.hero h1 span{color:var(--red2);text-shadow:0 0 22px rgba(255,46,77,.55)}
+.hero p{color:var(--muted);line-height:1.9;max-width:470px;font-size:14px;margin:0 0 16px}
+.btns{display:flex;gap:10px;flex-wrap:wrap}
+.primary{border:0;border-radius:12px;padding:12px 22px;background:linear-gradient(135deg,var(--red),#c026d3 55%,var(--purple2));color:#fff;font-weight:900;cursor:pointer;box-shadow:0 8px 22px rgba(255,46,77,.4);display:inline-block;font-size:13px}
+.primary:disabled{opacity:.6}
+.outline{border:1px solid var(--line);border-radius:12px;padding:11px 18px;background:transparent;color:var(--gold2);cursor:pointer;font-weight:700;font-size:13px}
+.logo-showcase{display:flex;align-items:center;justify-content:center}
+.neon-logo{position:relative;padding:22px 26px;border-radius:22px;text-align:center;background:radial-gradient(circle at 50% 45%,rgba(255,46,77,.28),rgba(15,8,20,.6) 70%);border:1px solid rgba(255,46,77,.45);box-shadow:0 0 40px rgba(255,46,77,.35)}
+.neon-title{font-size:clamp(26px,4vw,40px);letter-spacing:4px;line-height:1.05;margin:0;background:linear-gradient(180deg,#fff 10%,#ffc2cc 45%,var(--red) 90%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.neon-sub{margin-top:8px;font-family:Orbitron,sans-serif;font-size:9px;letter-spacing:2px;color:#ffd6de}
+#topPlaceholder{min-height:28px}
 
 .section{padding:22px 0 30px}
 .section-head{display:flex;align-items:end;justify-content:space-between;gap:10px;margin-bottom:16px;flex-wrap:wrap}
 .section-head h2{margin:0;font-size:25px;color:var(--white)}
+[data-theme="light"] .section-head h2{color:#21131c}
 .section-head p{margin:4px 0 0;color:var(--muted);font-size:12px}
 .tag{color:#ff8fa3;font-size:11px;border:1px solid rgba(255,46,77,.4);border-radius:30px;padding:5px 12px;background:rgba(255,46,77,.1);font-weight:700}
-[data-theme="light"] .tag{color:#be123c;background:rgba(220,30,63,.08);border-color:rgba(220,30,63,.3)}
-
-.reveal{opacity:0;transform:translateY(30px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.7,.2,1)}
-.reveal.show{opacity:1;transform:none}
 
 .stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
-.stat-card{padding:18px 12px;border-radius:16px;border:1px solid var(--line);background:var(--card);text-align:center;transition:.3s}
-.stat-card:hover{transform:translateY(-4px);border-color:var(--red);box-shadow:0 10px 30px rgba(255,46,77,.2)}
+.stat-card{padding:18px 12px;border-radius:16px;border:1px solid var(--line);background:var(--card);text-align:center}
 .stat-num{font-size:28px;color:var(--red2);direction:ltr;text-shadow:0 0 14px rgba(255,46,77,.35)}
-[data-theme="light"] .stat-num{color:var(--red);text-shadow:none}
 .stat-lbl{color:var(--muted);font-size:12px;margin-top:5px}
 
 .howto{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
-.step{position:relative;padding:18px 14px;border-radius:18px;border:1px solid var(--line);background:var(--card);transition:.3s}
-.step:hover{border-color:var(--red);transform:translateY(-3px)}
+.step{position:relative;padding:18px 14px;border-radius:18px;border:1px solid var(--line);background:var(--card)}
 .step-num{position:absolute;top:-10px;left:-10px;width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,var(--red),var(--purple));color:#fff;font-family:'Russo One',sans-serif;display:grid;place-items:center}
-html[dir="ltr"] .step-num{left:auto;right:-10px}
 .step h3{margin:14px 0 6px;font-size:15px}
 .step p{margin:0;color:var(--muted);font-size:12px;line-height:1.8}
 .step-emoji{font-size:26px}
 
 .filter-bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;align-items:center}
-.filter-btn{padding:7px 14px;border:1px solid var(--line);background:var(--panel);color:var(--muted);border-radius:20px;cursor:pointer;font-size:12px;font-weight:700;transition:.2s}
-.filter-btn:hover{border-color:var(--red);color:var(--red2)}
+.filter-btn{padding:7px 14px;border:1px solid var(--line);background:var(--panel);color:var(--muted);border-radius:20px;cursor:pointer;font-size:12px;font-weight:700}
 .filter-btn.active{background:linear-gradient(135deg,var(--red),var(--purple));color:#fff;border-color:transparent}
 .search-input{padding:7px 12px;border:1px solid var(--line);background:var(--input);color:var(--text);border-radius:12px;outline:none;font-size:12px;min-width:160px}
-.search-input:focus{border-color:var(--red)}
-
 .products{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.product{position:relative;border:1px solid var(--line);border-radius:20px;padding:15px;background:var(--card);overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,border-color .25s,box-shadow .25s}
-.product:hover{transform:translateY(-5px);border-color:rgba(255,46,77,.55);box-shadow:0 15px 40px rgba(255,46,77,.15)}
-[data-theme="light"] .product:hover{border-color:rgba(220,30,63,.45);box-shadow:0 10px 22px rgba(220,30,63,.1)}
+.product{position:relative;border:1px solid var(--line);border-radius:20px;padding:15px;background:var(--card);overflow:hidden;display:flex;flex-direction:column}
 .product-badge{position:absolute;top:10px;right:10px;padding:4px 9px;border-radius:20px;font-size:10px;font-weight:900;z-index:2;color:#fff}
-html[dir="ltr"] .product-badge{right:auto;left:10px}
 .product-badge.id{background:linear-gradient(135deg,#0284c7,#38e8ff)}
 .product-badge.info{background:linear-gradient(135deg,var(--purple),#ec4899)}
 .product-badge.levelup{background:linear-gradient(135deg,#f59e0b,#ef4444)}
 .product-badge.popular{background:linear-gradient(135deg,var(--red),#ff7a00);color:#fff;left:10px;right:auto}
-html[dir="ltr"] .product-badge.popular{left:auto;right:10px}
 .product-badge.economy{background:linear-gradient(135deg,#10b981,#38e8ff);color:#04221a;left:10px;right:auto;top:40px}
-html[dir="ltr"] .product-badge.economy{left:auto;right:10px}
 .prod-visual{height:135px;border-radius:14px;display:grid;place-items:center;position:relative;overflow:hidden;margin-bottom:12px;border:1px solid rgba(255,255,255,.08)}
-[data-theme="light"] .prod-visual{border-color:rgba(33,19,28,.08)}
 .prod-visual img{width:100%;height:100%;object-fit:contain;padding:6px}
 .prod-visual svg{width:108px;height:108px;filter:drop-shadow(0 8px 16px rgba(0,0,0,.5))}
 .tier-1{background:radial-gradient(circle at 50% 35%,rgba(56,232,255,.35),rgba(15,40,70,.65) 65%,#070b14)}
@@ -194,126 +148,86 @@ html[dir="ltr"] .product-badge.economy{left:auto;right:10px}
 .tier-pass{background:radial-gradient(circle at 50% 35%,rgba(192,132,252,.4),rgba(56,189,248,.25) 60%,#0c1022)}
 .tier-level{background:radial-gradient(circle at 50% 35%,rgba(251,146,60,.42),rgba(239,68,68,.28) 60%,#1a0909)}
 .tier-offer{background:radial-gradient(circle at 50% 35%,rgba(250,204,21,.4),rgba(236,72,153,.3) 60%,#1a0914)}
-[data-theme="light"] .tier-1{background:radial-gradient(circle at 50% 35%,rgba(56,189,248,.25),rgba(224,242,254,.92) 72%)}
-[data-theme="light"] .tier-2{background:radial-gradient(circle at 50% 35%,rgba(168,85,247,.22),rgba(243,232,255,.92) 72%)}
-[data-theme="light"] .tier-3{background:radial-gradient(circle at 50% 35%,rgba(245,158,11,.25),rgba(255,247,224,.92) 72%)}
-[data-theme="light"] .tier-4{background:radial-gradient(circle at 50% 35%,rgba(255,46,77,.22),rgba(255,235,240,.92) 72%)}
-[data-theme="light"] .tier-pass{background:radial-gradient(circle at 50% 35%,rgba(192,132,252,.22),rgba(224,242,254,.92) 72%)}
-[data-theme="light"] .tier-level{background:radial-gradient(circle at 50% 35%,rgba(251,146,60,.22),rgba(255,237,213,.92) 72%)}
-[data-theme="light"] .tier-offer{background:radial-gradient(circle at 50% 35%,rgba(250,204,21,.25),rgba(252,231,243,.92) 72%)}
 .product h3{margin:0 0 4px;font-size:15px;color:var(--white);line-height:1.5}
+[data-theme="light"] .product h3{color:#21131c}
 .product small{color:var(--muted);font-size:11px}
 .price{color:var(--gold2);font-size:17px;margin:10px 0;font-weight:900}
 .product-actions{display:flex;gap:8px;margin-top:auto}
-.product button{flex:1;padding:10px;border:1px solid rgba(255,46,77,.45);border-radius:11px;background:linear-gradient(120deg,#c026d3,var(--red),var(--purple2));color:#fff;font-weight:900;cursor:pointer;font-size:13px;transition:.2s}
-.product button:hover{filter:brightness(1.15);transform:translateY(-1px)}
+.product button{flex:1;padding:10px;border:1px solid rgba(255,46,77,.45);border-radius:11px;background:linear-gradient(120deg,#c026d3,var(--red),var(--purple2));color:#fff;font-weight:900;cursor:pointer;font-size:13px}
 .wish-btn{flex:none!important;width:40px;background:var(--panel)!important;border:1px solid var(--line)!important;color:var(--muted)!important;font-size:16px;padding:0!important}
 .wish-btn.active{color:var(--red)!important;border-color:var(--red)!important;background:rgba(255,46,77,.15)!important}
 
 .calc{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:18px;border-radius:18px;border:1px solid var(--line);background:var(--card)}
 .calc h3{margin:0 0 6px;font-size:15px;color:var(--red2)}
 .calc input{width:100%;padding:11px;border:1px solid var(--line);background:var(--input);color:var(--text);border-radius:10px;outline:none;direction:ltr;font-size:14px}
-.calc input:focus{border-color:var(--red)}
 .calc-res{padding:11px;border:1px solid var(--red);border-radius:10px;background:rgba(255,46,77,.1);text-align:center}
 .calc-res b{color:var(--gold2);font-size:17px;display:block;margin-top:4px}
 
 .grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
-.box{padding:15px;border-radius:16px;border:1px solid var(--line);background:var(--card);transition:.3s}
-.box:hover{border-color:var(--red)}
+.box{padding:15px;border-radius:16px;border:1px solid var(--line);background:var(--card)}
 .box b{display:block;font-size:14px;color:var(--white)}
+[data-theme="light"] .box b{color:#21131c}
 .box small{color:var(--muted);font-size:11px;line-height:1.7}
+.stars{color:var(--gold2);font-size:12px}
+.verified{display:inline-block;margin-top:6px;padding:2px 8px;background:rgba(64,214,154,.15);color:var(--green);border:1px solid rgba(64,214,154,.3);border-radius:20px;font-size:10px}
 
 .reviews-layout{display:grid;grid-template-columns:1.3fr 1fr;gap:14px;align-items:start}
 .reviews-list{display:flex;flex-direction:column;gap:10px}
-.review-card{padding:14px;border-radius:16px;border:1px solid var(--line);background:var(--card);animation:reviewIn .35s ease both}
-@keyframes reviewIn{from{opacity:0;transform:translateY(8px)}}
+.review-card{padding:14px;border-radius:16px;border:1px solid var(--line);background:var(--card)}
 .review-head{display:flex;align-items:center;gap:10px;margin-bottom:8px}
-.avatar{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-weight:900;color:#fff;background:linear-gradient(135deg,var(--red),var(--purple));flex:none;font-size:16px}
-.review-meta{flex:1;min-width:0}
-.review-meta b{color:var(--white);display:block;font-size:13px}
-.review-meta small{color:var(--muted);font-size:10px}
-.stars{color:var(--gold2);font-size:14px;letter-spacing:2px}
-.review-text{color:var(--muted);font-size:12.5px;line-height:1.85;word-break:break-word}
+.avatar{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-weight:900;color:#fff;background:linear-gradient(135deg,var(--red),var(--purple));flex:none}
 .star-pick{display:flex;gap:4px;direction:ltr}
-.star-pick button{background:none;border:0;font-size:24px;cursor:pointer;padding:0;color:#ffd166;line-height:1;transition:.15s}
-.star-pick button.off{color:#666}
-.star-pick button:hover{transform:scale(1.15)}
+.star-pick button{background:none;border:0;font-size:24px;cursor:pointer;padding:0;color:#ffd166;line-height:1}
+.star-pick button.off{color:#555}
 
 .faq-list{display:flex;flex-direction:column;gap:10px}
 .faq-item{border:1px solid var(--line);border-radius:14px;background:var(--card);overflow:hidden}
-.faq-q{padding:14px 16px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;font-weight:700;color:var(--white);font-size:14px;gap:10px}
-.faq-q::after{content:"+";font-size:20px;color:var(--red2);flex:none;transition:transform .3s}
+.faq-q{padding:14px 16px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;font-weight:700;color:var(--white);font-size:14px}
+[data-theme="light"] .faq-q{color:#21131c}
+.faq-q::after{content:"+";font-size:20px;color:var(--red2)}
 .faq-item.open .faq-q::after{transform:rotate(45deg)}
 .faq-a{max-height:0;overflow:hidden;transition:max-height .3s;padding:0 16px;color:var(--muted);font-size:13px;line-height:1.9}
-.faq-item.open .faq-a{max-height:300px;padding:0 16px 14px}
+.faq-item.open .faq-a{max-height:240px;padding:0 16px 14px}
 
 footer{border-top:1px solid var(--line);background:var(--bg2);padding:24px 0 90px;color:var(--muted);font-size:12px;margin-top:30px}
 .foot{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;align-items:center}
 .foot b{color:var(--red2);font-family:'Russo One',sans-serif}
 
-.overlay{position:fixed;inset:0;background:var(--overlay);z-index:100;display:none;backdrop-filter:blur(4px)}
+.overlay{position:fixed;inset:0;background:var(--overlay);z-index:100;display:none}
 .overlay.show{display:block}
-.drawer{position:absolute;top:0;left:0;width:min(440px,100%);height:100%;overflow-y:auto;background:var(--panel);border-right:1px solid var(--line);padding:18px;animation:drawerIn .3s cubic-bezier(.2,.8,.2,1) both}
-html[dir="ltr"] .drawer{left:auto;right:0;border-right:0;border-left:1px solid var(--line);animation:drawerInLtr .3s cubic-bezier(.2,.8,.2,1) both}
-@keyframes drawerIn{from{transform:translateX(-100%)}}
-@keyframes drawerInLtr{from{transform:translateX(100%)}}
-.drawer-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:10px}
-.close{background:none;border:0;color:var(--text);font-size:24px;cursor:pointer;line-height:1}
+.drawer{position:absolute;top:0;left:0;width:min(440px,100%);height:100%;overflow-y:auto;background:var(--panel);border-right:1px solid var(--line);padding:18px}
+.drawer-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:8px}
+.close{background:none;border:0;color:var(--text);font-size:24px;cursor:pointer}
 .cart-row{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);gap:8px}
 .qty{display:flex;align-items:center;gap:6px}
-.qty button{width:25px;height:25px;border-radius:8px;border:1px solid var(--line);background:var(--panel2);color:var(--red2);cursor:pointer;font-weight:900;transition:.2s}
-.qty button:hover{border-color:var(--red);background:rgba(255,46,77,.15)}
+.qty button{width:25px;height:25px;border-radius:8px;border:1px solid var(--line);background:var(--panel2);color:var(--red2);cursor:pointer;font-weight:900}
 .empty{text-align:center;padding:40px 10px;color:var(--muted)}
 
-.menu-list{display:flex;flex-direction:column;gap:8px;margin-top:8px}
-.menu-item{display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--panel2);font-weight:700;font-size:13px;cursor:pointer;transition:.2s}
-.menu-item:hover{border-color:var(--red);color:var(--red2);transform:translateX(-3px)}
-html[dir="ltr"] .menu-item:hover{transform:translateX(3px)}
-.menu-item .mi-icon{font-size:17px}
-
-.modal{position:fixed;inset:0;z-index:200;background:var(--overlay);display:none;overflow-y:auto;padding:0}
-.modal.show{display:flex;align-items:flex-start;justify-content:center}
-.modal.show .checkout{animation:modalIn .35s cubic-bezier(.2,.8,.2,1) both}
-@keyframes modalIn{from{opacity:0;transform:translateY(18px) scale(.97)}}
-.checkout{width:100%;min-height:100vh;background:var(--panel);padding:24px 5%;box-shadow:0 20px 70px rgba(0,0,0,.8)}
-[data-theme="light"] .checkout{box-shadow:0 16px 45px rgba(33,19,28,.18)}
-.checkout-inner{width:min(720px,100%);margin:0 auto}
-.checkout-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:18px}
-.checkout h2{margin:0;font-size:22px}
-.steps{display:flex;gap:6px;margin:0 0 8px}
-.step-bar{height:6px;flex:1;border-radius:8px;background:var(--panel2);transition:.3s}
-.step-bar.done{background:linear-gradient(90deg,var(--red),var(--purple));box-shadow:0 0 12px rgba(255,46,77,.4)}
-.step-label{font-size:13px;color:var(--red2);margin-bottom:14px;font-weight:700}
+.modal{position:fixed;inset:0;z-index:200;background:var(--overlay);display:none;overflow-y:auto;padding:14px 10px}
+.modal.show{display:flex;align-items:center;justify-content:center}
+.checkout{width:min(620px,100%);max-height:92vh;overflow-y:auto;background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:20px;box-shadow:0 20px 70px rgba(0,0,0,.8)}
+.checkout-head{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.checkout h2{margin:0;font-size:19px}
+.steps{display:flex;gap:6px;margin:12px 0 8px}
+.step-bar{height:5px;flex:1;border-radius:8px;background:var(--panel2)}
+.step-bar.done{background:linear-gradient(90deg,var(--red),var(--purple))}
+.step-label{font-size:12px;color:var(--red2);margin-bottom:10px;font-weight:700}
 .muted{color:var(--muted);font-size:12px;line-height:1.8}
-.field{margin:12px 0}
-.field label{display:block;font-size:12px;margin-bottom:5px;font-weight:700;color:var(--white)}
-.field input,.field textarea,.field select{width:100%;padding:12px;border:1px solid var(--line);background:var(--input);color:var(--text);border-radius:10px;outline:none;font-family:inherit;font-size:13px;transition:.2s}
-.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--red);box-shadow:0 0 0 3px rgba(255,46,77,.15)}
-.field textarea{resize:vertical;min-height:80px}
+.field{margin:10px 0}
+.field label{display:block;font-size:12px;margin-bottom:4px;font-weight:700}
+.field input,.field textarea{width:100%;padding:11px;border:1px solid var(--line);background:var(--input);color:var(--text);border-radius:10px;outline:none;font-family:inherit}
 .choice{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.choice label{border:1px solid var(--line);border-radius:10px;padding:12px;display:flex;gap:8px;align-items:center;cursor:pointer;background:var(--panel2);font-size:13px;margin:0;transition:.2s;font-weight:600}
-.choice label:hover{border-color:var(--red)}
+.choice label{border:1px solid var(--line);border-radius:10px;padding:10px;display:flex;gap:6px;align-items:center;cursor:pointer;background:var(--panel2);font-size:12px;margin:0}
 .choice label:has(input:checked){border-color:var(--red);background:rgba(255,46,77,.12)}
-.summary-line{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:10px 0;font-size:13px;gap:8px}
+.summary-line{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:8px 0;font-size:13px;gap:8px}
 .summary-line b{color:var(--white)}
-.notice{border:1px solid rgba(255,46,77,.45);background:rgba(255,46,77,.1);color:#ffc2cc;border-radius:11px;padding:11px;font-size:12px;line-height:1.8;margin:10px 0}
+[data-theme="light"] .summary-line b{color:#21131c}
+.notice{border:1px solid rgba(255,46,77,.45);background:rgba(255,46,77,.1);color:#ffc2cc;border-radius:11px;padding:10px;font-size:11px;line-height:1.8}
 [data-theme="light"] .notice{color:#881337}
 .notice-warn{border-color:rgba(255,180,58,.45);background:rgba(255,180,58,.12);color:var(--gold2)}
-[data-theme="light"] .notice-warn{color:#92400e}
-.notice-ok{border-color:rgba(64,214,154,.45);background:rgba(64,214,154,.12);color:var(--green)}
-[data-theme="light"] .notice-ok{color:#047857}
-.upload{border:1px dashed var(--line);padding:18px;border-radius:11px;text-align:center;color:var(--muted);background:var(--panel2);cursor:pointer;display:block;transition:.2s}
-.upload:hover{border-color:var(--red);color:var(--red2)}
-.upload.has-file{border-color:var(--green);color:var(--green);background:rgba(64,214,154,.08)}
-.receipt-preview{margin-top:10px;border-radius:12px;overflow:hidden;border:1px solid var(--line);max-height:220px;display:flex;align-items:center;justify-content:center;background:var(--panel2)}
-.receipt-preview img{max-width:100%;max-height:220px;display:block}
-.checkout-actions{display:flex;gap:8px;margin-top:18px}
-.checkout-actions button{flex:1;padding:14px;font-size:14px}
-
-.support-inline{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:14px;padding:11px 13px;border:1px dashed var(--line);border-radius:12px;background:var(--panel2);font-size:12px}
-.support-inline span{color:var(--muted);font-weight:700}
-.support-inline a{padding:6px 12px;border:1px solid var(--line);border-radius:20px;background:var(--panel);font-weight:700;font-size:11px;transition:.2s}
-.support-inline a:hover{border-color:var(--red);color:var(--red2)}
+.upload{border:1px dashed var(--line);padding:14px;border-radius:11px;text-align:center;color:var(--muted);background:var(--panel2);cursor:pointer;display:block}
+.checkout-actions{display:flex;gap:8px;margin-top:14px}
+.checkout-actions button{flex:1}
 
 .metal-card-wrap{perspective:1100px;margin:14px 0}
 .metal-card{position:relative;overflow:hidden;border-radius:18px;padding:20px 22px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.03) 0 2px,transparent 2px 5px),linear-gradient(135deg,#2a2026 0%,#4e3b44 18%,#121014 42%,#5c4852 64%,#1a1519 84%,#3d2e36 100%);border:1px solid rgba(255,200,210,.3);box-shadow:0 18px 45px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.45),inset 0 -2px 12px rgba(0,0,0,.7);color:#f0e6ea;transform-style:preserve-3d;transition:transform .35s cubic-bezier(.2,.7,.2,1);font-family:'Orbitron',sans-serif}
@@ -335,44 +249,26 @@ html[dir="ltr"] .menu-item:hover{transform:translateX(3px)}
 .metal-copy{background:linear-gradient(135deg,#ffb4c2,#ff2e4d);color:#fff;border:0;border-radius:9px;padding:7px 12px;font-size:11px;font-weight:900;cursor:pointer;font-family:Vazirmatn,sans-serif}
 
 .live-ticker{position:fixed;bottom:76px;right:16px;z-index:95;max-width:calc(100% - 90px);pointer-events:none}
-html[dir="ltr"] .live-ticker{right:auto;left:16px}
 .live-pill{display:flex;align-items:center;gap:9px;background:var(--panel);border:1px solid rgba(255,46,77,.65);border-radius:14px;padding:9px 13px;box-shadow:0 8px 24px rgba(0,0,0,.65);font-size:12px;color:var(--text);animation:liveIn .35s cubic-bezier(.2,.8,.2,1) both}
-[data-theme="light"] .live-pill{box-shadow:0 8px 20px rgba(0,0,0,.12)}
 .live-pill.out{animation:liveOut .35s ease both}
 .live-ava{width:30px;height:30px;border-radius:50%;flex:none;display:grid;place-items:center;background:linear-gradient(135deg,var(--red),var(--purple));color:#fff;font-weight:900;font-size:13px}
 .live-pill b{color:var(--red2)}
+.live-dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 8px var(--green);flex:none}
 @keyframes liveIn{from{opacity:0;transform:translateY(18px) scale(.95)}}
 @keyframes liveOut{to{opacity:0;transform:translateY(12px) scale(.96)}}
 
 .sup-fab{position:fixed;bottom:18px;left:18px;z-index:110;display:flex;flex-direction:column-reverse;align-items:flex-start;gap:8px}
-html[dir="ltr"] .sup-fab{left:auto;right:18px}
-.sup-toggle{width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,var(--red),var(--purple),var(--cyan));border:0;color:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:0 8px 22px rgba(255,46,77,.55);position:relative}
-.sup-toggle::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--red);animation:supPing 2.2s ease-out infinite;pointer-events:none}
-@keyframes supPing{0%{transform:scale(1);opacity:.75}100%{transform:scale(1.65);opacity:0}}
+.sup-toggle{width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,var(--red),var(--purple),var(--cyan));border:0;color:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:0 8px 22px rgba(255,46,77,.55)}
 .sup-toggle svg{width:26px;height:26px}
 .sup-panel{display:none;flex-direction:column;gap:8px}
-.sup-fab.open .sup-panel{display:flex;animation:reviewIn .25s ease both}
+.sup-fab.open .sup-panel{display:flex}
 .sup-panel a{display:flex;align-items:center;gap:8px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:9px 13px;font-size:12px;font-weight:700;min-width:160px}
 
 .back-top{position:fixed;bottom:18px;right:18px;width:44px;height:44px;border-radius:50%;background:var(--panel);border:1px solid var(--line);color:var(--red2);cursor:pointer;display:none;place-items:center;font-size:19px;z-index:99}
-html[dir="ltr"] .back-top{right:auto;left:18px}
 .back-top.show{display:grid}
 
-.toast{position:fixed;bottom:18px;left:50%;transform:translate(-50%,20px);background:var(--panel);border:1px solid var(--red);color:#ffd6de;border-radius:11px;padding:10px 16px;z-index:999;opacity:0;transition:.25s;pointer-events:none;font-size:12px;font-weight:700;max-width:92%;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.4)}
-[data-theme="light"] .toast{color:#881337;background:#fff;box-shadow:0 8px 20px rgba(220,30,63,.15)}
+.toast{position:fixed;bottom:18px;left:50%;transform:translate(-50%,20px);background:var(--panel);border:1px solid var(--red);color:#ffd6de;border-radius:11px;padding:10px 16px;z-index:999;opacity:0;transition:.25s;pointer-events:none;font-size:12px;font-weight:700;max-width:92%;text-align:center}
 .toast.show{opacity:1;transform:translate(-50%,0)}
-
-.wish-row{display:flex;gap:10px;padding:10px;border:1px solid var(--line);border-radius:12px;background:var(--panel2);margin-bottom:8px;align-items:center}
-.wish-thumb{width:50px;height:50px;border-radius:10px;flex:none;display:grid;place-items:center;overflow:hidden}
-.wish-thumb img{width:100%;height:100%;object-fit:contain}
-.wish-thumb svg{width:40px;height:40px}
-.wish-info{flex:1;min-width:0}
-.wish-info b{display:block;font-size:13px;color:var(--white);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.wish-info small{color:var(--gold2);font-size:12px;font-weight:700}
-.wish-actions{display:flex;gap:6px;flex:none}
-.wish-actions button{padding:7px 10px;border-radius:8px;border:0;font-size:11px;font-weight:800;cursor:pointer;transition:.2s}
-.wish-add{background:linear-gradient(135deg,var(--red),var(--purple));color:#fff}
-.wish-remove{background:var(--panel);border:1px solid var(--line)!important;color:var(--muted)}
 
 @media(max-width:900px){
   .reviews-layout{grid-template-columns:1fr}
@@ -390,17 +286,15 @@ html[dir="ltr"] .back-top{right:auto;left:18px}
   .sup-fab{bottom:14px;left:14px}
   .back-top{bottom:14px;right:14px;width:40px;height:40px}
   .live-ticker{bottom:68px;right:12px}
-  .slider-arrow{width:36px;height:36px;font-size:22px}
-  .checkout{padding:18px 4%}
 }
 @media(max-width:420px){
   .products{grid-template-columns:1fr 1fr;gap:8px}
   .product{padding:11px}
   .prod-visual{height:110px}
+  .prod-visual svg{width:88px;height:88px}
   .product h3{font-size:13px}
   .price{font-size:14.5px}
   .hero h1{font-size:27px}
-  .choice{grid-template-columns:1fr}
 }
 </style>
 </head>
@@ -415,24 +309,18 @@ html[dir="ltr"] .back-top{right:auto;left:18px}
 
 <header>
 <div class="wrap nav">
-  <div class="nav-right">
-    <button class="iconbtn menu-btn" onclick="openMenu()" aria-label="Menu">☰</button>
-    <a class="brand" href="#home">
-      <img src="og-cover.jpg" alt="HEXA GEM" class="brand-logo">
-      <span class="brand-text">HEXA GEM</span>
-    </a>
-  </div>
+  <a class="brand" href="#home"><span class="brand-logo">H</span><span class="brand-text">HEXA GEM</span></a>
   <nav class="navlinks">
-    <a href="#products" data-i18n="nav_products">خرید جم</a>
-    <a href="#calc" data-i18n="nav_calc">محاسبه‌گر</a>
-    <a href="#reviews" data-i18n="nav_reviews">نظرات</a>
-    <a href="#howto" data-i18n="nav_howto">چطور بخریم</a>
-    <a href="#support" data-i18n="nav_support">پشتیبانی</a>
+    <a href="#products">خرید جم</a>
+    <a href="#calc">محاسبه‌گر</a>
+    <a href="#reviews">نظرات</a>
+    <a href="#howto">چطور بخریم</a>
+    <a href="#support">پشتیبانی</a>
   </nav>
   <div class="actions">
-    <button class="iconbtn lang-btn" onclick="toggleLanguage()">EN</button>
+    <button class="iconbtn lang-btn" id="langBtn" onclick="toast('به‌زودی')">EN</button>
     <button class="iconbtn" id="themeBtn" onclick="toggleTheme()">🌙</button>
-    <button class="iconbtn" onclick="openWishlist()">❤️<span class="badge" id="wishCount" style="display:none">0</span></button>
+    <button class="iconbtn" onclick="showWishlist()">❤️<span class="badge" id="wishCount" style="display:none">0</span></button>
     <button class="iconbtn" onclick="openCart()">🛒<span class="badge" id="cartCount">0</span></button>
   </div>
 </div>
@@ -442,118 +330,122 @@ html[dir="ltr"] .back-top{right:auto;left:18px}
 <section class="hero" id="home">
   <div class="hero-box">
     <div class="hero-copy">
-      <div class="eyebrow" data-i18n="hero_eyebrow">✦ فروشگاه تخصصی جم فری فایر ✦</div>
-      <h1 data-i18n="hero_title">قدرتت رو با<br><span>HEXA GEM</span> بیشتر کن!</h1>
-      <p data-i18n="hero_desc">خرید سریع، امن و حرفه‌ای جم فری فایر با پشتیبانی از روش آیدی و ورود با اطلاعات.</p>
+      <div class="eyebrow">✦ فروشگاه تخصصی جم فری فایر ✦</div>
+      <h1>قدرتت رو با<br><span>HEXA GEM</span> بیشتر کن!</h1>
+      <p>خرید سریع، امن و حرفه‌ای جم فری فایر با پشتیبانی از روش آیدی و ورود با اطلاعات.</p>
       <div class="btns">
-        <a class="primary" href="#products" data-i18n="hero_buy">💎 خرید جم</a>
-        <a class="outline" href="#howto" data-i18n="hero_guide">📖 راهنمای خرید</a>
+        <a class="primary" href="#products">💎 خرید جم</a>
+        <a class="outline" href="#howto">📖 راهنمای خرید</a>
       </div>
     </div>
     <div class="logo-showcase">
-      <div class="neon-logo"><img src="og-cover.jpg" alt="HEXA GEM"></div>
+      <div class="neon-logo">
+        <h2 class="neon-title">HEXA<br>GEM</h2>
+        <div class="neon-sub">FAST RESPONSE AND BEST QUALITY</div>
+      </div>
     </div>
   </div>
 </section>
 
-<section class="hero-slider-wrap" aria-label="Promo Banners" id="sliderWrap">
-  <div class="hero-slider" id="heroSlider">
-    <div class="slider-track" id="sliderTrack"></div>
-    <button class="slider-arrow prev" type="button" aria-label="Prev" onclick="event.stopPropagation();slideMove(-1)">›</button>
-    <button class="slider-arrow next" type="button" aria-label="Next" onclick="event.stopPropagation();slideMove(1)">‹</button>
-    <div class="slider-dots" id="sliderDots"></div>
-  </div>
-</section>
+<div id="topPlaceholder"></div>
 
 <section class="section" id="products">
-  <div class="section-head reveal">
-    <div><h2 data-i18n="products_title">💎 بسته‌های جم فری فایر</h2><p id="sheetStatus">در حال بارگذاری...</p></div>
-    <span class="tag" data-i18n="products_tag">🔥 قیمت لحظه‌ای</span>
+  <div class="section-head">
+    <div><h2>💎 بسته‌های جم فری فایر</h2><p id="sheetStatus">در حال بارگذاری قیمت‌ها...</p></div>
+    <span class="tag">🔥 قیمت لحظه‌ای گوگل شیت</span>
   </div>
-  <div class="filter-bar" id="filterBar"></div>
+  <div class="filter-bar">
+    <button class="filter-btn active" data-filter="all" onclick="setFilter('all',this)">همه</button>
+    <button class="filter-btn" data-filter="id" onclick="setFilter('id',this)">💎 با آیدی</button>
+    <button class="filter-btn" data-filter="info" onclick="setFilter('info',this)">🔐 با اطلاعات</button>
+    <button class="filter-btn" data-filter="levelup" onclick="setFilter('levelup',this)">⚡ لول آپ پس</button>
+    <button class="filter-btn" data-filter="sub" onclick="setFilter('sub',this)">📅 هفتگی / ماهانه</button>
+    <button class="filter-btn" data-filter="economy" onclick="setFilter('economy',this)">💰 اقتصادی / آفر</button>
+    <input class="search-input" id="searchInput" placeholder="جستجو..." oninput="renderProducts()">
+  </div>
   <div class="products" id="productList"></div>
 </section>
 
 <section class="section" id="calc">
-  <div class="section-head reveal"><div><h2 data-i18n="calc_title">🧮 محاسبه‌گر قیمت</h2><p data-i18n="calc_sub">تعداد الماس موردنیازت رو وارد کن</p></div></div>
-  <div class="calc reveal">
-    <div><h3 data-i18n="calc_count">تعداد الماس</h3><input id="calcInput" type="number" placeholder="500" oninput="updateCalc()"></div>
-    <div><h3 data-i18n="calc_price">قیمت تقریبی</h3><div class="calc-res"><small data-i18n="calc_unit">تومان</small><b id="calcOut">—</b></div></div>
+  <div class="section-head"><div><h2>🧮 محاسبه‌گر قیمت</h2><p>تعداد الماس موردنیازت رو وارد کن</p></div></div>
+  <div class="calc">
+    <div><h3>تعداد الماس</h3><input id="calcInput" type="number" placeholder="500" oninput="updateCalc()"></div>
+    <div><h3>قیمت تقریبی</h3><div class="calc-res"><small>تومان</small><b id="calcOut">—</b></div></div>
   </div>
 </section>
 
 <section class="section" id="trust">
-  <div class="section-head reveal"><div><h2 data-i18n="trust_title">🏆 چرا به HEXA GEM اعتماد کنی؟</h2><p data-i18n="trust_sub">اعتماد شما افتخار ماست</p></div></div>
+  <div class="section-head"><div><h2>🏆 چرا به HEXA GEM اعتماد کنی؟</h2><p>اعتماد شما افتخار ماست</p></div></div>
   <div class="grid4">
-    <div class="box reveal"><b data-i18n="t1_b">🛡️ پرداخت امن</b><small data-i18n="t1_s">واریز به کارت رسمی فروشنده</small></div>
-    <div class="box reveal"><b data-i18n="t2_b">⚡ تحویل سریع</b><small data-i18n="t2_s">شارژ جم در کوتاه‌ترین زمان</small></div>
-    <div class="box reveal"><b data-i18n="t3_b">💎 قیمت منصفانه</b><small data-i18n="t3_s">بهترین نرخ بازار با کیفیت تضمینی</small></div>
-    <div class="box reveal"><b data-i18n="t4_b">🎧 پشتیبانی ۲۴/۷</b><small data-i18n="t4_s">همراه شما در تمام مراحل خرید</small></div>
+    <div class="box"><b>🛡️ پرداخت امن</b><small>واریز به کارت رسمی فروشنده</small></div>
+    <div class="box"><b>⚡ تحویل سریع</b><small>شارژ جم در کوتاه‌ترین زمان</small></div>
+    <div class="box"><b>💎 قیمت منصفانه</b><small>بهترین نرخ بازار با کیفیت تضمینی</small></div>
+    <div class="box"><b>🎧 پشتیبانی ۲۴/۷</b><small>همراه شما در تمام مراحل خرید</small></div>
   </div>
 </section>
 
 <section class="section" id="reviews">
-  <div class="section-head reveal">
-    <div><h2 data-i18n="rev_title">💬 نظرات واقعی مشتریان</h2><p data-i18n="rev_sub">جدیدترین نظرات کاربران</p></div>
+  <div class="section-head">
+    <div><h2>💬 نظرات واقعی مشتریان</h2><p>نظر خود را ثبت کنید؛ پس از تأیید نمایش داده می‌شود</p></div>
     <span class="tag" id="avgTag">⭐ —</span>
   </div>
   <div class="reviews-layout">
-    <div class="reviews-list" id="reviewsList"><div class="box muted" style="text-align:center">در حال بارگذاری نظرات...</div></div>
-    <div class="box reveal">
-      <b style="color:var(--red2);display:block;margin-bottom:8px" data-i18n="rev_form_title">✍️ ثبت نظر جدید</b>
-      <div class="field"><label data-i18n="rev_name_lbl">نام شما</label><input id="rvName" maxlength="40"></div>
-      <div class="field"><label data-i18n="rev_rate_lbl">امتیاز</label>
+    <div class="reviews-list" id="reviewsList"><div class="box muted">در حال بارگذاری نظرات...</div></div>
+    <div class="box">
+      <b style="color:var(--red2)">✍️ ثبت نظر جدید</b>
+      <div class="field"><label>نام شما</label><input id="rvName" maxlength="40"></div>
+      <div class="field"><label>امتیاز</label>
         <div class="star-pick" id="starPick">
           <button type="button" data-v="1">★</button><button type="button" data-v="2">★</button>
           <button type="button" data-v="3">★</button><button type="button" data-v="4">★</button><button type="button" data-v="5">★</button>
         </div>
       </div>
-      <div class="field"><label data-i18n="rev_text_lbl">متن نظر</label><textarea id="rvText" rows="3" maxlength="500"></textarea></div>
-      <button class="primary" style="width:100%" id="rvSubmitBtn" onclick="submitReview()" data-i18n="rev_submit">📤 ثبت نظر</button>
+      <div class="field"><label>متن نظر</label><textarea id="rvText" rows="3" maxlength="600"></textarea></div>
+      <button class="primary" style="width:100%" onclick="submitReview()">📤 ثبت نظر</button>
     </div>
   </div>
 </section>
 
 <section class="section" id="faq">
-  <div class="section-head reveal"><div><h2 data-i18n="faq_title">❓ سوالات متداول</h2><p data-i18n="faq_sub">پاسخ سوال‌های رایج شما</p></div></div>
+  <div class="section-head"><div><h2>❓ سوالات متداول</h2><p>پاسخ سوال‌های رایج شما</p></div></div>
   <div class="faq-list" id="faqList"></div>
 </section>
 
 <section class="section" id="howto">
-  <div class="section-head reveal"><div><h2 data-i18n="how_title">🎯 چطور خرید کنیم؟</h2><p data-i18n="how_sub">در ۴ قدم ساده</p></div><span class="tag" data-i18n="how_tag">راهنمای کامل</span></div>
+  <div class="section-head"><div><h2>🎯 چطور خرید کنیم؟</h2><p>در ۴ قدم ساده</p></div><span class="tag">راهنمای کامل</span></div>
   <div class="howto">
-    <div class="step reveal"><div class="step-num">۱</div><div class="step-emoji">💎</div><h3 data-i18n="s1_t">انتخاب بسته</h3><p data-i18n="s1_d">بسته دلخواه را به سبد اضافه کن.</p></div>
-    <div class="step reveal"><div class="step-num">۲</div><div class="step-emoji">📝</div><h3 data-i18n="s2_t">وارد کردن مشخصات</h3><p data-i18n="s2_d">UID و نام بازیت را وارد کن.</p></div>
-    <div class="step reveal"><div class="step-num">۳</div><div class="step-emoji">💳</div><h3 data-i18n="s3_t">پرداخت امن</h3><p data-i18n="s3_d">مبلغ را واریز کن و عکس رسید را بارگذاری کن.</p></div>
-    <div class="step reveal"><div class="step-num">۴</div><div class="step-emoji">📤</div><h3 data-i18n="s4_t">ارسال به مدیر</h3><p data-i18n="s4_d">سفارش برای مدیر ثبت می‌شود.</p></div>
+    <div class="step"><div class="step-num">۱</div><div class="step-emoji">💎</div><h3>انتخاب بسته</h3><p>بسته دلخواه (با آیدی، با اطلاعات یا لول‌آپ پس) را به سبد اضافه کن.</p></div>
+    <div class="step"><div class="step-num">۲</div><div class="step-emoji">📝</div><h3>وارد کردن مشخصات</h3><p>UID و نام بازیت را وارد کن؛ برای پکیج با اطلاعات، جیمیل و کد ۸ مرحله‌ای را هم وارد می‌کنی.</p></div>
+    <div class="step"><div class="step-num">۳</div><div class="step-emoji">💳</div><h3>پرداخت امن</h3><p>مبلغ را به کارت فروشنده واریز کن و عکس رسید را بارگذاری کن.</p></div>
+    <div class="step"><div class="step-num">۴</div><div class="step-emoji">📤</div><h3>ارسال به مدیر</h3><p>با یک کلیک سفارش و رسید برای مدیر ثبت و ایمیل می‌شود.</p></div>
   </div>
 </section>
 
 <section class="section" id="stats">
-  <div class="section-head reveal"><div><h2 data-i18n="stats_title">📊 آمار فروشگاه</h2><p data-i18n="stats_sub">اعتماد هزاران گیمر</p></div></div>
+  <div class="section-head"><div><h2>📊 آمار فروشگاه</h2><p>اعتماد هزاران گیمر</p></div></div>
   <div class="stats-grid">
-    <div class="stat-card"><div class="stat-num" data-count="12500">۰</div><div class="stat-lbl" data-i18n="st1">🚀 سفارش موفق</div></div>
-    <div class="stat-card"><div class="stat-num" data-count="4890">۰</div><div class="stat-lbl" data-i18n="st2">😊 مشتری راضی</div></div>
-    <div class="stat-card"><div class="stat-num" data-count="5">۰</div><div class="stat-lbl" data-i18n="st3">⭐ امتیاز از ۵</div></div>
-    <div class="stat-card"><div class="stat-num" data-count="24">۰</div><div class="stat-lbl" data-i18n="st4">🕐 پشتیبانی ساعته</div></div>
+    <div class="stat-card"><div class="stat-num" data-count="12500">۰</div><div class="stat-lbl">🚀 سفارش موفق</div></div>
+    <div class="stat-card"><div class="stat-num" data-count="4890">۰</div><div class="stat-lbl">😊 مشتری راضی</div></div>
+    <div class="stat-card"><div class="stat-num" data-count="5">۰</div><div class="stat-lbl">⭐ امتیاز از ۵</div></div>
+    <div class="stat-card"><div class="stat-num" data-count="24">۰</div><div class="stat-lbl">🕐 پشتیبانی ساعته</div></div>
   </div>
 </section>
 
 <section class="section" id="support">
-  <div class="section-head reveal"><div><h2 data-i18n="sup_title">🎧 پشتیبانی HEXA GEM</h2><p data-i18n="sup_sub">از طریق راه‌های زیر با ما در ارتباط باش</p></div></div>
-  <div class="box reveal" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px">
+  <div class="section-head"><div><h2>🎧 پشتیبانی HEXA GEM</h2><p>از طریق راه‌های زیر با ما در ارتباط باش</p></div></div>
+  <div class="box" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px">
     <div>
-      <b data-i18n="sup_ways">راه‌های ارتباطی:</b>
+      <b>راه‌های ارتباطی پشتیبانی:</b>
       <div class="muted" style="margin-top:6px;line-height:2">
-        📧 <span data-i18n="sup_email">جیمیل:</span> <b style="color:var(--gold2);direction:ltr;display:inline-block">alishadowm@gmail.com</b><br>
-        📱 <span data-i18n="sup_phone">شماره تماس:</span> <b style="color:var(--gold2);direction:ltr;display:inline-block">09381551692</b>
+        📧 جیمیل: <b style="color:var(--gold2);direction:ltr;display:inline-block">alishadowm@gmail.com</b><br>
+        📱 شماره تماس: <b style="color:var(--gold2);direction:ltr;display:inline-block">09381551692</b>
       </div>
     </div>
     <div style="display:flex;gap:8px;flex-wrap:wrap">
-      <a class="outline" href="mailto:alishadowm@gmail.com" data-i18n="btn_email">📧 جیمیل</a>
-      <a class="outline" href="tel:09381551692" data-i18n="btn_phone">📱 تماس</a>
-      <a class="outline" href="https://eitaa.com/admin_hx_gem" target="_blank" data-i18n="btn_eitaa">✉️ ایتا</a>
-      <a class="outline" href="https://t.me/owner_hx_gem" target="_blank" data-i18n="btn_tg">✈️ تلگرام</a>
+      <a class="outline" href="mailto:alishadowm@gmail.com">📧 جیمیل</a>
+      <a class="outline" href="tel:09381551692">📱 تماس</a>
+      <a class="outline" href="https://eitaa.com/admin_hx_gem" target="_blank">✉️ ایتا (@admin_hx_gem)</a>
+      <a class="outline" href="https://t.me/owner_hx_gem" target="_blank">✈️ تلگرام (@owner_hx_gem)</a>
     </div>
   </div>
 </section>
@@ -562,59 +454,32 @@ html[dir="ltr"] .back-top{right:auto;left:18px}
 <footer>
 <div class="wrap foot">
   <div><b>◆ HEXA GEM</b><p style="margin:4px 0 0">FAST RESPONSE AND BEST QUALITY</p></div>
-  <div style="display:flex;gap:12px;align-items:center">
-    <span>© 2026 HEXA GEM</span>
-    <a onclick="openAdmin()" style="cursor:pointer;opacity:.4;font-size:16px" title="پنل مدیریت">⚙️</a>
-  </div>
+  <div>© 2026 HEXA GEM</div>
 </div>
 </footer>
 
 <div class="live-ticker" id="liveTicker"></div>
 
-<div class="overlay" id="menuOverlay" onclick="if(event.target===this)closeMenu()">
-  <aside class="drawer">
-    <div class="drawer-head"><h2 data-i18n="menu_title">☰ منوی سایت</h2><button class="close" onclick="closeMenu()">×</button></div>
-    <div class="menu-list">
-      <div class="menu-item" onclick="menuGo('#home')"><span class="mi-icon">🏠</span><span data-i18n="m_home">خانه</span></div>
-      <div class="menu-item" onclick="menuFilter('all')"><span class="mi-icon">💎</span><span data-i18n="m_cheap">همه بسته‌ها</span></div>
-      <div class="menu-item" onclick="menuGo('#calc')"><span class="mi-icon">🧮</span><span data-i18n="m_calc">محاسبه‌گر</span></div>
-      <div class="menu-item" onclick="menuGo('#reviews')"><span class="mi-icon">💬</span><span data-i18n="m_reviews">نظرات</span></div>
-      <div class="menu-item" onclick="menuGo('#howto')"><span class="mi-icon">🎯</span><span data-i18n="m_howto">چطور خرید کنیم؟</span></div>
-      <div class="menu-item" onclick="menuGo('#faq')"><span class="mi-icon">❓</span><span data-i18n="m_faq">سوالات متداول</span></div>
-      <div class="menu-item" onclick="menuGo('#support')"><span class="mi-icon">🎧</span><span data-i18n="m_support">پشتیبانی</span></div>
-    </div>
-  </aside>
-</div>
-
 <div class="overlay" id="cartOverlay" onclick="if(event.target===this)closeCart()">
   <aside class="drawer">
-    <div class="drawer-head"><h2 data-i18n="cart_title">🛒 سبد خرید</h2><button class="close" onclick="closeCart()">×</button></div>
+    <div class="drawer-head"><h2>🛒 سبد خرید</h2><button class="close" onclick="closeCart()">×</button></div>
     <div id="cartItems"></div>
     <div id="cartBottom"></div>
   </aside>
 </div>
 
-<div class="overlay" id="wishOverlay" onclick="if(event.target===this)closeWishlist()">
-  <aside class="drawer">
-    <div class="drawer-head"><h2 data-i18n="wish_title">❤️ علاقه‌مندی‌ها</h2><button class="close" onclick="closeWishlist()">×</button></div>
-    <div id="wishItems"></div>
-  </aside>
-</div>
-
 <div class="modal" id="checkoutModal">
   <div class="checkout">
-    <div class="checkout-inner">
-      <div class="checkout-head">
-        <h2 id="checkoutTitle" data-i18n="checkout_title">تکمیل سفارش</h2>
-        <button class="close" onclick="closeCheckout()">×</button>
-      </div>
-      <div class="steps" id="stepsWrap"></div>
-      <div class="step-label" id="stepLabel"></div>
-      <div id="checkoutContent"></div>
-      <div class="checkout-actions">
-        <button class="outline" id="backBtn" onclick="prevStep()" style="display:none" data-i18n="btn_prev">مرحله قبل</button>
-        <button class="primary" id="nextBtn" onclick="nextStep()" data-i18n="btn_next">مرحله بعد ←</button>
-      </div>
+    <div class="checkout-head">
+      <h2 id="checkoutTitle">تکمیل سفارش</h2>
+      <button class="close" onclick="closeCheckout()">×</button>
+    </div>
+    <div class="steps" id="stepsWrap"></div>
+    <div class="step-label" id="stepLabel"></div>
+    <div id="checkoutContent"></div>
+    <div class="checkout-actions">
+      <button class="outline" id="backBtn" onclick="prevStep()" style="display:none">مرحله قبل</button>
+      <button class="primary" id="nextBtn" onclick="nextStep()">مرحله بعد ←</button>
     </div>
   </div>
 </div>
@@ -635,1110 +500,500 @@ html[dir="ltr"] .back-top{right:auto;left:18px}
 <div class="toast" id="toast"></div>
 
 <script>
-/* ═══════════════════════════════════════════════════════════
-   HEXA GEM — Complete Script v8
-   ✔ رسید به‌صورت attachment با Web3Forms ارسال می‌شود
-   ═══════════════════════════════════════════════════════════ */
-
-/* ─── Config ─── */
 const WEB3FORMS_KEY = '6d8a439c-e64d-4e9f-aa84-2b1459b65214';
 const ADMIN_EMAIL = 'alishadowm@gmail.com';
-const ADMIN_PASS  = 'hexa1404';
+const SHEET_ID = '1bVtCMBFe2kgZvnLisxit7jlt4REnIc0q4-fTqzo2QbY';
+const IMGBB_API_KEY = 'YOUR_IMGBB_API_KEY';
 
 const STORE = {
   cardNumber:'6219861959430975', cardHolder:'فخری',
   telegram:'owner_hx_gem', eitaa:'admin_hx_gem',
-  phone:'09381551692', email:'alishadowm@gmail.com'
+  phone:'09381551692', email:'alishadowm@gmail.com',
+  discountCode:'HEIXA10', discountPercent:10
 };
 
-const SEED_PRODUCTS = [
-  {name:'100 💎 (با آیدی)',diamonds:100,price:300000,category:'id',badge:'اقتصادی',image:''},
-  {name:'210 💎 (با آیدی)',diamonds:210,price:595000,category:'id',badge:'',image:''},
-  {name:'310 💎 (با آیدی)',diamonds:310,price:890000,category:'id',badge:'پرفروش',image:''},
-  {name:'550 💎 (با آیدی)',diamonds:550,price:1480000,category:'id',badge:'',image:''},
-  {name:'1060 💎 (با آیدی)',diamonds:1060,price:3005000,category:'id',badge:'پرفروش',image:''},
-  {name:'2000 💎 (با آیدی)',diamonds:2000,price:6005000,category:'id',badge:'',image:''},
-  {name:'Weekly (هفتگی - با آیدی) 🎟️',diamonds:0,price:640000,category:'id',badge:'',image:''},
-  {name:'Monthly (ماهانه - با آیدی) 🎟️',diamonds:0,price:2905000,category:'id',badge:'',image:''},
-  {name:'لول آپ پس 6 (120 جم)',diamonds:120,price:150000,category:'levelup',badge:'اقتصادی',image:''},
-  {name:'لول آپ پس 10 (200 جم)',diamonds:200,price:205000,category:'levelup',badge:'اقتصادی',image:''},
-  {name:'لول آپ پس 15 (200 جم)',diamonds:200,price:205000,category:'levelup',badge:'',image:''},
-  {name:'لول آپ پس 20 (200 جم)',diamonds:200,price:205000,category:'levelup',badge:'',image:''},
-  {name:'لول آپ پس 25 (200 جم)',diamonds:200,price:205000,category:'levelup',badge:'',image:''},
-  {name:'لول آپ پس 30 (350 جم)',diamonds:350,price:305000,category:'levelup',badge:'',image:''},
-  {name:'پک کل لول ها (1270 جم)',diamonds:1270,price:1305000,category:'levelup',badge:'',image:''},
-  {name:'310 💎 (با اطلاعات)',diamonds:310,price:655000,category:'info',badge:'',image:''},
-  {name:'410 💎 (با اطلاعات)',diamonds:410,price:855000,category:'info',badge:'',image:''},
-  {name:'520 💎 (با اطلاعات)',diamonds:520,price:1045000,category:'info',badge:'',image:''},
-  {name:'620 💎 (با اطلاعات)',diamonds:620,price:1255000,category:'info',badge:'',image:''},
-  {name:'720 💎 (با اطلاعات)',diamonds:720,price:1455000,category:'info',badge:'',image:''},
-  {name:'830 💎 (با اطلاعات)',diamonds:830,price:1655000,category:'info',badge:'',image:''},
-  {name:'930 💎 (با اطلاعات)',diamonds:930,price:1855000,category:'info',badge:'',image:''},
-  {name:'1060 💎 (با اطلاعات)',diamonds:1060,price:2105000,category:'info',badge:'پرفروش',image:''},
-  {name:'2180 💎 (با اطلاعات)',diamonds:2180,price:4205000,category:'info',badge:'پرفروش',image:''},
-  {name:'3240 💎 (با اطلاعات)',diamonds:3240,price:6305000,category:'info',badge:'',image:''},
-  {name:'5600 💎 (با اطلاعات)',diamonds:5600,price:11505000,category:'info',badge:'',image:''},
-  {name:'Weekly Lite (هفتگی لایت) 🎟️',diamonds:0,price:205000,category:'info',badge:'اقتصادی',image:''},
-  {name:'Weekly (هفتگی) 🎟️',diamonds:0,price:455000,category:'info',badge:'',image:''},
-  {name:'Monthly (ماهانه) 🎟️',diamonds:0,price:2105000,category:'info',badge:'',image:''},
-  {name:'Off 1$ (آفر یک دلاری) 💎',diamonds:230,price:235000,category:'info',badge:'اقتصادی',image:''},
-  {name:'Off 2$ (آفر دو دلاری) 💎',diamonds:460,price:465000,category:'info',badge:'',image:''},
-  {name:'Booya Pass (بویا پس) 🎫',diamonds:0,price:295000,category:'info',badge:'اقتصادی',image:''}
+let products = [
+  {name:'100 💎 (با آیدی)',diamonds:100,price:300000,category:'id',badge:'اقتصادی'},
+  {name:'210 💎 (با آیدی)',diamonds:210,price:595000,category:'id',badge:''},
+  {name:'310 💎 (با آیدی)',diamonds:310,price:890000,category:'id',badge:'پرفروش'},
+  {name:'550 💎 (با آیدی)',diamonds:550,price:1480000,category:'id',badge:''},
+  {name:'1060 💎 (با آیدی)',diamonds:1060,price:3005000,category:'id',badge:'پرفروش'},
+  {name:'2000 💎 (با آیدی)',diamonds:2000,price:6005000,category:'id',badge:''},
+  {name:'Weekly (هفتگی - با آیدی) 🎟️',diamonds:0,price:640000,category:'id',badge:''},
+  {name:'Monthly (ماهانه - با آیدی) 🎟️',diamonds:0,price:2905000,category:'id',badge:''},
+  {name:'لول آپ پس 6 (120 جم)',diamonds:120,price:150000,category:'levelup',badge:'اقتصادی'},
+  {name:'لول آپ پس 10 (200 جم)',diamonds:200,price:205000,category:'levelup',badge:'اقتصادی'},
+  {name:'لول آپ پس 15 (200 جم)',diamonds:200,price:205000,category:'levelup',badge:''},
+  {name:'لول آپ پس 20 (200 جم)',diamonds:200,price:205000,category:'levelup',badge:''},
+  {name:'لول آپ پس 25 (200 جم)',diamonds:200,price:205000,category:'levelup',badge:''},
+  {name:'لول آپ پس 30 (350 جم)',diamonds:350,price:305000,category:'levelup',badge:''},
+  {name:'پک کل لول ها (1270 جم)',diamonds:1270,price:1305000,category:'levelup',badge:''},
+  {name:'310 💎 (با اطلاعات)',diamonds:310,price:655000,category:'info',badge:''},
+  {name:'410 💎 (با اطلاعات)',diamonds:410,price:855000,category:'info',badge:''},
+  {name:'520 💎 (با اطلاعات)',diamonds:520,price:1045000,category:'info',badge:''},
+  {name:'620 💎 (با اطلاعات)',diamonds:620,price:1255000,category:'info',badge:''},
+  {name:'720 💎 (با اطلاعات)',diamonds:720,price:1455000,category:'info',badge:''},
+  {name:'830 💎 (با اطلاعات)',diamonds:830,price:1655000,category:'info',badge:''},
+  {name:'930 💎 (با اطلاعات)',diamonds:930,price:1855000,category:'info',badge:''},
+  {name:'1060 💎 (با اطلاعات)',diamonds:1060,price:2105000,category:'info',badge:'پرفروش'},
+  {name:'2180 💎 (با اطلاعات)',diamonds:2180,price:4205000,category:'info',badge:'پرفروش'},
+  {name:'3240 💎 (با اطلاعات)',diamonds:3240,price:6305000,category:'info',badge:''},
+  {name:'5600 💎 (با اطلاعات)',diamonds:5600,price:11505000,category:'info',badge:''},
+  {name:'Weekly Lite (هفتگی لایت) 🎟️',diamonds:0,price:205000,category:'info',badge:'اقتصادی'},
+  {name:'Weekly (هفتگی) 🎟️',diamonds:0,price:455000,category:'info',badge:''},
+  {name:'Monthly (ماهانه) 🎟️',diamonds:0,price:2105000,category:'info',badge:''},
+  {name:'Off 1$ (آفر یک دلاری) 💎',diamonds:230,price:235000,category:'info',badge:'اقتصادی'},
+  {name:'Off 2$ (آفر دو دلاری) 💎',diamonds:460,price:465000,category:'info',badge:''},
+  {name:'Booya Pass (بویا پس) 🎫',diamonds:0,price:295000,category:'info',badge:'اقتصادی'}
 ];
 
-const SEED_SLIDES = [
-  {image:'slide1.jpg', link:'filter:economy'},
-  {image:'slide2.jpg', link:'section:faq'},
-  {image:'slide3.jpg', link:'section:howto'},
-  {image:'slide4.jpg', link:'filter:info'}
-];
+let cart = JSON.parse(localStorage.getItem('hexa_cart') || '[]');
+let wishlist = JSON.parse(localStorage.getItem('hexa_wishlist') || '[]');
+let currentStep = 0, orderData = {}, receiptFile = null, receiptBase64 = null, receiptMime = 'image/jpeg', receiptHostedUrl = '';
+let currentFilter = 'all', discountApplied = 0, sending = false, ratingSelected = 5;
 
-const SEED_FILTERS = [
-  {key:'all', label:'همه'},
-  {key:'id', label:'💎 با آیدی'},
-  {key:'info', label:'🔐 با اطلاعات'},
-  {key:'levelup', label:'⚡ لول آپ پس'},
-  {key:'sub', label:'📅 هفتگی/ماهانه'},
-  {key:'economy', label:'💰 اقتصادی/آفر'}
-];
-
-const SEED_DISCOUNTS = [
-  {code:'HEIXA10', type:'percent', value:10, active:true}
-];
-
-const SEED_REVIEWS = [
-  {name:'علی رضایی', text:'خیلی سریع جم رو شارژ کردن. عالی بود!', rating:5, time: Date.now() - 86400000*2},
-  {name:'محمد کریمی', text:'قیمتش نسبت به بقیه جاها خیلی بهتره. ممنون از HEXA GEM', rating:5, time: Date.now() - 86400000*5},
-  {name:'سارا احمدی', text:'پشتیبانی خیلی خوب بود، همه سوالام جواب داده شد.', rating:5, time: Date.now() - 86400000*8},
-  {name:'حسین محمدی', text:'دومین باره خرید می‌کنم، همیشه مطمئن و سریع.', rating:5, time: Date.now() - 86400000*12}
-];
-
-/* ─── State ─── */
-let currentLang = localStorage.getItem('hexa_lang') || 'fa';
-let products = loadJSON('hexa_products_admin', null) || [...SEED_PRODUCTS];
-let slides = [...SEED_SLIDES];
-let filters = [...SEED_FILTERS];
-let discounts = loadJSON('hexa_discounts_admin', null) || [...SEED_DISCOUNTS];
-let reviews = [];
-let cart = loadJSON('hexa_cart', []);
-let wishlist = loadJSON('hexa_wishlist', []);
-let currentFilter = 'all';
-let discountApplied = {code:'', percent:0};
-let currentStep = 0;
-let orderData = {};
-let receiptFile = null;
-let receiptObjectUrl = '';
-let ratingSelected = 5;
-let sending = false;
-let checkoutDone = false;
-let sliderIndex = 0;
-let sliderTimer = null;
-let sliderSwiped = false;
-
-function loadJSON(k, d){ try { return JSON.parse(localStorage.getItem(k) || JSON.stringify(d)); } catch { return d; } }
-function saveJSON(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch {} }
-
-/* ─── i18n ─── */
-const I18N = {
-  fa: {
-    nav_products:'خرید جم',nav_calc:'محاسبه‌گر',nav_reviews:'نظرات',nav_howto:'چطور بخریم',nav_support:'پشتیبانی',
-    hero_eyebrow:'✦ فروشگاه تخصصی جم فری فایر ✦',hero_title:'قدرتت رو با<br><span>HEXA GEM</span> بیشتر کن!',
-    hero_desc:'خرید سریع، امن و حرفه‌ای جم فری فایر با پشتیبانی از روش آیدی و ورود با اطلاعات.',
-    hero_buy:'💎 خرید جم',hero_guide:'📖 راهنمای خرید',
-    products_title:'💎 بسته‌های جم فری فایر',products_tag:'🔥 قیمت لحظه‌ای',
-    calc_title:'🧮 محاسبه‌گر قیمت',calc_sub:'تعداد الماس موردنیازت رو وارد کن',calc_count:'تعداد الماس',calc_price:'قیمت تقریبی',calc_unit:'تومان',
-    trust_title:'🏆 چرا به HEXA GEM اعتماد کنی؟',trust_sub:'اعتماد شما افتخار ماست',
-    t1_b:'🛡️ پرداخت امن',t1_s:'واریز به کارت رسمی فروشنده',t2_b:'⚡ تحویل سریع',t2_s:'شارژ جم در کوتاه‌ترین زمان',
-    t3_b:'💎 قیمت منصفانه',t3_s:'بهترین نرخ بازار با کیفیت تضمینی',t4_b:'🎧 پشتیبانی ۲۴/۷',t4_s:'همراه شما در تمام مراحل خرید',
-    rev_title:'💬 نظرات واقعی مشتریان',rev_sub:'جدیدترین نظرات کاربران',rev_form_title:'✍️ ثبت نظر جدید',
-    rev_name_lbl:'نام شما',rev_rate_lbl:'امتیاز',rev_text_lbl:'متن نظر',rev_submit:'📤 ثبت نظر',
-    faq_title:'❓ سوالات متداول',faq_sub:'پاسخ سوال‌های رایج شما',
-    how_title:'🎯 چطور خرید کنیم؟',how_sub:'در ۴ قدم ساده',how_tag:'راهنمای کامل',
-    s1_t:'انتخاب بسته',s1_d:'بسته دلخواه را به سبد اضافه کن.',
-    s2_t:'وارد کردن مشخصات',s2_d:'UID و نام بازیت را وارد کن.',
-    s3_t:'پرداخت امن',s3_d:'مبلغ را واریز کن و عکس رسید را بارگذاری کن.',
-    s4_t:'ارسال به مدیر',s4_d:'سفارش برای مدیر ثبت می‌شود.',
-    stats_title:'📊 آمار فروشگاه',stats_sub:'اعتماد هزاران گیمر',
-    st1:'🚀 سفارش موفق',st2:'😊 مشتری راضی',st3:'⭐ امتیاز از ۵',st4:'🕐 پشتیبانی ساعته',
-    sup_title:'🎧 پشتیبانی HEXA GEM',sup_sub:'از طریق راه‌های زیر با ما در ارتباط باش',
-    sup_ways:'راه‌های ارتباطی:',sup_email:'جیمیل:',sup_phone:'شماره تماس:',
-    btn_email:'📧 جیمیل',btn_phone:'📱 تماس',btn_eitaa:'✉️ ایتا',btn_tg:'✈️ تلگرام',
-    menu_title:'☰ منوی سایت',m_home:'خانه',m_cheap:'همه بسته‌ها',m_calc:'محاسبه‌گر',
-    m_reviews:'نظرات',m_howto:'چطور خرید کنیم؟',m_faq:'سوالات متداول',m_support:'پشتیبانی',
-    cart_title:'🛒 سبد خرید',wish_title:'❤️ علاقه‌مندی‌ها',checkout_title:'تکمیل سفارش',
-    btn_prev:'مرحله قبل',btn_next:'مرحله بعد ←',
-    loading_prices:'در حال بارگذاری...',prices_ok:'✅ قیمت‌ها به‌روز',
-    not_found:'🔍 محصولی پیدا نشد',
-    add_to_cart:'🛒 افزودن به سبد',added_cart:'✨ به سبد اضافه شد',
-    empty_cart:'🛒<h3>سبد خریدت خالیه</h3>',view_products:'مشاهده محصولات',
-    empty_wish:'❤️<h3>لیست علاقه‌مندی خالیه</h3>',
-    sum_total:'جمع',discount:'تخفیف',final_total:'مبلغ نهایی',discount_lbl:'🎟️ کد تخفیف',apply:'اعمال',
-    checkout_btn:'💳 تکمیل سفارش',
-    diamond:'الماس',special_pack:'پکیج ویژه',toman:'تومان',
-    economy_badge:'💰 اقتصادی',popular_badge:'🔥 پرفروش',
-    cat_id:'با آیدی',cat_info:'با اطلاعات',cat_level:'لول آپ پس',
-    review_saved:'✅ نظرت ثبت شد!',review_empty_err:'نام و متن نظر را وارد کن',
-    review_rate_limit:'کمی صبر کن و بعد دوباره امتحان کن'
-  },
-  en: {
-    nav_products:'Buy Gems',nav_calc:'Calculator',nav_reviews:'Reviews',nav_howto:'How To Buy',nav_support:'Support',
-    hero_eyebrow:'✦ Free Fire Gems Store ✦',hero_title:'Boost Your Power<br>with <span>HEXA GEM</span>!',
-    hero_desc:'Fast, safe and professional Free Fire diamond top-up.',
-    hero_buy:'💎 Buy Gems',hero_guide:'📖 Guide',
-    products_title:'💎 Diamond Packs',products_tag:'🔥 Live Prices',
-    calc_title:'🧮 Price Calculator',calc_sub:'Enter diamond amount',calc_count:'Diamonds',calc_price:'Estimated',calc_unit:'Toman',
-    trust_title:'🏆 Why Trust Us?',trust_sub:'Your trust is our pride',
-    t1_b:'🛡️ Secure Payment',t1_s:'Official seller card',t2_b:'⚡ Fast Delivery',t2_s:'Diamonds in minutes',
-    t3_b:'💎 Fair Prices',t3_s:'Best market rates',t4_b:'🎧 24/7 Support',t4_s:'Always with you',
-    rev_title:'💬 Customer Reviews',rev_sub:'Latest reviews',rev_form_title:'✍️ Write Review',
-    rev_name_lbl:'Your Name',rev_rate_lbl:'Rating',rev_text_lbl:'Review',rev_submit:'📤 Submit',
-    faq_title:'❓ FAQ',faq_sub:'Common questions',
-    how_title:'🎯 How To Buy?',how_sub:'4 simple steps',how_tag:'Full Guide',
-    s1_t:'Choose Pack',s1_d:'Add a pack to cart.',
-    s2_t:'Enter Details',s2_d:'Enter your UID and game name.',
-    s3_t:'Secure Payment',s3_d:'Transfer and upload receipt.',
-    s4_t:'Send to Admin',s4_d:'Order is registered.',
-    stats_title:'📊 Statistics',stats_sub:'Trusted by thousands',
-    st1:'🚀 Successful Orders',st2:'😊 Happy Customers',st3:'⭐ Out of 5',st4:'🕐 Hourly Support',
-    sup_title:'🎧 Support',sup_sub:'Contact us via:',
-    sup_ways:'Channels:',sup_email:'Email:',sup_phone:'Phone:',
-    btn_email:'📧 Email',btn_phone:'📱 Call',btn_eitaa:'✉️ Eitaa',btn_tg:'✈️ Telegram',
-    menu_title:'☰ Menu',m_home:'Home',m_cheap:'All Packs',m_calc:'Calculator',
-    m_reviews:'Reviews',m_howto:'How To Buy',m_faq:'FAQ',m_support:'Support',
-    cart_title:'🛒 Cart',wish_title:'❤️ Wishlist',checkout_title:'Complete Order',
-    btn_prev:'Previous',btn_next:'Next Step →',
-    loading_prices:'Loading...',prices_ok:'✅ Prices loaded',
-    not_found:'🔍 No products',
-    add_to_cart:'🛒 Add to Cart',added_cart:'✨ Added to cart',
-    empty_cart:'🛒<h3>Cart is empty</h3>',view_products:'View Products',
-    empty_wish:'❤️<h3>Wishlist is empty</h3>',
-    sum_total:'Subtotal',discount:'Discount',final_total:'Total',discount_lbl:'🎟️ Discount Code',apply:'Apply',
-    checkout_btn:'💳 Complete Order',
-    diamond:'Diamonds',special_pack:'Special Pack',toman:'Toman',
-    economy_badge:'💰 Economy',popular_badge:'🔥 Popular',
-    cat_id:'By ID',cat_info:'By Info',cat_level:'Level Up',
-    review_saved:'✅ Review submitted!',review_empty_err:'Enter name and review text',
-    review_rate_limit:'Please wait a moment'
-  }
-};
-function t(k){ return (I18N[currentLang] && I18N[currentLang][k]) || I18N.fa[k] || k; }
-
-const money = n => {
-  const num = new Intl.NumberFormat(currentLang === 'fa' ? 'fa-IR' : 'en-US').format(Math.round(n));
-  return num + ' ' + (currentLang === 'fa' ? 'تومان' : 'Toman');
-};
+const money = n => new Intl.NumberFormat('fa-IR').format(n) + ' تومان';
 const safe = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function toast(m){ const el=document.getElementById('toast'); el.textContent=m; el.classList.add('show'); clearTimeout(window._tt); window._tt=setTimeout(()=>el.classList.remove('show'),3500); }
+function toast(m){ const el=document.getElementById('toast'); el.textContent=m; el.classList.add('show'); clearTimeout(window._tt); window._tt=setTimeout(()=>el.classList.remove('show'),2800); }
 
-function applyI18n(){
-  document.querySelectorAll('[data-i18n]').forEach(el => {
-    const k = el.getAttribute('data-i18n');
-    const val = t(k);
-    if(val) el.innerHTML = val;
-  });
-}
-
-/* ─── FX ─── */
-(function initFX(){
-  const c = document.getElementById('particles');
-  if(c){
-    for(let i=0; i<24; i++){
-      const p = document.createElement('div');
-      p.className = 'particle';
-      p.style.left = Math.random()*100 + '%';
-      p.style.animationDuration = (10 + Math.random()*14) + 's';
-      p.style.animationDelay = (Math.random()*14) + 's';
-      const s = 2 + Math.random()*3;
-      p.style.width = s + 'px'; p.style.height = s + 'px';
-      c.appendChild(p);
-    }
-  }
-  window.addEventListener('scroll', () => {
-    const max = document.documentElement.scrollHeight - window.innerHeight;
-    const p = document.getElementById('progress');
-    if(p) p.style.width = (max > 0 ? (window.scrollY/max)*100 : 0) + '%';
-    document.getElementById('backTop')?.classList.toggle('show', window.scrollY > 350);
-  });
-  setTimeout(() => document.getElementById('loader')?.classList.add('hide'), 500);
+(function(){
+  const c=document.getElementById('particles');
+  for(let i=0;i<24;i++){ const p=document.createElement('div'); p.className='particle'; p.style.left=Math.random()*100+'%'; p.style.animationDuration=(10+Math.random()*14)+'s'; p.style.animationDelay=(Math.random()*14)+'s'; const s=2+Math.random()*3; p.style.width=s+'px'; p.style.height=s+'px'; c.appendChild(p); }
+  window.addEventListener('scroll',()=>{ const max=document.documentElement.scrollHeight-window.innerHeight; document.getElementById('progress').style.width=(max>0?(window.scrollY/max)*100:0)+'%'; document.getElementById('backTop').classList.toggle('show',window.scrollY>350); });
+  setTimeout(()=>document.getElementById('loader').classList.add('hide'),600);
 })();
 
-const revealObs = new IntersectionObserver(entries => {
-  entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('show'); revealObs.unobserve(e.target); } });
-}, { threshold: 0.1 });
-function observeReveals(){ document.querySelectorAll('.reveal:not(.show)').forEach(el => revealObs.observe(el)); }
+function getTier(p){
+  const nm=(p.name||'').toLowerCase();
+  if(p.category==='levelup'||nm.includes('لول')) return 'level';
+  if(nm.includes('weekly')||nm.includes('monthly')||nm.includes('هفتگی')||nm.includes('ماهانه')) return 'pass';
+  if(nm.includes('booya')||nm.includes('بویا')||nm.includes('off')||nm.includes('آفر')) return 'offer';
+  if(p.diamonds>=2000) return '4';
+  if(p.diamonds>=900) return '3';
+  if(p.diamonds>=400) return '2';
+  return '1';
+}
+function visual(p,i){
+  const tier=getTier(p), cls='tier-'+tier;
+  if(p.image && /^https?:\/\//i.test(p.image)) return {cls,html:`<img src="${safe(p.image)}" loading="lazy">`};
+  const u='g'+i+'_'+(p.price%997);
+  let svg='';
+  if(tier==='1') svg=`<svg viewBox="0 0 120 120"><defs><linearGradient id="${u}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e0f9ff"/><stop offset=".45" stop-color="#38e8ff"/><stop offset="1" stop-color="#2563eb"/></linearGradient></defs><polygon points="60,10 98,38 88,94 60,110 32,94 22,38" fill="url(#${u})" stroke="#bae6fd" stroke-width="2"/><polygon points="60,10 98,38 60,52 22,38" fill="#fff" opacity=".55"/></svg>`;
+  else if(tier==='2') svg=`<svg viewBox="0 0 120 120"><defs><linearGradient id="${u}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f5d0fe"/><stop offset=".5" stop-color="#a855f7"/><stop offset="1" stop-color="#4c1d95"/></linearGradient></defs><polygon points="60,6 102,34 92,96 60,114 28,96 18,34" fill="url(#${u})" stroke="#e9d5ff" stroke-width="2.2"/><polygon points="60,6 102,34 60,54 18,34" fill="#fff" opacity=".42"/></svg>`;
+  else if(tier==='3') svg=`<svg viewBox="0 0 120 120"><defs><linearGradient id="${u}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff7cc"/><stop offset=".4" stop-color="#ffb43a"/><stop offset="1" stop-color="#9a3412"/></linearGradient></defs><polygon points="60,4 104,36 90,100 60,116 30,100 16,36" fill="url(#${u})" stroke="#fff7cc" stroke-width="2.5"/><polygon points="60,4 104,36 60,56 16,36" fill="#fff" opacity=".55"/></svg>`;
+  else if(tier==='4') svg=`<svg viewBox="0 0 120 120"><defs><linearGradient id="${u}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb4c2"/><stop offset=".4" stop-color="#ff2e4d"/><stop offset=".8" stop-color="#a855f7"/><stop offset="1" stop-color="#38e8ff"/></linearGradient></defs><polygon points="60,2 106,34 94,102 60,118 26,102 14,34" fill="url(#${u})" stroke="#fff" stroke-width="2.5"/><polygon points="60,2 106,34 60,58 14,34" fill="#fff" opacity=".5"/></svg>`;
+  else if(tier==='pass') svg=`<svg viewBox="0 0 120 120"><defs><linearGradient id="${u}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c084fc"/><stop offset="1" stop-color="#38e8ff"/></linearGradient></defs><rect x="16" y="28" width="88" height="68" rx="14" fill="rgba(168,85,247,.25)" stroke="url(#${u})" stroke-width="3.5"/><path d="M16 48H104" stroke="url(#${u})" stroke-width="3"/><path d="M60 56L65 68H78L68 75L72 88L60 80L48 88L52 75L42 68H55L60 56Z" fill="#ffd166"/></svg>`;
+  else if(tier==='level') svg=`<svg viewBox="0 0 120 120"><defs><linearGradient id="${u}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fde047"/><stop offset=".5" stop-color="#fb923c"/><stop offset="1" stop-color="#ef4444"/></linearGradient></defs><circle cx="60" cy="60" r="48" fill="rgba(251,146,60,.18)" stroke="url(#${u})" stroke-width="3.5"/><path d="M66 16L30 64H54L46 104L90 50H64L66 16Z" fill="url(#${u})" stroke="#fff" stroke-width="2.2"/></svg>`;
+  else svg=`<svg viewBox="0 0 120 120"><defs><linearGradient id="${u}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fde047"/><stop offset="1" stop-color="#ec4899"/></linearGradient></defs><path d="M24 44H96V88C96 95 90 101 83 101H37C30 101 24 95 24 88V44Z" fill="rgba(236,72,153,.2)" stroke="url(#${u})" stroke-width="3.5"/><rect x="18" y="32" width="84" height="16" rx="6" fill="url(#${u})"/></svg>`;
+  return {cls,html:svg};
+}
 
-function animateStats(){
-  document.querySelectorAll('.stat-num').forEach(el => {
-    if(el.dataset.animated) return;
-    const target = +el.dataset.count;
-    el.dataset.animated = '1';
-    let cur = 0;
-    const step = target / 40;
-    const timer = setInterval(() => {
-      cur += step;
-      if(cur >= target){ cur = target; clearInterval(timer); }
-      el.textContent = new Intl.NumberFormat(currentLang === 'fa' ? 'fa-IR' : 'en-US').format(Math.round(cur));
-    }, 30);
-  });
+function normalizeRows(rows){
+  return rows.map(r=>{
+    const name=r.name??r['نام']??r[0]??'بسته';
+    const diamonds=+(r.diamonds??r['الماس']??r[1]??0)||0;
+    const price=+String(r.price??r['قیمت']??r[2]??0).replace(/[^\d]/g,'')||0;
+    const category=String(r.category??r['دسته']??r[3]??'info').trim().toLowerCase();
+    const badge=String(r.badge??r['برچسب']??'').trim();
+    const image=String(r.image??r['عکس']??'').trim();
+    return {name:String(name).trim(),diamonds,price,category,badge,image};
+  }).filter(p=>p.price>0);
 }
-const statsObs = new IntersectionObserver(entries => {
-  entries.forEach(e => { if(e.isIntersecting){ animateStats(); statsObs.disconnect(); } });
-}, { threshold: 0.3 });
-
-/* ─── Slider ─── */
-function renderSlides(){
-  const track = document.getElementById('sliderTrack');
-  const dots = document.getElementById('sliderDots');
-  if(!track || !dots || !slides.length) return;
-  track.innerHTML = slides.map((s, i) => `
-    <div class="slide" onclick="handleSlideClick(${i})">
-      <img src="${safe(s.image)}" alt="Slide ${i+1}" loading="${i>0?'lazy':'eager'}">
-      <div class="slide-shine"></div>
-    </div>
-  `).join('');
-  dots.innerHTML = slides.map((_, i) => `<span class="${i===sliderIndex?'active':''}" onclick="event.stopPropagation();goToSlide(${i})"></span>`).join('');
-  showSlide(sliderIndex);
-  restartSlider();
-}
-function showSlide(i){
-  const track = document.getElementById('sliderTrack');
-  if(!track || !slides.length) return;
-  sliderIndex = ((i % slides.length) + slides.length) % slides.length;
-  track.style.transform = `translateX(-${sliderIndex * 100}%)`;
-  document.querySelectorAll('.slider-dots span').forEach((d, j) => d.classList.toggle('active', j === sliderIndex));
-}
-function slideMove(d){ showSlide(sliderIndex + d); restartSlider(); }
-function goToSlide(i){ showSlide(i); restartSlider(); }
-function restartSlider(){
-  clearInterval(sliderTimer);
-  if(slides.length > 1) sliderTimer = setInterval(() => { if(!document.hidden) showSlide(sliderIndex + 1); }, 4500);
-}
-function handleSlideClick(i){
-  if(sliderSwiped){ sliderSwiped = false; return; }
-  const s = slides[i]; if(!s) return;
-  const link = s.link || '';
-  if(link.startsWith('filter:')){
-    const f = link.slice(7);
-    setFilter(f);
-    document.getElementById('products')?.scrollIntoView({behavior:'smooth'});
-  } else if(link.startsWith('section:')){
-    document.getElementById(link.slice(8))?.scrollIntoView({behavior:'smooth'});
-  } else if(link.startsWith('#')){
-    document.querySelector(link)?.scrollIntoView({behavior:'smooth'});
-  } else if(link.startsWith('http')){
-    window.open(link, '_blank');
-  }
-}
-(function initSlider(){
-  const slider = document.getElementById('heroSlider');
-  if(!slider) return;
-  let startX = 0, startY = 0;
-  slider.addEventListener('touchstart', e => { startX = e.touches[0].clientX; startY = e.touches[0].clientY; sliderSwiped = false; }, {passive:true});
-  slider.addEventListener('touchend', e => {
-    const dx = e.changedTouches[0].clientX - startX;
-    const dy = e.changedTouches[0].clientY - startY;
-    if(Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)){
-      sliderSwiped = true;
-      if(dx < 0) slideMove(1); else slideMove(-1);
-      setTimeout(() => { sliderSwiped = false; }, 100);
+async function loadFromSheet(){
+  const st=document.getElementById('sheetStatus');
+  try{
+    const res=await fetch(`https://opensheet.elk.sh/${SHEET_ID}/Sheet1`,{cache:'no-store'});
+    const rows=await res.json();
+    if(Array.isArray(rows)&&rows.length){
+      const loaded=normalizeRows(rows);
+      if(loaded.length){ products=loaded; st.textContent='✅ قیمت‌ها زنده از گوگل شیت خوانده شد'; renderProducts(); updateCalc(); return; }
     }
-  }, {passive:true});
-  slider.addEventListener('mouseenter', () => clearInterval(sliderTimer));
-  slider.addEventListener('mouseleave', restartSlider);
-})();
-
-/* ─── Filters ─── */
-function renderFilters(){
-  const bar = document.getElementById('filterBar');
-  if(!bar) return;
-  bar.innerHTML = filters.map(f =>
-    `<button class="filter-btn ${currentFilter===f.key?'active':''}" data-filter="${safe(f.key)}" onclick="setFilter('${safe(f.key)}')">${safe(f.label)}</button>`
-  ).join('') + `<input class="search-input" id="searchInput" placeholder="${currentLang==='fa'?'جستجو...':'Search...'}" oninput="renderProducts()">`;
-}
-function setFilter(f){
-  currentFilter = f;
-  document.querySelectorAll('.filter-btn').forEach(b => b.classList.toggle('active', b.dataset.filter === f));
+  }catch(e){}
+  st.textContent='⚠️ اتصال به شیت برقرار نشد — قیمت پیش‌فرض';
   renderProducts();
 }
-function filteredProducts(){
-  const q = (document.getElementById('searchInput')?.value || '').trim().toLowerCase();
-  return products.filter(p => {
-    const cat = (p.category || '').toLowerCase();
-    const name = (p.name || '').toLowerCase();
-    if(currentFilter !== 'all' && cat !== currentFilter){
-      if(currentFilter === 'economy'){
-        if(!(name.includes('off') || name.includes('آفر') || name.includes('booya') || name.includes('بویا') || name.includes('لایت') || p.price <= 350000)) return false;
-      } else if(currentFilter === 'sub'){
-        if(!(name.includes('weekly') || name.includes('monthly') || name.includes('هفتگی') || name.includes('ماهانه'))) return false;
-      } else return false;
-    }
-    if(q && !name.includes(q)) return false;
+
+function setFilter(f,btn){ currentFilter=f; document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active')); btn.classList.add('active'); renderProducts(); }
+function filtered(){
+  const q=(document.getElementById('searchInput')?.value||'').trim().toLowerCase();
+  return products.filter(p=>{
+    const nm=(p.name||'').toLowerCase();
+    if(currentFilter==='id'&&p.category!=='id') return false;
+    if(currentFilter==='info'&&p.category!=='info') return false;
+    if(currentFilter==='levelup'&&p.category!=='levelup') return false;
+    if(currentFilter==='sub'&&!(nm.includes('weekly')||nm.includes('monthly')||nm.includes('هفتگی')||nm.includes('ماهانه'))) return false;
+    if(currentFilter==='economy'&&!(nm.includes('off')||nm.includes('booya')||nm.includes('آفر')||nm.includes('لایت')||p.price<=350000||p.category==='economy')) return false;
+    if(q&&!nm.includes(q)) return false;
     return true;
   });
 }
-
-/* ─── Products ─── */
-function getTier(p){
-  const nm = (p.name || '').toLowerCase();
-  if(p.category === 'levelup' || nm.includes('لول')) return 'level';
-  if(nm.includes('weekly') || nm.includes('monthly') || nm.includes('هفتگی') || nm.includes('ماهانه')) return 'pass';
-  if(nm.includes('booya') || nm.includes('بویا') || nm.includes('off') || nm.includes('آفر')) return 'offer';
-  if(p.diamonds >= 2000) return '4';
-  if(p.diamonds >= 900) return '3';
-  if(p.diamonds >= 400) return '2';
-  return '1';
-}
-function visual(p, i){
-  const tier = getTier(p);
-  const cls = 'tier-' + tier;
-  if(p.image && /^https?:\/\//i.test(p.image)) return {cls, html: `<img src="${safe(p.image)}" loading="lazy">`};
-  const u = 'g' + i + '_' + (p.price % 997);
-  let svg = '';
-  if(tier === '1') svg = `<svg viewBox="0 0 120 120"><defs><linearGradient id="${u}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e0f9ff"/><stop offset=".45" stop-color="#38e8ff"/><stop offset="1" stop-color="#2563eb"/></linearGradient></defs><polygon points="60,10 98,38 88,94 60,110 32,94 22,38" fill="url(#${u})" stroke="#bae6fd" stroke-width="2"/><polygon points="60,10 98,38 60,52 22,38" fill="#fff" opacity=".55"/></svg>`;
-  else if(tier === '2') svg = `<svg viewBox="0 0 120 120"><defs><linearGradient id="${u}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f5d0fe"/><stop offset=".5" stop-color="#a855f7"/><stop offset="1" stop-color="#4c1d95"/></linearGradient></defs><polygon points="60,6 102,34 92,96 60,114 28,96 18,34" fill="url(#${u})" stroke="#e9d5ff" stroke-width="2.2"/><polygon points="60,6 102,34 60,54 18,34" fill="#fff" opacity=".42"/></svg>`;
-  else if(tier === '3') svg = `<svg viewBox="0 0 120 120"><defs><linearGradient id="${u}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff7cc"/><stop offset=".4" stop-color="#ffb43a"/><stop offset="1" stop-color="#9a3412"/></linearGradient></defs><polygon points="60,4 104,36 90,100 60,116 30,100 16,36" fill="url(#${u})" stroke="#fff7cc" stroke-width="2.5"/><polygon points="60,4 104,36 60,56 16,36" fill="#fff" opacity=".55"/></svg>`;
-  else if(tier === '4') svg = `<svg viewBox="0 0 120 120"><defs><linearGradient id="${u}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb4c2"/><stop offset=".4" stop-color="#ff2e4d"/><stop offset=".8" stop-color="#a855f7"/><stop offset="1" stop-color="#38e8ff"/></linearGradient></defs><polygon points="60,2 106,34 94,102 60,118 26,102 14,34" fill="url(#${u})" stroke="#fff" stroke-width="2.5"/><polygon points="60,2 106,34 60,58 14,34" fill="#fff" opacity=".5"/></svg>`;
-  else if(tier === 'pass') svg = `<svg viewBox="0 0 120 120"><defs><linearGradient id="${u}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c084fc"/><stop offset="1" stop-color="#38e8ff"/></linearGradient></defs><rect x="16" y="28" width="88" height="68" rx="14" fill="rgba(168,85,247,.25)" stroke="url(#${u})" stroke-width="3.5"/><path d="M16 48H104" stroke="url(#${u})" stroke-width="3"/><path d="M60 56L65 68H78L68 75L72 88L60 80L48 88L52 75L42 68H55L60 56Z" fill="#ffd166"/></svg>`;
-  else if(tier === 'level') svg = `<svg viewBox="0 0 120 120"><defs><linearGradient id="${u}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fde047"/><stop offset=".5" stop-color="#fb923c"/><stop offset="1" stop-color="#ef4444"/></linearGradient></defs><circle cx="60" cy="60" r="48" fill="rgba(251,146,60,.18)" stroke="url(#${u})" stroke-width="3.5"/><path d="M66 16L30 64H54L46 104L90 50H64L66 16Z" fill="url(#${u})" stroke="#fff" stroke-width="2.2"/></svg>`;
-  else svg = `<svg viewBox="0 0 120 120"><defs><linearGradient id="${u}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fde047"/><stop offset="1" stop-color="#ec4899"/></linearGradient></defs><path d="M24 44H96V88C96 95 90 101 83 101H37C30 101 24 95 24 88V44Z" fill="rgba(236,72,153,.2)" stroke="url(#${u})" stroke-width="3.5"/><rect x="18" y="32" width="84" height="16" rx="6" fill="url(#${u})"/></svg>`;
-  return {cls, html: svg};
-}
 function badgeHtml(p){
-  const b = (p.badge || '').toLowerCase();
-  const pop = b.includes('پرفروش') || b.includes('popular');
-  const eco = b.includes('اقتصادی') || b.includes('economy') || p.price <= 205000;
-  let h = '';
-  if(p.badge && !pop && !eco) h += `<div class="product-badge" style="background:linear-gradient(135deg,#7c3aed,#f43f5e);left:10px;right:auto">${safe(p.badge)}</div>`;
-  if(pop) h += `<div class="product-badge popular">${t('popular_badge')}</div>`;
-  if(eco) h += `<div class="product-badge economy">${t('economy_badge')}</div>`;
+  const b=(p.badge||'').toLowerCase();
+  const pop=b.includes('پرفروش')||b.includes('popular');
+  const eco=b.includes('اقتصادی')||b.includes('economy')||p.price<=205000;
+  let h='';
+  if(p.badge&&!pop&&!eco) h+=`<div class="product-badge" style="background:linear-gradient(135deg,#7c3aed,#f43f5e);left:10px;right:auto">${safe(p.badge)}</div>`;
+  if(pop) h+=`<div class="product-badge popular">🔥 پرفروش</div>`;
+  if(eco) h+=`<div class="product-badge economy">💰 اقتصادی</div>`;
   return h;
 }
 function renderProducts(){
-  const list = filteredProducts();
-  const el = document.getElementById('productList');
-  if(!el) return;
-  if(!list.length){ el.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:30px;color:var(--muted)">${t('not_found')}</div>`; return; }
-  el.innerHTML = list.map(p => {
-    const i = products.indexOf(p);
-    const isW = wishlist.includes(i);
-    const v = visual(p, i);
-    let cb = '';
-    if(p.category === 'id') cb = `<div class="product-badge id">${t('cat_id')}</div>`;
-    else if(p.category === 'levelup') cb = `<div class="product-badge levelup">${t('cat_level')}</div>`;
-    else if(p.category === 'info') cb = `<div class="product-badge info">${t('cat_info')}</div>`;
-    const dLabel = p.diamonds ? p.diamonds.toLocaleString(currentLang === 'fa' ? 'fa-IR' : 'en-US') + ' ' + t('diamond') : t('special_pack');
-    return `<article class="product">${cb}${badgeHtml(p)}<div class="prod-visual ${v.cls}">${v.html}</div><h3>${safe(p.name)}</h3><small>${dLabel}</small><div class="price">${money(p.price)}</div><div class="product-actions"><button onclick="addCart(${i})">${t('add_to_cart')}</button><button class="wish-btn ${isW?'active':''}" onclick="toggleWish(${i})">${isW?'❤️':'🤍'}</button></div></article>`;
+  const list=filtered();
+  if(!list.length){ document.getElementById('productList').innerHTML=`<div style="grid-column:1/-1;text-align:center;padding:30px;color:var(--muted)">🔍 محصولی پیدا نشد</div>`; return; }
+  document.getElementById('productList').innerHTML=list.map(p=>{
+    const i=products.indexOf(p), isW=wishlist.includes(i), v=visual(p,i);
+    let cb='';
+    if(p.category==='id') cb=`<div class="product-badge id">با آیدی</div>`;
+    else if(p.category==='levelup') cb=`<div class="product-badge levelup">لول آپ پس</div>`;
+    else if(p.category==='info') cb=`<div class="product-badge info">با اطلاعات</div>`;
+    return `<article class="product">${cb}${badgeHtml(p)}<div class="prod-visual ${v.cls}">${v.html}</div><h3>${safe(p.name)}</h3><small>${p.diamonds?p.diamonds.toLocaleString('fa-IR')+' الماس':'پکیج ویژه'}</small><div class="price">${money(p.price)}</div><div class="product-actions"><button onclick="addCart(${i})">🛒 افزودن به سبد</button><button class="wish-btn ${isW?'active':''}" onclick="toggleWish(${i})">${isW?'❤️':'🤍'}</button></div></article>`;
   }).join('');
 }
+function toggleWish(i){ const idx=wishlist.indexOf(i); if(idx>-1) wishlist.splice(idx,1); else wishlist.push(i); localStorage.setItem('hexa_wishlist',JSON.stringify(wishlist)); updateWishCount(); renderProducts(); }
+function updateWishCount(){ const el=document.getElementById('wishCount'); if(wishlist.length){el.style.display='block'; el.textContent=wishlist.length;} else el.style.display='none'; }
+function showWishlist(){ if(!wishlist.length){ toast('❤️ لیست علاقه‌مندی خالیه'); return; } document.getElementById('products').scrollIntoView({behavior:'smooth'}); toast(`❤️ ${wishlist.length} مورد در علاقه‌مندی‌ها`); }
 
-/* ─── Cart ─── */
-function saveCart(){ saveJSON('hexa_cart', cart); updateCartCount(); }
-function updateCartCount(){ const el = document.getElementById('cartCount'); if(el) el.textContent = cart.reduce((s,x)=>s+x.qty, 0); }
-function addCart(i){ const it = cart.find(x => x.id === i); if(it) it.qty++; else cart.push({id:i, qty:1}); saveCart(); renderCart(); toast(t('added_cart')); }
-function changeQty(id, d){
-  const x = cart.find(x => x.id === id); if(!x) return;
-  x.qty += d;
-  if(x.qty <= 0) cart = cart.filter(y => y.id !== id);
-  saveCart(); renderCart();
-}
-function subtotal(){ return cart.reduce((s,x) => s + (products[x.id] ? products[x.id].price * x.qty : 0), 0); }
-function total(){ const st = subtotal(); return discountApplied.percent ? st * (1 - discountApplied.percent/100) : st; }
-function openCart(){ renderCart(); document.getElementById('cartOverlay').classList.add('show'); document.body.classList.add('locked'); }
-function closeCart(){
-  document.getElementById('cartOverlay').classList.remove('show');
-  if(!document.getElementById('checkoutModal').classList.contains('show') &&
-     !document.getElementById('menuOverlay').classList.contains('show') &&
-     !document.getElementById('wishOverlay').classList.contains('show')) document.body.classList.remove('locked');
-}
+function saveCart(){ localStorage.setItem('hexa_cart',JSON.stringify(cart)); document.getElementById('cartCount').textContent=cart.reduce((s,x)=>s+x.qty,0); }
+function addCart(i){ const it=cart.find(x=>x.id===i); if(it) it.qty++; else cart.push({id:i,qty:1}); saveCart(); renderCart(); toast('✨ به سبد اضافه شد'); }
+function changeQty(id,d){ const x=cart.find(x=>x.id===id); if(!x) return; x.qty+=d; if(x.qty<=0) cart=cart.filter(y=>y.id!==id); saveCart(); renderCart(); }
+function subtotal(){ return cart.reduce((s,x)=>s+(products[x.id]?products[x.id].price*x.qty:0),0); }
+function total(){ const st=subtotal(); return discountApplied?st*(1-discountApplied/100):st; }
+function lockBody(l){ document.body.classList.toggle('locked',l); }
+function openCart(){ renderCart(); document.getElementById('cartOverlay').classList.add('show'); lockBody(true); }
+function closeCart(){ document.getElementById('cartOverlay').classList.remove('show'); if(!document.getElementById('checkoutModal').classList.contains('show')) lockBody(false); }
 function renderCart(){
-  const items = document.getElementById('cartItems');
-  const bottom = document.getElementById('cartBottom');
-  if(!items || !bottom) return;
-  if(!cart.length){
-    items.innerHTML = `<div class="empty">${t('empty_cart')}<button class="primary" style="margin-top:8px" onclick="closeCart();document.getElementById('products').scrollIntoView({behavior:'smooth'})">${t('view_products')}</button></div>`;
-    bottom.innerHTML = ''; return;
+  const items=document.getElementById('cartItems'), bottom=document.getElementById('cartBottom');
+  if(!cart.length){ items.innerHTML=`<div class="empty">🛒<h3>سبد خریدت خالیه</h3><button class="primary" style="margin-top:8px" onclick="closeCart();document.getElementById('products').scrollIntoView({behavior:'smooth'})">مشاهده محصولات</button></div>`; bottom.innerHTML=''; return; }
+  items.innerHTML=cart.map(x=>{ const p=products[x.id]; if(!p) return ''; return `<div class="cart-row"><div><b>${safe(p.name)}</b><div class="muted">${money(p.price)} × ${x.qty}</div></div><div class="qty"><button onclick="changeQty(${x.id},-1)">−</button><b>${x.qty}</b><button onclick="changeQty(${x.id},1)">+</button></div></div>`; }).join('');
+  const st=subtotal();
+  bottom.innerHTML=`<div class="summary-line" style="margin-top:10px"><b>جمع</b><b>${money(st)}</b></div>${discountApplied?`<div class="summary-line"><span>تخفیف (${discountApplied}%)</span><b style="color:var(--green)">− ${money(st-total())}</b></div>`:''}<div class="summary-line"><b>مبلغ نهایی</b><b style="color:var(--gold2)">${money(total())}</b></div><div class="field" style="margin-top:10px"><label>🎟️ کد تخفیف</label><div style="display:flex;gap:8px"><input id="discountInput" placeholder="HEIXA10" style="flex:1"><button class="outline" style="padding:9px 14px" onclick="applyDiscount()">اعمال</button></div></div><button class="primary" style="width:100%;margin-top:10px" onclick="startCheckout()">مرحله بعد ←</button>`;
+}
+function applyDiscount(){ const c=(document.getElementById('discountInput').value||'').trim().toUpperCase(); if(c===STORE.discountCode){ discountApplied=STORE.discountPercent; toast(`✅ ${STORE.discountPercent}٪ تخفیف اعمال شد`); renderCart(); } else toast('❌ کد تخفیف نامعتبر'); }
+
+function needsInfo(){ return cart.some(x=>products[x.id]?.category==='info'); }
+function flow(){ return needsInfo()?['contact','payment','gmail','send']:['contact','payment','send']; }
+function startCheckout(){ if(!cart.length) return; closeCart(); currentStep=0; orderData={}; receiptFile=null; receiptBase64=null; receiptHostedUrl=''; renderStep(); document.getElementById('checkoutModal').classList.add('show'); lockBody(true); }
+function closeCheckout(){ document.getElementById('checkoutModal').classList.remove('show'); lockBody(false); }
+function prevStep(){ if(currentStep>0){ currentStep--; renderStep(); } }
+
+function renderStep(){
+  const f=flow(), key=f[currentStep];
+  document.getElementById('stepsWrap').innerHTML=f.map((_,i)=>`<i class="step-bar ${i<=currentStep?'done':''}"></i>`).join('');
+  const titles={contact:'مرحله ۱: مشخصات خریدار و اکانت',payment:'مرحله ۲: کارت به کارت و رسید',gmail:'مرحله ۳: جیمیل، رمز و کد ۸ مرحله‌ای (پکیج با اطلاعات)',send:needsInfo()?'مرحله ۴: مرور و ارسال سفارش':'مرحله ۳: مرور و ارسال سفارش'};
+  document.getElementById('stepLabel').textContent=titles[key];
+  document.getElementById('backBtn').style.display=currentStep===0?'none':'block';
+  const nb=document.getElementById('nextBtn');
+  nb.textContent=key==='contact'?'مرحله بعد ←':key==='payment'?'✅ پرداخت کردم ← مرحله بعد':key==='gmail'?'ثبت اطلاعات جیمیل ← مرحله بعد':'📤 ارسال نهایی سفارش';
+  const c=document.getElementById('checkoutContent');
+
+  if(key==='contact'){
+    const onlyInfo=cart.every(x=>products[x.id]?.category==='info');
+    c.innerHTML=`<p class="muted">مشخصات خریدار و اکانت فری فایرت رو وارد کن.</p>
+    <div class="field"><label>روش ارتباطی</label><div class="choice"><label><input type="radio" name="ct" value="شماره موبایل" checked> 📱 موبایل</label><label><input type="radio" name="ct" value="جیمیل"> 📧 جیمیل</label></div></div>
+    <div class="field"><label id="ctLabel">شماره موبایل</label><input id="contact" placeholder="شماره یا ایمیل" value="${safe(orderData.contact||'')}"></div>
+    <div class="field"><label>🎮 آیدی اکانت فری فایر (UID) ${onlyInfo?'(اختیاری)':''}</label><input id="uid" placeholder="عدد UID" value="${safe(orderData.uid||'')}"></div>
+    <div class="field"><label>👤 نام داخل بازی</label><input id="gameName" placeholder="نام بازیت" value="${safe(orderData.gameName||'')}"></div>
+    ${onlyInfo?`<div class="notice">🔐 این سبد شامل پکیج «با اطلاعات» است. مرحله بعد جیمیل، رمز و کد ۸ مرحله‌ای را می‌گیرد.</div>`:''}`;
+    c.querySelectorAll('[name=ct]').forEach(r=>r.onchange=()=>{ document.getElementById('ctLabel').textContent=(r.value==='جیمیل'?'آدرس جیمیل':'شماره موبایل'); });
   }
-  items.innerHTML = cart.map(x => {
-    const p = products[x.id]; if(!p) return '';
-    return `<div class="cart-row"><div><b>${safe(p.name)}</b><div class="muted">${money(p.price)} × ${x.qty}</div></div><div class="qty"><button onclick="changeQty(${x.id},-1)">−</button><b>${x.qty}</b><button onclick="changeQty(${x.id},1)">+</button></div></div>`;
-  }).join('');
-  const st = subtotal();
-  bottom.innerHTML = `
-    <div class="summary-line" style="margin-top:10px"><b>${t('sum_total')}</b><b>${money(st)}</b></div>
-    ${discountApplied.percent ? `<div class="summary-line"><span>${t('discount')} (${discountApplied.percent}%)</span><b style="color:var(--green)">− ${money(st - total())}</b></div>` : ''}
-    <div class="summary-line"><b>${t('final_total')}</b><b style="color:var(--gold2)">${money(total())}</b></div>
-    <div class="field" style="margin-top:10px"><label>${t('discount_lbl')}</label>
-      <div style="display:flex;gap:8px">
-        <input id="discountInput" placeholder="${discounts.find(d=>d.active)?.code || 'CODE'}" style="flex:1">
-        <button class="outline" style="padding:9px 14px" onclick="applyDiscount()">${t('apply')}</button>
+  if(key==='payment'){
+    const fmt=STORE.cardNumber.replace(/(.{4})/g,'$1 ').trim();
+    c.innerHTML=`<p class="muted">مبلغ <b style="color:var(--gold2)">${money(total())}</b> رو به کارت زیر واریز کن و تصویر رسید را بارگذاری کن.</p>
+    <div class="metal-card-wrap">
+      <div class="metal-card" id="metalCard">
+        <div class="metal-top">
+          <span class="metal-brand">HEXA GEM • SAMAN BANK</span>
+          <svg class="metal-nfc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 8a7 7 0 0 1 0 8M10 6a11 11 0 0 1 0 12M14 4a15 15 0 0 1 0 16"/></svg>
+        </div>
+        <div class="metal-chip-row"><div class="metal-chip"></div></div>
+        <div class="metal-num">${fmt}</div>
+        <div class="metal-bottom">
+          <div><div class="metal-label">CARD HOLDER</div><div class="metal-val">${STORE.cardHolder}</div></div>
+          <button class="metal-copy" onclick="navigator.clipboard?.writeText('${STORE.cardNumber}');toast('✅ شماره کارت کپی شد')">📋 کپی کارت</button>
+        </div>
       </div>
     </div>
-    <button class="primary" style="width:100%;margin-top:10px" onclick="startCheckout()">${t('checkout_btn')}</button>
-  `;
-}
-function applyDiscount(){
-  const c = (document.getElementById('discountInput').value || '').trim().toUpperCase();
-  const active = discounts.find(d => d.active);
-  if(!active){ toast(currentLang==='fa'?'❌ کد تخفیف فعالی وجود ندارد':'❌ No active code'); return; }
-  if(c === active.code.toUpperCase()){
-    if(active.type === 'percent'){ discountApplied = {code: c, percent: active.value}; }
-    else {
-      const st = subtotal();
-      const percent = st > 0 ? Math.min(100, (active.value / st) * 100) : 0;
-      discountApplied = {code: c, percent, amount: active.value};
+    <div class="field"><label>📸 تصویر رسید پرداخت</label><label class="upload">📎 انتخاب تصویر رسید<input id="receipt" type="file" accept="image/*" style="display:none"></label><div id="fileName" class="muted" style="margin-top:5px">${receiptFile?'✅ '+safe(receiptFile.name):'هنوز فایلی انتخاب نشده'}</div></div>`;
+    c.querySelector('#receipt').onchange=async e=>{
+      receiptFile=e.target.files[0]||null;
+      document.getElementById('fileName').textContent=receiptFile?'✅ '+receiptFile.name:'هنوز فایلی انتخاب نشده';
+      receiptBase64=null; receiptHostedUrl='';
+      if(receiptFile){
+        try{
+          const out=await compressToBase64(receiptFile);
+          receiptBase64=out.base64; receiptMime=out.mime;
+        }catch(err){ receiptBase64=null; }
+      }
+    };
+    const mc=document.getElementById('metalCard');
+    if(mc){
+      mc.addEventListener('mousemove',e=>{
+        const r=mc.getBoundingClientRect();
+        const x=(e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5;
+        mc.style.transform=`rotateY(${x*10}deg) rotateX(${-y*10}deg)`;
+      });
+      mc.addEventListener('mouseleave',()=>{ mc.style.transform='rotateY(0) rotateX(0)'; });
     }
-    toast(`✅ ${active.type === 'percent' ? active.value + '%' : active.value.toLocaleString() + ' T'}`);
-    renderCart();
-  } else {
-    toast(currentLang==='fa'?'❌ کد نامعتبر':'❌ Invalid code');
   }
-}
-
-/* ─── Wishlist ─── */
-function updateWishCount(){
-  const el = document.getElementById('wishCount'); if(!el) return;
-  if(wishlist.length){ el.style.display = 'block'; el.textContent = wishlist.length; }
-  else el.style.display = 'none';
-}
-function toggleWish(i){
-  const idx = wishlist.indexOf(i);
-  if(idx > -1) wishlist.splice(idx, 1); else wishlist.push(i);
-  saveJSON('hexa_wishlist', wishlist);
-  updateWishCount(); renderProducts();
-  if(document.getElementById('wishOverlay').classList.contains('show')) renderWishlist();
-}
-function openWishlist(){
-  renderWishlist();
-  document.getElementById('wishOverlay').classList.add('show');
-  document.body.classList.add('locked');
-}
-function closeWishlist(){
-  document.getElementById('wishOverlay').classList.remove('show');
-  if(!document.getElementById('cartOverlay').classList.contains('show') &&
-     !document.getElementById('checkoutModal').classList.contains('show') &&
-     !document.getElementById('menuOverlay').classList.contains('show')) document.body.classList.remove('locked');
-}
-function renderWishlist(){
-  const el = document.getElementById('wishItems'); if(!el) return;
-  if(!wishlist.length){
-    el.innerHTML = `<div class="empty">${t('empty_wish')}<button class="primary" style="margin-top:8px" onclick="closeWishlist();document.getElementById('products').scrollIntoView({behavior:'smooth'})">${t('view_products')}</button></div>`;
-    return;
+  if(key==='gmail'){
+    c.innerHTML=`<div class="notice notice-warn">🔐 سبد شامل پکیج «با اطلاعات» است. لطفاً آدرس جیمیل، رمز جیمیل و کد ۸ مرحله‌ای را وارد کن.</div>
+    <div class="field"><label>📧 آدرس جیمیل</label><input id="gmailAddr" type="email" placeholder="example@gmail.com" value="${safe(orderData.gmailAddr||'')}" style="direction:ltr"></div>
+    <div class="field"><label>🔑 رمز جیمیل</label><input id="gmailPass" placeholder="رمز جیمیل" value="${safe(orderData.gmailPass||'')}" style="direction:ltr"></div>
+    <div class="field"><label>🔢 کد ۸ مرحله‌ای (کد پشتیبان)</label><input id="gmailCode" placeholder="کد ۸ رقمی/کاراکتری" value="${safe(orderData.gmailCode||'')}" style="direction:ltr" maxlength="20"></div>`;
   }
-  el.innerHTML = wishlist.map(i => {
-    const p = products[i]; if(!p) return '';
-    const v = visual(p, i);
-    return `<div class="wish-row"><div class="wish-thumb ${v.cls}">${v.html}</div><div class="wish-info"><b>${safe(p.name)}</b><small>${money(p.price)}</small></div><div class="wish-actions"><button class="wish-add" onclick="addCart(${i});renderWishlist()">${t('add_to_cart')}</button><button class="wish-remove" onclick="toggleWish(${i})">🗑</button></div></div>`;
-  }).join('');
-}
-
-/* ─── Reviews ─── */
-function getLocalReviews(){ try { return JSON.parse(localStorage.getItem('hexa_reviews_local') || '[]'); } catch { return []; } }
-function saveLocalReview(r){
-  const arr = getLocalReviews();
-  arr.push(r);
-  try { localStorage.setItem('hexa_reviews_local', JSON.stringify(arr.slice(-20))); } catch {}
-}
-function renderReviews(){
-  const list = document.getElementById('reviewsList');
-  const tag  = document.getElementById('avgTag');
-  if(!list) return;
-  const merged = [...(reviews||[]), ...getLocalReviews()];
-  const seen = new Set();
-  const deduped = merged.filter(r => { const k = (r.name||'')+'|'+(r.text||''); if(seen.has(k)) return false; seen.add(k); return true; });
-  const all = deduped.length ? deduped : SEED_REVIEWS;
-  const sorted = [...all].sort((a,b) => (b.time||0) - (a.time||0));
-  const top4 = sorted.slice(0, 4);
-  const avg = (all.reduce((s,r) => s + (+r.rating||5), 0) / all.length).toFixed(1);
-  if(tag) tag.textContent = `⭐ ${avg} از ${all.length} نظر`;
-  list.innerHTML = top4.map(r => renderReviewCard(r)).join('');
-}
-function renderReviewCard(r){
-  const stars = '★'.repeat(r.rating || 5) + '☆'.repeat(5 - (r.rating || 5));
-  const initial = (r.name || '?').charAt(0);
-  const timeAgo = formatTimeAgo(r.time);
-  return `<div class="review-card"><div class="review-head"><div class="avatar">${safe(initial)}</div><div class="review-meta"><b>${safe(r.name)}</b><small>${timeAgo}</small></div><div class="stars">${stars}</div></div><div class="review-text">${safe(r.text)}</div></div>`;
-}
-function formatTimeAgo(ms){
-  if(!ms) return '';
-  const diff = Date.now() - ms;
-  if(diff < 0) return 'همین الان';
-  const mins = Math.floor(diff / 60000);
-  if(mins < 1) return 'همین الان';
-  if(mins < 60) return `${mins} دقیقه پیش`;
-  const hrs = Math.floor(mins / 60);
-  if(hrs < 24) return `${hrs} ساعت پیش`;
-  const days = Math.floor(hrs / 24);
-  if(days < 30) return `${days} روز پیش`;
-  return new Date(ms).toLocaleDateString('fa-IR');
-}
-async function submitReview(){
-  const name = (document.getElementById('rvName').value || '').trim();
-  const text = (document.getElementById('rvText').value || '').trim();
-  if(!name || !text){ toast(t('review_empty_err')); return; }
-  const last = localStorage.getItem('last_review_time');
-  if(last && Date.now() - +last < 60000){ toast(t('review_rate_limit')); return; }
-  const btn = document.getElementById('rvSubmitBtn');
-  btn.disabled = true; btn.textContent = 'در حال ارسال...';
-  saveLocalReview({ name, text, rating: ratingSelected, time: Date.now() });
-  localStorage.setItem('last_review_time', String(Date.now()));
-  renderReviews();
-  document.getElementById('rvName').value = '';
-  document.getElementById('rvText').value = '';
-  toast(t('review_saved'));
-  btn.disabled = false;
-  btn.textContent = t('rev_submit');
-}
-function initStarPicker(){
-  const pick = document.getElementById('starPick');
-  if(!pick) return;
-  const btns = pick.querySelectorAll('button');
-  btns.forEach(b => {
-    b.addEventListener('click', () => {
-      ratingSelected = +b.dataset.v;
-      btns.forEach(x => x.classList.toggle('off', +x.dataset.v > ratingSelected));
-    });
-  });
-  btns.forEach(x => x.classList.toggle('off', +x.dataset.v > ratingSelected));
-}
-
-/* ─── Calculator ─── */
-function updateCalc(){
-  const inp = document.getElementById('calcInput');
-  const out = document.getElementById('calcOut');
-  if(!inp || !out) return;
-  const n = parseInt(inp.value || '0', 10);
-  if(!n || n <= 0){ out.textContent = '—'; return; }
-  const withD = products.filter(p => p.diamonds && p.diamonds > 0 && p.price > 0);
-  let est = 0;
-  if(withD.length){
-    let best = withD[0];
-    let bestDiff = Infinity;
-    withD.forEach(p => {
-      const diff = Math.abs(p.diamonds - n);
-      if(diff < bestDiff){ bestDiff = diff; best = p; }
-    });
-    est = (n / best.diamonds) * best.price;
-    if(n >= 1000) est *= 0.94;
-    if(n >= 3000) est *= 0.90;
-  } else {
-    est = n * 2800;
+  if(key==='send'){
+    const info=needsInfo()?`<div class="summary-line"><span>📧 Gmail</span><b style="direction:ltr">${safe(orderData.gmailAddr||'-')}</b></div><div class="summary-line"><span>🔑 رمز جیمیل</span><b style="direction:ltr">${safe(orderData.gmailPass||'-')}</b></div><div class="summary-line"><span>🔢 کد ۸ مرحله‌ای</span><b style="direction:ltr">${safe(orderData.gmailCode||'-')}</b></div>`:'';
+    c.innerHTML=`<p class="muted">خلاصه سفارش را ببین و ارسال کن.</p>
+    <div class="summary-line"><span>ارتباطی</span><b>${safe(orderData.ct)}: ${safe(orderData.contact)}</b></div>
+    <div class="summary-line"><span>UID</span><b style="direction:ltr">${safe(orderData.uid||'-')}</b></div>
+    <div class="summary-line"><span>نام بازی</span><b>${safe(orderData.gameName||'-')}</b></div>${info}
+    <div class="summary-line"><span>مبلغ کل</span><b style="color:var(--gold2)">${money(total())}</b></div>
+    <div style="margin-top:10px"><button class="primary" id="submitOrderBtn" style="width:100%" onclick="submitOrder()">📤 ارسال نهایی سفارش</button></div>
+    <div class="muted" style="text-align:center;margin:8px 0">یا از طریق پیام‌رسان:</div>
+    <div class="choice"><label style="cursor:pointer;padding:12px;text-align:center;display:block" onclick="sendOrder('telegram')"><b>✈️ تلگرام</b><br><small>@${STORE.telegram}</small></label><label style="cursor:pointer;padding:12px;text-align:center;display:block" onclick="sendOrder('eitaa')"><b>✉️ ایتا</b><br><small>@${STORE.eitaa}</small></label></div>`;
   }
-  out.textContent = money(est);
+  document.getElementById('checkoutModal').scrollTop=0;
 }
-
-/* ─── FAQ ─── */
-const FAQS = [
-  {q:'جم چقدر طول می‌کشه شارژ بشه؟', a:'بعد از تایید پرداخت و رسید، معمولاً بین ۵ تا ۳۰ دقیقه شارژ انجام می‌شه.'},
-  {q:'فرق خرید «با آیدی» و «با اطلاعات» چیه؟', a:'در روش با آیدی فقط اسم و آیدی عددی بازیکن لازمه. در روش با اطلاعات، اطلاعات ورود گوگل و کد پشتیبانی ۸ رقمی اکانت هم نیازه.'},
-  {q:'اگر سفارشم مشکل خورد چیکار کنم؟', a:'از طریق تلگرام، ایتا یا شماره تماس پشتیبانی (بخش پشتیبانی) پیام بده تا سریع بررسی بشه.'},
-  {q:'پرداخت چطوریه؟', a:'مبلغ سفارش رو به شماره کارت فروشنده واریز می‌کنی و عکس رسید رو توی مرحله پرداخت آپلود می‌کنی.'}
-];
-function renderFaq(){
-  const el = document.getElementById('faqList');
-  if(!el) return;
-  el.innerHTML = FAQS.map(f =>
-    `<div class="faq-item" onclick="this.classList.toggle('open')">
-       <div class="faq-q">${safe(f.q)}</div>
-       <div class="faq-a">${safe(f.a)}</div>
-     </div>`
-  ).join('');
-}
-
-/* ═══════════════════════════════════════════════════════════
-   CHECKOUT — 3 steps (FIXED ATTACHMENT)
-   ✔ فایل رسید با کلید attachment و به‌صورت FormData ارسال می‌شود
-   ═══════════════════════════════════════════════════════════ */
-
-const CO_TEXT = {
-  fa: {
-    step1: '۱. مشخصات خریدار',
-    step2: '۲. پرداخت و آپلود رسید',
-    step3: '۳. تأیید نهایی',
-    name: 'نام و نام خانوادگی',
-    contact: 'شماره تماس یا ایمیل',
-    uid: 'UID بازیکن (عدد)',
-    gameName: 'نام داخل بازی',
-    note: 'توضیحات (اختیاری)',
-    card: 'شماره کارت فروشنده',
-    upload: '📤 انتخاب عکس رسید پرداخت',
-    uploadHint: 'عکس رسید را انتخاب کنید (JPG / PNG - حداکثر ۵ مگابایت)',
-    receiptOk: '✅ رسید انتخاب شد',
-    submit: '📨 ثبت و ارسال سفارش',
-    sending: 'در حال ارسال...',
-    success: '✅ سفارش با موفقیت ثبت شد!',
-    error: '❌ خطا در ارسال سفارش',
-    receiptRequired: 'لطفاً عکس رسید پرداخت را آپلود کنید',
-    fieldsRequired: 'لطفاً نام، تماس، UID و نام بازی را کامل وارد کنید',
-    copy: 'کپی',
-    copied: 'کپی شد ✅',
-    summary: 'خلاصه سفارش'
-  },
-  en: {
-    step1: '1. Customer Info',
-    step2: '2. Payment & Receipt',
-    step3: '3. Final Review',
-    name: 'Full Name',
-    contact: 'Phone or Email',
-    uid: 'Player UID (number)',
-    gameName: 'In-Game Name',
-    note: 'Note (optional)',
-    card: 'Seller Card Number',
-    upload: '📤 Upload Payment Receipt',
-    uploadHint: 'Choose receipt image (JPG / PNG - max 5MB)',
-    receiptOk: '✅ Receipt selected',
-    submit: '📨 Submit Order',
-    sending: 'Sending...',
-    success: '✅ Order submitted successfully!',
-    error: '❌ Error submitting order',
-    receiptRequired: 'Please upload the payment receipt',
-    fieldsRequired: 'Please fill name, contact, UID and game name',
-    copy: 'Copy',
-    copied: 'Copied ✅',
-    summary: 'Order Summary'
-  }
-};
-function co(k){ return (CO_TEXT[currentLang] && CO_TEXT[currentLang][k]) || CO_TEXT.fa[k] || k; }
-
-function startCheckout(){
-  if(!cart.length){ toast(currentLang === 'fa' ? 'سبد خرید خالیه' : 'Cart is empty'); return; }
-  closeCart();
-  currentStep = 0;
-  checkoutDone = false;
-  sending = false;
-  orderData = { name:'', contact:'', gameUid:'', gameName:'', note:'' };
-  receiptFile = null;
-  if(receiptObjectUrl){ URL.revokeObjectURL(receiptObjectUrl); receiptObjectUrl = ''; }
-  const nb = document.getElementById('nextBtn');
-  if(nb){ nb.style.display = ''; nb.disabled = false; }
-  renderCheckoutStep();
-  document.getElementById('checkoutModal').classList.add('show');
-  document.body.classList.add('locked');
-}
-
-function closeCheckout(){
-  if(sending) return;
-  document.getElementById('checkoutModal').classList.remove('show');
-  if(!document.getElementById('cartOverlay').classList.contains('show') &&
-     !document.getElementById('menuOverlay').classList.contains('show') &&
-     !document.getElementById('wishOverlay').classList.contains('show')){
-    document.body.classList.remove('locked');
-  }
-}
-
-function renderCheckoutStep(){
-  const stepsWrap = document.getElementById('stepsWrap');
-  const stepLabel = document.getElementById('stepLabel');
-  const content = document.getElementById('checkoutContent');
-  const backBtn = document.getElementById('backBtn');
-  const nextBtn = document.getElementById('nextBtn');
-
-  stepsWrap.innerHTML = [0,1,2].map(i =>
-    `<div class="step-bar ${i <= currentStep ? 'done' : ''}"></div>`
-  ).join('');
-
-  const labels = [co('step1'), co('step2'), co('step3')];
-  stepLabel.textContent = labels[currentStep] || '';
-
-  if(currentStep === 0){
-    content.innerHTML = `
-      <div class="field">
-        <label>${co('name')} *</label>
-        <input id="coName" value="${safe(orderData.name)}" maxlength="80" placeholder="${currentLang==='fa'?'مثلاً علی رضایی':'e.g. John Doe'}">
-      </div>
-      <div class="field">
-        <label>${co('contact')} *</label>
-        <input id="coContact" value="${safe(orderData.contact)}" maxlength="80" placeholder="${currentLang==='fa'?'0912... یا email@example.com':'0912... or email@example.com'}">
-      </div>
-      <div class="field">
-        <label>${co('uid')} *</label>
-        <input id="coUid" value="${safe(orderData.gameUid)}" maxlength="30" inputmode="numeric" placeholder="123456789">
-      </div>
-      <div class="field">
-        <label>${co('gameName')} *</label>
-        <input id="coGameName" value="${safe(orderData.gameName)}" maxlength="60" placeholder="${currentLang==='fa'?'نام بازیکن در فری فایر':'Free Fire nickname'}">
-      </div>
-      <div class="field">
-        <label>${co('note')}</label>
-        <textarea id="coNote" rows="2" maxlength="300">${safe(orderData.note)}</textarea>
-      </div>
-    `;
-  }
-  else if(currentStep === 1){
-    const st = subtotal();
-    const fin = total();
-    content.innerHTML = `
-      <div class="notice">
-        💳 ${co('card')}: <b style="direction:ltr;display:inline-block">${safe(STORE.cardNumber)}</b>
-        <button class="outline" style="padding:4px 10px;font-size:11px;margin-right:8px" onclick="copyCard()">${co('copy')}</button>
-        <br>👤 ${safe(STORE.cardHolder)}
-      </div>
-      <div class="summary-line"><b>${t('sum_total')}</b><b>${money(st)}</b></div>
-      ${discountApplied.percent ? `<div class="summary-line"><span>${t('discount')} (${discountApplied.percent}%)</span><b style="color:var(--green)">− ${money(st - fin)}</b></div>` : ''}
-      <div class="summary-line"><b>${t('final_total')}</b><b style="color:var(--gold2)">${money(fin)}</b></div>
-
-      <label class="upload ${receiptFile ? 'has-file' : ''}" for="receiptInput">
-        ${receiptFile ? co('receiptOk') + ' — ' + safe(receiptFile.name) : co('upload')}
-      </label>
-      <input type="file" id="receiptInput" accept="image/*" style="display:none" onchange="handleReceipt(this)">
-      <div class="muted" style="margin-top:6px">${co('uploadHint')}</div>
-      ${receiptObjectUrl ? `<div class="receipt-preview"><img src="${receiptObjectUrl}" alt="Receipt"></div>` : ''}
-    `;
-  }
-  else {
-    const st = subtotal();
-    const fin = total();
-    content.innerHTML = `
-      <div class="notice notice-ok">${co('summary')}</div>
-      ${cart.map(x => {
-        const p = products[x.id];
-        if(!p) return '';
-        return `<div class="summary-line"><span>${safe(p.name)} × ${x.qty}</span><b>${money(p.price * x.qty)}</b></div>`;
-      }).join('')}
-      <div class="summary-line"><b>${t('sum_total')}</b><b>${money(st)}</b></div>
-      ${discountApplied.percent ? `<div class="summary-line"><span>${t('discount')} (${discountApplied.percent}%)</span><b style="color:var(--green)">− ${money(st - fin)}</b></div>` : ''}
-      <div class="summary-line"><b>${t('final_total')}</b><b style="color:var(--gold2)">${money(fin)}</b></div>
-
-      <div class="notice" style="margin-top:14px">
-        <b>${co('name')}:</b> ${safe(orderData.name)}<br>
-        <b>${co('contact')}:</b> ${safe(orderData.contact)}<br>
-        <b>${co('uid')}:</b> ${safe(orderData.gameUid)}<br>
-        <b>${co('gameName')}:</b> ${safe(orderData.gameName)}<br>
-        ${orderData.note ? `<b>${co('note')}:</b> ${safe(orderData.note)}` : ''}
-      </div>
-      ${receiptObjectUrl ? `<div class="receipt-preview"><img src="${receiptObjectUrl}" alt="Receipt"></div>` : `<div class="notice notice-warn">${co('receiptRequired')}</div>`}
-    `;
-  }
-
-  backBtn.style.display = (currentStep > 0 && !checkoutDone) ? 'inline-block' : 'none';
-  nextBtn.disabled = sending || checkoutDone;
-  nextBtn.textContent = checkoutDone ? co('success') :
-                        sending ? co('sending') :
-                        currentStep === 2 ? co('submit') : t('btn_next');
-}
-
 function nextStep(){
-  if(sending || checkoutDone) return;
-
-  if(currentStep === 0){
-    const name = (document.getElementById('coName').value || '').trim();
-    const contact = (document.getElementById('coContact').value || '').trim();
-    const uid = (document.getElementById('coUid').value || '').trim();
-    const gameName = (document.getElementById('coGameName').value || '').trim();
-    const note = (document.getElementById('coNote').value || '').trim();
-    if(!name || !contact || !uid || !gameName){
-      toast(co('fieldsRequired')); return;
-    }
-    orderData = { name, contact, gameUid: uid, gameName, note };
-    currentStep = 1;
-    renderCheckoutStep();
+  const f=flow(), key=f[currentStep];
+  if(key==='contact'){
+    const ct=document.querySelector('[name=ct]:checked').value, contact=document.getElementById('contact').value.trim(), uid=document.getElementById('uid').value.trim(), gameName=document.getElementById('gameName').value.trim();
+    const onlyInfo=cart.every(x=>products[x.id]?.category==='info');
+    if(!contact||!gameName||(!onlyInfo&&!uid)){ toast('لطفاً فیلدهای ضروری را کامل کن'); return; }
+    orderData={...orderData,ct,contact,uid,gameName}; currentStep++; renderStep(); return;
   }
-  else if(currentStep === 1){
-    if(!receiptFile){
-      toast(co('receiptRequired')); return;
-    }
-    currentStep = 2;
-    renderCheckoutStep();
+  if(key==='payment'){ if(!receiptFile){ toast('لطفاً تصویر رسید را انتخاب کن'); return; } currentStep++; renderStep(); return; }
+  if(key==='gmail'){
+    const gmailAddr=document.getElementById('gmailAddr').value.trim(), gmailPass=document.getElementById('gmailPass').value.trim(), gmailCode=document.getElementById('gmailCode').value.trim();
+    if(!gmailAddr||!gmailPass||!gmailCode){ toast('لطفاً جیمیل، رمز و کد ۸ مرحله‌ای را وارد کن'); return; }
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(gmailAddr)){ toast('فرمت جیمیل صحیح نیست'); return; }
+    orderData={...orderData,gmailAddr,gmailPass,gmailCode}; currentStep++; renderStep(); return;
   }
-  else {
-    submitOrder();
-  }
+  if(key==='send') submitOrder();
 }
 
-function prevStep(){
-  if(sending || checkoutDone) return;
-  if(currentStep > 0){ currentStep--; renderCheckoutStep(); }
+function compressToBase64(file){
+  return new Promise((res,rej)=>{
+    const r=new FileReader();
+    r.onload=()=>{
+      const img=new Image();
+      img.onload=()=>{
+        const maxW=700; let w=img.width,h=img.height;
+        if(w>maxW){ h=Math.round(h*maxW/w); w=maxW; }
+        const cv=document.createElement('canvas'); cv.width=w; cv.height=h;
+        cv.getContext('2d').drawImage(img,0,0,w,h);
+        const dataUrl=cv.toDataURL('image/jpeg',0.62);
+        res({base64:dataUrl.split(',')[1], mime:'image/jpeg'});
+      };
+      img.onerror=rej; img.src=r.result;
+    };
+    r.onerror=rej; r.readAsDataURL(file);
+  });
+}
+function dataURLtoBlob(dataUrl){
+  const [head, b64] = dataUrl.split(',');
+  const mime = head.match(/:(.*?);/)[1];
+  const bin = atob(b64);
+  const arr = new Uint8Array(bin.length);
+  for(let i=0;i<bin.length;i++) arr[i]=bin.charCodeAt(i);
+  return new Blob([arr], {type:mime});
 }
 
-function handleReceipt(input){
-  const file = input.files && input.files[0];
-  if(!file) return;
-
-  if(!file.type.startsWith('image/')){
-    toast(currentLang === 'fa' ? '❌ فقط عکس مجاز است (JPG / PNG)' : '❌ Only images allowed (JPG / PNG)');
-    input.value = ''; return;
+async function uploadReceiptToHost(){
+  if(!receiptBase64) return '';
+  if (IMGBB_API_KEY && IMGBB_API_KEY !== 'YOUR_IMGBB_API_KEY'){
+    try{
+      const fd = new FormData();
+      fd.append('key', IMGBB_API_KEY);
+      fd.append('image', receiptBase64);
+      const res = await fetch('https://api.imgbb.com/1/upload', {method:'POST', body:fd});
+      const data = await res.json();
+      if (data.success && data.data && data.data.url) return data.data.url;
+    }catch(e){}
   }
-  if(file.size > 5 * 1024 * 1024){
-    toast(currentLang === 'fa' ? '❌ حجم عکس بیشتر از ۵ مگابایت است' : '❌ Image larger than 5MB');
-    input.value = ''; return;
-  }
-
-  receiptFile = file;
-  if(receiptObjectUrl) URL.revokeObjectURL(receiptObjectUrl);
-  receiptObjectUrl = URL.createObjectURL(file);
-  renderCheckoutStep();
+  try{
+    const fd = new FormData();
+    const blob = dataURLtoBlob('data:'+receiptMime+';base64,'+receiptBase64);
+    fd.append('reqtype', 'fileupload');
+    fd.append('fileToUpload', new File([blob],'receipt.jpg',{type:receiptMime}));
+    const res = await fetch('https://catbox.moe/user/api.php', {method:'POST', body:fd});
+    const txt = await res.text();
+    if (txt && /^https?:\/\//i.test(txt.trim())) return txt.trim();
+  }catch(e){}
+  return '';
 }
 
-function copyCard(){
-  const num = STORE.cardNumber;
-  if(navigator.clipboard && navigator.clipboard.writeText){
-    navigator.clipboard.writeText(num).then(() => toast(co('copied'))).catch(() => fallbackCopy(num));
-  } else {
-    fallbackCopy(num);
-  }
-}
-function fallbackCopy(text){
-  const ta = document.createElement('textarea');
-  ta.value = text;
-  document.body.appendChild(ta);
-  ta.select();
-  try { document.execCommand('copy'); toast(co('copied')); } catch {}
-  document.body.removeChild(ta);
+function buildMsg(imgUrl){
+  const lines=['🛒 سفارش جدید HEXA GEM','━━━━━━━━━━━━━━━',...cart.map(x=>{const p=products[x.id]; return p?`💎 ${p.name} × ${x.qty} = ${money(p.price*x.qty)}`:'';}).filter(Boolean),'━━━━━━━━━━━━━━━',`💰 مبلغ کل: ${money(total())}`,`📞 ${orderData.ct}: ${orderData.contact}`,`🎮 UID: ${orderData.uid||'ثبت نشده'}`,`👤 نام بازی: ${orderData.gameName||'ثبت نشده'}`];
+  if(needsInfo()) lines.push('🔐 اطلاعات جیمیل:',`📧 ${orderData.gmailAddr||'-'}`,`🔑 ${orderData.gmailPass||'-'}`,`🔢 ${orderData.gmailCode||'-'}`);
+  if (imgUrl) lines.push('', '📸 تصویر رسید پرداخت:', imgUrl);
+  else lines.push('', '⚠️ تصویر رسید آپلود نشد؛ لطفاً از پیام‌رسان بفرست.');
+  return lines.join('\n');
 }
 
 async function submitOrder(){
-  if(sending || checkoutDone) return;
-  if(!receiptFile){ toast(co('receiptRequired')); return; }
+  if(sending) return; sending=true;
+  const btn=document.getElementById('submitOrderBtn');
+  if(btn){ btn.disabled=true; btn.textContent='⏳ در حال آپلود و ارسال...'; }
 
-  sending = true;
-  const nextBtn = document.getElementById('nextBtn');
-  nextBtn.disabled = true;
-  nextBtn.textContent = co('sending');
+  if (receiptBase64 && !receiptHostedUrl){
+    receiptHostedUrl = await uploadReceiptToHost();
+  }
+  const msg = buildMsg(receiptHostedUrl);
 
+  let sent = false;
   try {
     const fd = new FormData();
     fd.append('access_key', WEB3FORMS_KEY);
-    fd.append('subject', `سفارش جدید HEXA GEM — ${orderData.name}`);
-    fd.append('from_name', 'HEXA GEM Checkout');
+    fd.append('subject', 'سفارش جدید HEXA GEM');
+    fd.append('from_name', 'HEXA GEM Store');
+    fd.append('replyto', orderData.contact && orderData.contact.includes('@') ? orderData.contact : ADMIN_EMAIL);
+    fd.append('message', msg);
+    const res = await fetch('https://api.web3forms.com/submit', {method:'POST', body:fd});
+    const data = await res.json();
+    if (data.success) sent = true;
+  } catch(e){}
 
-    fd.append('نام خریدار', orderData.name);
-    fd.append('راه ارتباطی', orderData.contact);
-    fd.append('UID بازی', orderData.gameUid);
-    fd.append('نام داخل بازی', orderData.gameName);
-    fd.append('توضیحات', orderData.note || '—');
+  if (!sent){
+    try {
+      const fd = new FormData();
+      fd.append('_subject', 'سفارش جدید HEXA GEM');
+      fd.append('_captcha', 'false');
+      fd.append('message', msg);
+      const res = await fetch('https://formsubmit.co/ajax/' + ADMIN_EMAIL, {
+        method:'POST', headers:{'Accept':'application/json'}, body: fd
+      });
+      const data = await res.json();
+      if (data.success === true || data.success === 'true') sent = true;
+    } catch(e){}
+  }
 
-    const itemsText = cart.map(x => {
-      const p = products[x.id];
-      return p ? `${p.name} × ${x.qty} = ${money(p.price * x.qty)}` : '';
-    }).filter(Boolean).join('\n');
-    fd.append('اقلام سفارش', itemsText);
+  if (sent){
+    toast(receiptHostedUrl ? '✅ سفارش و لینک رسید به جیمیل ارسال شد!' : '✅ سفارش به جیمیل ارسال شد (عکس در پیام‌رسان بفرست).');
+    cart=[]; saveCart(); renderCart(); closeCheckout();
+  } else {
+    toast('❌ خطا در ارسال — لطفاً از تلگرام/ایتا بفرست');
+    copyText(msg);
+  }
+  sending=false;
+  if(btn){ btn.disabled=false; btn.textContent='📤 ارسال نهایی سفارش'; }
+}
 
-    const st = subtotal();
-    const fin = total();
-    fd.append('جمع کل', money(st));
-    fd.append('تخفیف', discountApplied.percent ? `${discountApplied.percent}% (${discountApplied.code})` : 'بدون تخفیف');
-    fd.append('مبلغ نهایی', money(fin));
+function copyText(txt){ if(navigator.clipboard) navigator.clipboard.writeText(txt).catch(()=>{}); }
+function sendOrder(platform){
+  const msg=buildMsg(receiptHostedUrl); copyText(msg);
+  const id=platform==='eitaa'?STORE.eitaa:STORE.telegram;
+  window.open(platform==='eitaa'?`https://eitaa.com/${id}`:`https://t.me/${id}`,'_blank');
+  toast('✅ متن سفارش کپی شد! توی چت پیست کن.');
+  closeCheckout();
+}
 
-    // ✅ فایل واقعی با کلید attachment
-    fd.append('attachment', receiptFile, receiptFile.name);
+function updateCalc(){
+  const v=+document.getElementById('calcInput').value||0, out=document.getElementById('calcOut');
+  if(v<=0){ out.textContent='—'; return; }
+  const dp=products.filter(p=>p.diamonds>0); if(!dp.length) return;
+  let best=dp[0],diff=Math.abs(best.diamonds-v);
+  for(const p of dp){ const d=Math.abs(p.diamonds-v); if(d<diff){best=p; diff=d;} }
+  out.textContent=new Intl.NumberFormat('fa-IR').format(Math.round((best.price*v/best.diamonds)/1000)*1000);
+}
 
-    const res = await fetch('https://api.web3forms.com/submit', {
-      method: 'POST',
-      body: fd
-    });
+(function(){ const w=document.getElementById('starPick'); w.querySelectorAll('button').forEach(b=>{ b.onclick=()=>{ ratingSelected=+b.dataset.v; w.querySelectorAll('button').forEach(x=>x.classList.toggle('off',+x.dataset.v>ratingSelected)); }; }); w.querySelectorAll('button').forEach(x=>x.classList.toggle('off',+x.dataset.v>ratingSelected)); })();
 
-    const json = await res.json().catch(() => ({}));
+const DEFAULT_REVIEWS = [
+  {name:'علی محمدی', rating:5, text:'سریع‌ترین خرید جم! پرداخت آسان و تحویل فوری. ممنون از تیم HEXA GEM 🌟'},
+  {name:'سارا احمدی', rating:5, text:'خیلی حرفه‌ای و مطمئن. واقعاً ارزشش رو داشت. حتماً دوباره خرید می‌کنم 💎'},
+  {name:'رضا کریمی', rating:5, text:'پکیج با اطلاعات سریع شارژ شد و پشتیبانی عالی بود ✨'},
+  {name:'مریم رضایی', rating:5, text:'قیمت منصفانه و تحویل سریع. از خریدم کاملاً راضی‌ام ❤️'}
+];
 
-    if(res.ok && json.success){
-      checkoutDone = true;
-      sending = false;
-      toast(co('success'));
-
-      cart = [];
-      saveCart();
-      discountApplied = { code:'', percent:0 };
-
-      const content = document.getElementById('checkoutContent');
-      content.innerHTML = `
-        <div class="notice notice-ok" style="text-align:center;padding:24px">
-          <div style="font-size:40px">✅</div>
-          <b style="font-size:16px">${co('success')}</b>
-          <p class="muted" style="margin-top:8px">
-            ${currentLang === 'fa'
-              ? 'سفارش شما ثبت شد. پشتیبانی در سریع‌ترین زمان با شما تماس می‌گیرد.'
-              : 'Your order has been registered. Support will contact you shortly.'}
-          </p>
-        </div>
-      `;
-      document.getElementById('backBtn').style.display = 'none';
-      nextBtn.style.display = 'none';
-
-      setTimeout(() => {
-        closeCheckout();
-        nextBtn.style.display = '';
-        nextBtn.disabled = false;
-      }, 4000);
-    } else {
-      throw new Error(json.message || (currentLang === 'fa' ? 'خطا در ارسال' : 'Submission failed'));
+function getLocalReviews(){ try { return JSON.parse(localStorage.getItem('hexa_reviews_local') || '[]'); } catch(e){ return []; } }
+function saveLocalReview(r){ const list=getLocalReviews(); list.unshift(r); localStorage.setItem('hexa_reviews_local', JSON.stringify(list.slice(0,30))); }
+function renderReviewList(rv){
+  const list=document.getElementById('reviewsList'), avg=document.getElementById('avgTag');
+  if(!rv.length){ list.innerHTML='<div class="box muted">هنوز نظری ثبت نشده. اولین نفر باش!</div>'; avg.textContent='⭐ —'; return; }
+  const avgVal=(rv.reduce((s,r)=>s+(Number(r.rating)||5),0)/rv.length).toFixed(1);
+  avg.textContent='⭐ '+avgVal+' / 5';
+  list.innerHTML=rv.slice(0,4).map(r=>`<div class="review-card"><div class="review-head"><div class="avatar">${safe((r.name||'?')[0])}</div><div><b>${safe(r.name)}</b><div class="stars">${'⭐'.repeat(Math.max(1,Math.min(5,Number(r.rating)||5)))}</div></div></div><p class="muted" style="margin:0">${safe(r.text)}</p><span class="verified">✓ خریدار تایید شده</span></div>`).join('');
+}
+async function loadReviews(){
+  let remote=[];
+  try{
+    const res=await fetch(`https://opensheet.elk.sh/${SHEET_ID}/Reviews`,{cache:'no-store'});
+    const rows=await res.json();
+    if(Array.isArray(rows)&&rows.length){
+      remote=rows.map(r=>({name:String(r.name||r['نام']||'').trim(),rating:Number(r.rating||r['امتیاز']||5)||5,text:String(r.text||r['متن']||'').trim(),date:r.date?new Date(r.date).getTime():0})).filter(r=>r.name&&r.text);
     }
-  } catch (err) {
-    sending = false;
-    nextBtn.disabled = false;
-    nextBtn.textContent = co('submit');
-    toast(`${co('error')}: ${err.message || ''}`);
-    console.error('Web3Forms error:', err);
+  }catch(e){}
+  const local=getLocalReviews();
+  const combined=[...local,...remote].sort((a,b)=>(b.date||0)-(a.date||0));
+  renderReviewList(combined.length?combined:DEFAULT_REVIEWS);
+}
+async function submitReview(){
+  const name=document.getElementById('rvName').value.trim(), text=document.getElementById('rvText').value.trim();
+  if(!name||!text){ toast('نام و متن نظر را وارد کن'); return; }
+  const r={name,rating:ratingSelected,text,date:Date.now()};
+  saveLocalReview(r); loadReviews();
+  try{
+    const fd=new FormData();
+    fd.append('access_key', WEB3FORMS_KEY);
+    fd.append('subject','نظر جدید HEXA GEM');
+    fd.append('from_name', name);
+    fd.append('message', `⭐ امتیاز: ${ratingSelected}/5\n👤 نام: ${name}\n💬 متن نظر:\n${text}`);
+    await fetch('https://api.web3forms.com/submit',{method:'POST',body:fd});
+  }catch(e){}
+  toast('✅ نظر شما ثبت شد!');
+  document.getElementById('rvName').value=''; document.getElementById('rvText').value='';
+}
+
+const FAQS=[
+  ['💰 قیمت‌ها چطور محاسبه می‌شن؟','قیمت بسته‌ها از گوگل شیت فروشگاه خوانده می‌شود و در صفحه محصولات قابل مشاهده است.'],
+  ['⏱️ تحویل جم چقدر طول می‌کشه؟','بعد از تأیید رسید، شارژ جم معمولاً بین ۵ تا ۳۰ دقیقه انجام می‌شود.'],
+  ['🔐 پکیج «با اطلاعات» چطور کار می‌کند؟','در مرحله پرداخت، آدرس جیمیل، رمز و کد ۸ مرحله‌ای وارد می‌شود تا مدیر وارد اکانت شود.'],
+  ['🎟️ کد تخفیف دارید؟','بله! کد HEIXA10 برای ۱۰٪ تخفیف روی کل سفارش قابل استفاده است.'],
+  ['🔄 اگه جم تحویل نگیرم چی؟','پشتیبانی ۲۴ ساعته موضوع را بررسی و در صورت تأیید مبلغ را بازمی‌گرداند.']
+];
+document.getElementById('faqList').innerHTML=FAQS.map(([q,a])=>`<div class="faq-item"><div class="faq-q" onclick="this.parentElement.classList.toggle('open')">${q}</div><div class="faq-a">${a}</div></div>`).join('');
+
+setTimeout(()=>{ document.querySelectorAll('[data-count]').forEach(el=>{ const target=+el.dataset.count; let cur=0; const step=Math.max(1,Math.ceil(target/45)); const t=setInterval(()=>{ cur+=step; if(cur>=target){cur=target; clearInterval(t);} el.textContent=new Intl.NumberFormat('fa-IR').format(cur); },30); }); },400);
+
+(function(){
+  const names=['یک کاربر','کاربر ناشناس','بدون نام','یک گیمر','Aryan','ShadowX','ProKiller','M.R','Ali_FF','Sina','Reza_Pro','FF_Lover','King_FF','ع.م','م.ر','سینا','رضا','امیر','نگار','پویا','مهدی','الناز','آرش','پارسا','مهسا'];
+  const templates=[
+    n=>`<b>${n}</b> ۱۰۰ جم خرید کرد <span style="color:var(--green)">✓</span>`,
+    n=>`<b>${n}</b> ۲۱۰ جم خرید <span style="color:var(--green)">✓</span>`,
+    n=>`<b>${n}</b> ۳۱۰ جم خرید کرد <span style="color:var(--green)">✓</span>`,
+    n=>`<b>${n}</b> ۵۳۰ جم شارژ کرد <span style="color:var(--green)">✓</span>`,
+    n=>`<b>${n}</b> ۱۰۶۰ جم خرید <span style="color:var(--green)">✓</span>`,
+    n=>`<b>${n}</b> پکیج ماهانه گرفت <span style="color:var(--green)">✓</span>`,
+    n=>`<b>${n}</b> لول آپ پس ۶ خرید <span style="color:var(--green)">✓</span>`,
+    n=>`<b>${n}</b> Off 1$ خرید <span style="color:var(--green)">✓</span>`,
+    n=>`<b>${n}</b> Booya Pass گرفت <span style="color:var(--green)">✓</span>`,
+    n=>`<b>${n}</b> ۲۱۸۰ جم خرید کرد <span style="color:var(--green)">✓</span>`
+  ];
+  const box=document.getElementById('liveTicker');
+  function next(){
+    const n=names[Math.floor(Math.random()*names.length)];
+    const tpl=templates[Math.floor(Math.random()*templates.length)];
+    const pill=document.createElement('div');
+    pill.className='live-pill';
+    const initial = /[\u0600-\u06FF]/.test(n[0]) ? n[0] : n[0].toUpperCase();
+    pill.innerHTML=`<span class="live-ava">${initial}</span><div>${tpl(n)}</div><span class="live-dot"></span>`;
+    box.innerHTML=''; box.appendChild(pill);
+    setTimeout(()=>{ pill.classList.add('out'); },3600);
+    setTimeout(()=>{ if(pill.parentNode) pill.remove(); },4050);
   }
-}
-
-/* ─── Menu / Theme / Language ─── */
-function openMenu(){
-  document.getElementById('menuOverlay').classList.add('show');
-  document.body.classList.add('locked');
-}
-function closeMenu(){
-  document.getElementById('menuOverlay').classList.remove('show');
-  if(!document.getElementById('cartOverlay').classList.contains('show') &&
-     !document.getElementById('checkoutModal').classList.contains('show') &&
-     !document.getElementById('wishOverlay').classList.contains('show')) document.body.classList.remove('locked');
-}
-function menuGo(sel){
-  closeMenu();
-  document.querySelector(sel)?.scrollIntoView({behavior:'smooth'});
-}
-function menuFilter(f){
-  closeMenu();
-  setFilter(f);
-  document.getElementById('products')?.scrollIntoView({behavior:'smooth'});
-}
-
-function toggleTheme(){
-  const cur = document.documentElement.dataset.theme === 'light' ? 'light' : 'dark';
-  const next = cur === 'dark' ? 'light' : 'dark';
-  document.documentElement.dataset.theme = next;
-  localStorage.setItem('hexa_theme', next);
-  const btn = document.getElementById('themeBtn');
-  if(btn) btn.textContent = next === 'dark' ? '🌙' : '☀️';
-}
-
-function toggleLanguage(){
-  currentLang = currentLang === 'fa' ? 'en' : 'fa';
-  localStorage.setItem('hexa_lang', currentLang);
-  document.documentElement.lang = currentLang;
-  document.documentElement.dir = currentLang === 'fa' ? 'rtl' : 'ltr';
-  const lb = document.querySelector('.lang-btn');
-  if(lb) lb.textContent = currentLang === 'fa' ? 'EN' : 'فا';
-  applyI18n();
-  renderFilters();
-  renderProducts();
-  renderFaq();
-  renderReviews();
-  renderCart();
-  renderWishlist();
-  updateCalc();
-  if(document.getElementById('checkoutModal').classList.contains('show')) renderCheckoutStep();
-}
-
-/* ─── Admin Panel ─── */
-function openAdmin(){
-  const pass = prompt('رمز مدیریت:');
-  if(pass !== ADMIN_PASS){ if(pass !== null) toast('❌ رمز اشتباه'); return; }
-  showAdminPanel();
-}
-function showAdminPanel(){
-  let ov = document.getElementById('adminOverlay');
-  if(!ov){
-    ov = document.createElement('div');
-    ov.className = 'overlay';
-    ov.id = 'adminOverlay';
-    ov.innerHTML = `<aside class="drawer"><div class="drawer-head"><h2>⚙️ پنل مدیریت</h2><button class="close" onclick="closeAdmin()">×</button></div><div id="adminContent"></div></aside>`;
-    ov.addEventListener('click', e => { if(e.target === ov) closeAdmin(); });
-    document.body.appendChild(ov);
-  }
-  renderAdmin();
-  ov.classList.add('show');
-  document.body.classList.add('locked');
-}
-function closeAdmin(){
-  document.getElementById('adminOverlay')?.classList.remove('show');
-  if(!document.getElementById('cartOverlay').classList.contains('show') &&
-     !document.getElementById('checkoutModal').classList.contains('show') &&
-     !document.getElementById('wishOverlay').classList.contains('show') &&
-     !document.getElementById('menuOverlay').classList.contains('show')) document.body.classList.remove('locked');
-}
-function renderAdmin(){
-  const el = document.getElementById('adminContent');
-  if(!el) return;
-  const activeD = discounts.find(d => d.active);
-  el.innerHTML = `
-    <div class="notice">ویرایش قیمت‌ها</div>
-    <div style="max-height:50vh;overflow-y:auto;border:1px solid var(--line);border-radius:12px;padding:8px">
-      ${products.map((p,i) => `
-        <div class="cart-row">
-          <div style="flex:1"><b style="font-size:12px">${safe(p.name)}</b></div>
-          <input type="number" data-pi="${i}" value="${p.price}" style="width:120px;padding:6px;border:1px solid var(--line);background:var(--input);color:var(--text);border-radius:8px;direction:ltr">
-        </div>
-      `).join('')}
-    </div>
-    <button class="primary" style="width:100%;margin-top:10px" onclick="saveAdminPrices()">💾 ذخیره قیمت‌ها</button>
-    <button class="outline" style="width:100%;margin-top:8px" onclick="resetAdminPrices()">↩️ بازگردانی پیش‌فرض</button>
-
-    <div class="notice" style="margin-top:16px">کد تخفیف فعال</div>
-    <div class="field"><label>کد</label><input id="admDiscCode" value="${activeD ? safe(activeD.code) : ''}" placeholder="HEIXA10"></div>
-    <div class="field"><label>درصد تخفیف</label><input id="admDiscVal" type="number" min="0" max="100" value="${activeD ? activeD.value : 0}"></div>
-    <button class="primary" style="width:100%" onclick="saveAdminDiscount()">💾 ذخیره تخفیف</button>
-  `;
-}
-function saveAdminPrices(){
-  document.querySelectorAll('[data-pi]').forEach(inp => {
-    const i = +inp.dataset.pi;
-    if(products[i]) products[i].price = Math.max(0, +inp.value || 0);
-  });
-  saveJSON('hexa_products_admin', products);
-  renderProducts();
-  toast('✅ قیمت‌ها ذخیره شد');
-}
-function resetAdminPrices(){
-  products = [...SEED_PRODUCTS];
-  localStorage.removeItem('hexa_products_admin');
-  renderAdmin();
-  renderProducts();
-  toast('↩️ بازگردانی شد');
-}
-function saveAdminDiscount(){
-  const code = (document.getElementById('admDiscCode').value || '').trim().toUpperCase();
-  const val = Math.max(0, Math.min(100, +document.getElementById('admDiscVal').value || 0));
-  discounts = code ? [{code, type:'percent', value:val, active:true}] : [];
-  saveJSON('hexa_discounts_admin', discounts);
-  toast('✅ کد تخفیف ذخیره شد');
-}
-
-/* ─── Live Ticker ─── */
-(function initTicker(){
-  const wrap = document.getElementById('liveTicker');
-  if(!wrap) return;
-  const names = ['علی','محمد','سارا','حسین','امیر','نگار','رضا','مریم','پویا','فاطمه'];
-  const actions = ['یه بسته جم خرید!','سفارشش ثبت شد ✅','جمش شارژ شد ⚡','از HEXA GEM خرید کرد 💎'];
-  function showPill(){
-    const n = names[Math.floor(Math.random()*names.length)];
-    const a = actions[Math.floor(Math.random()*actions.length)];
-    const pill = document.createElement('div');
-    pill.className = 'live-pill';
-    pill.innerHTML = `<div class="live-ava">${n.charAt(0)}</div><div><b>${n}</b> ${a}</div>`;
-    wrap.innerHTML = '';
-    wrap.appendChild(pill);
-    setTimeout(() => {
-      pill.classList.add('out');
-      setTimeout(() => { if(pill.parentNode) pill.parentNode.removeChild(pill); }, 400);
-    }, 5500);
-  }
-  setTimeout(() => {
-    showPill();
-    setInterval(showPill, 14000);
-  }, 3000);
+  setTimeout(next,1200);
+  setInterval(next,8000);
 })();
 
-/* ─── Init ─── */
-(function init(){
-  applyI18n();
-  renderFilters();
-  renderProducts();
-  renderSlides();
-  renderFaq();
-  renderReviews();
-  updateCartCount();
-  updateWishCount();
-  initStarPicker();
-  observeReveals();
-  const statsEl = document.getElementById('stats');
-  if(statsEl) statsObs.observe(statsEl);
+function toggleTheme(){ const cur=document.documentElement.dataset.theme||'dark'; const nxt=cur==='dark'?'light':'dark'; document.documentElement.dataset.theme=nxt; localStorage.setItem('hexa_theme',nxt); document.getElementById('themeBtn').textContent=nxt==='dark'?'🌙':'☀️'; }
+document.getElementById('themeBtn').textContent=document.documentElement.dataset.theme==='dark'?'🌙':'☀️';
 
-  const lb = document.querySelector('.lang-btn');
-  if(lb) lb.textContent = currentLang === 'fa' ? 'EN' : 'فا';
-  const tb = document.getElementById('themeBtn');
-  if(tb) tb.textContent = document.documentElement.dataset.theme === 'light' ? '☀️' : '🌙';
-
-  const status = document.getElementById('sheetStatus');
-  if(status) status.textContent = t('prices_ok');
-})();
+renderProducts();
+saveCart();
+updateWishCount();
+loadFromSheet();
+loadReviews();
 </script>
 </body>
 </html>
