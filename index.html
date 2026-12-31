@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>HEXA GEM | فروشگاه جم فری فایر</title>
 
+<!-- Open Graph / Telegram & Social Preview -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="HEXA GEM">
 <meta property="og:title" content="HEXA GEM | فروشگاه جم فری فایر">
@@ -15,6 +16,7 @@
 <meta name="twitter:title" content="HEXA GEM | فروشگاه جم فری فایر">
 <meta name="twitter:description" content="خرید سریع، امن و حرفه‌ای جم فری فایر">
 <meta name="twitter:image" content="https://hexa-gem.github.io/og-cover.jpg">
+
 <link rel="icon" type="image/png" href="https://hexa-gem.github.io/favicon.png">
 <link rel="apple-touch-icon" href="https://hexa-gem.github.io/favicon.png">
 
@@ -503,6 +505,8 @@ footer{border-top:1px solid var(--line);background:var(--bg2);padding:24px 0 90p
 const WEB3FORMS_KEY = '6d8a439c-e64d-4e9f-aa84-2b1459b65214';
 const ADMIN_EMAIL = 'alishadowm@gmail.com';
 const SHEET_ID = '1bVtCMBFe2kgZvnLisxit7jlt4REnIc0q4-fTqzo2QbY';
+
+/* اختیاری: اگر API Key از imgbb داری اینجا بگذار؛ در غیر این صورت از catbox.moe استفاده می‌شود */
 const IMGBB_API_KEY = 'YOUR_IMGBB_API_KEY';
 
 const STORE = {
@@ -783,7 +787,7 @@ function compressToBase64(file){
         const cv=document.createElement('canvas'); cv.width=w; cv.height=h;
         cv.getContext('2d').drawImage(img,0,0,w,h);
         const dataUrl=cv.toDataURL('image/jpeg',0.62);
-        res({base64:dataUrl.split(',')[1], mime:'image/jpeg'});
+        res({base64:dataUrl.split(',')[1], mime:'image/jpeg', blob:dataURLtoBlob(dataUrl)});
       };
       img.onerror=rej; img.src=r.result;
     };
@@ -799,8 +803,10 @@ function dataURLtoBlob(dataUrl){
   return new Blob([arr], {type:mime});
 }
 
+/* آپلود عکس در فضای ابری و گرفتن لینک مستقیم */
 async function uploadReceiptToHost(){
   if(!receiptBase64) return '';
+  /* ۱. ImgBB (اگر کلید داری) */
   if (IMGBB_API_KEY && IMGBB_API_KEY !== 'YOUR_IMGBB_API_KEY'){
     try{
       const fd = new FormData();
@@ -808,9 +814,12 @@ async function uploadReceiptToHost(){
       fd.append('image', receiptBase64);
       const res = await fetch('https://api.imgbb.com/1/upload', {method:'POST', body:fd});
       const data = await res.json();
-      if (data.success && data.data && data.data.url) return data.data.url;
+      if (data.success && data.data && data.data.url){
+        return data.data.url;
+      }
     }catch(e){}
   }
+  /* ۲. Catbox.moe (بدون نیاز به کلید) */
   try{
     const fd = new FormData();
     const blob = dataURLtoBlob('data:'+receiptMime+';base64,'+receiptBase64);
@@ -826,8 +835,11 @@ async function uploadReceiptToHost(){
 function buildMsg(imgUrl){
   const lines=['🛒 سفارش جدید HEXA GEM','━━━━━━━━━━━━━━━',...cart.map(x=>{const p=products[x.id]; return p?`💎 ${p.name} × ${x.qty} = ${money(p.price*x.qty)}`:'';}).filter(Boolean),'━━━━━━━━━━━━━━━',`💰 مبلغ کل: ${money(total())}`,`📞 ${orderData.ct}: ${orderData.contact}`,`🎮 UID: ${orderData.uid||'ثبت نشده'}`,`👤 نام بازی: ${orderData.gameName||'ثبت نشده'}`];
   if(needsInfo()) lines.push('🔐 اطلاعات جیمیل:',`📧 ${orderData.gmailAddr||'-'}`,`🔑 ${orderData.gmailPass||'-'}`,`🔢 ${orderData.gmailCode||'-'}`);
-  if (imgUrl) lines.push('', '📸 تصویر رسید پرداخت:', imgUrl);
-  else lines.push('', '⚠️ تصویر رسید آپلود نشد؛ لطفاً از پیام‌رسان بفرست.');
+  if (imgUrl) {
+    lines.push('', '📸 تصویر رسید پرداخت:', imgUrl);
+  } else {
+    lines.push('', '⚠️ تصویر رسید آپلود نشد؛ لطفاً از پیام‌رسان بفرست.');
+  }
   return lines.join('\n');
 }
 
@@ -836,11 +848,14 @@ async function submitOrder(){
   const btn=document.getElementById('submitOrderBtn');
   if(btn){ btn.disabled=true; btn.textContent='⏳ در حال آپلود و ارسال...'; }
 
+  /* ۱. آپلود عکس و گرفتن لینک */
   if (receiptBase64 && !receiptHostedUrl){
     receiptHostedUrl = await uploadReceiptToHost();
   }
+
   const msg = buildMsg(receiptHostedUrl);
 
+  /* ۲. ارسال به ایمیل با Web3Forms */
   let sent = false;
   try {
     const fd = new FormData();
@@ -854,6 +869,7 @@ async function submitOrder(){
     if (data.success) sent = true;
   } catch(e){}
 
+  /* ۳. پشتیبان با FormSubmit */
   if (!sent){
     try {
       const fd = new FormData();
