@@ -13,7 +13,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/jpeg" href="og-cover.jpg">
 <link rel="apple-touch-icon" href="og-cover.jpg">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https: blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'self' 'unsafe-inline'; connect-src 'self' https://api.web3forms.com https://fonts.googleapis.com https://fonts.gstatic.com https://catbox.moe https://tmpfiles.org https://0x0.st;">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https: blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'self' 'unsafe-inline'; connect-src 'self' https://api.web3forms.com;">
 
 <script>
 document.documentElement.dataset.theme = localStorage.getItem('hexa_theme') || 'dark';
@@ -323,8 +323,10 @@ html[dir="ltr"] .back-top{right:auto;left:18px}
 .wish-actions button{padding:7px 10px;border-radius:8px;border:0;font-size:11px;font-weight:800;cursor:pointer;transition:.2s}
 .wish-add{background:linear-gradient(135deg,var(--red),var(--purple));color:#fff}
 .wish-remove{background:var(--panel);border:1px solid var(--line)!important;color:var(--muted)}
-.admin-box{padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--panel2);margin:10px 0;font-size:12px}
+.admin-box{padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--panel2);margin:10px 0;font-size:12px;overflow-x:auto}
 .admin-box h3{margin:0 0 8px;font-size:14px;color:var(--red2)}
+.admin-box input,.admin-box select{padding:7px;border:1px solid var(--line);background:var(--input);color:var(--text);border-radius:7px;font-size:11px;min-width:0;width:100%}
+.admin-box button.outline{padding:7px 9px;font-size:11px;white-space:nowrap}
 @media(max-width:900px){.reviews-layout{grid-template-columns:1fr}.howto,.stats-grid{grid-template-columns:1fr 1fr}.navlinks{display:none}}
 @media(max-width:760px){.nav{height:62px}.hero-box{grid-template-columns:1fr;padding:22px 5%;text-align:center}.logo-showcase{order:-1;margin-bottom:10px}.grid4,.calc{grid-template-columns:1fr 1fr}.products{grid-template-columns:1fr 1fr;gap:10px}.section-head h2{font-size:21px}.metal-num{font-size:16px;letter-spacing:1.5px}.sup-fab{bottom:14px;left:14px}.back-top{bottom:14px;right:14px;width:40px;height:40px}.live-ticker{bottom:68px;right:12px}.slider-arrow{width:36px;height:36px;font-size:22px}.checkout{padding:18px 4%}}
 @media(max-width:420px){.products{grid-template-columns:1fr 1fr;gap:8px}.product{padding:11px}.prod-visual{height:110px}.product h3{font-size:13px}.price{font-size:14.5px}.hero h1{font-size:27px}.choice{grid-template-columns:1fr}}
@@ -574,11 +576,16 @@ html[dir="ltr"] .back-top{right:auto;left:18px}
 
 <script>
 /* ═══════════════════════════════════════════════════════════
-   HEXA GEM — Complete Script v9 (Web3Forms attachment for receipts)
+   HEXA GEM — Complete Script v10
+   - Receipt sent as email attachment (no VPN-locked host)
+   - slide1.jpg as first slide
+   - Local admin panel (username/password, localStorage)
    ═══════════════════════════════════════════════════════════ */
 
 const WEB3FORMS_KEY = '6d8a439c-e64d-4e9f-aa84-2b1459b65214';
 const ADMIN_EMAIL = 'alishadowm@gmail.com';
+const ADMIN_USER = 'admin';
+const ADMIN_PASS = 'hexa1234';
 const STORE = {
   cardNumber:'6219861959430975', cardHolder:'فخری',
   telegram:'owner_hx_gem', eitaa:'admin_hx_gem',
@@ -620,7 +627,7 @@ const SEED_PRODUCTS = [
   {name:'Booya Pass (بویا پس) 🎫',diamonds:0,price:295000,category:'info',badge:'اقتصادی',image:''}
 ];
 const SEED_SLIDES = [
-  {image:'og-cover.jpg', link:'filter:economy'},
+  {image:'slide1.jpg', link:'filter:economy'},
   {image:'slide2.jpg', link:'section:faq'},
   {image:'slide3.jpg', link:'section:howto'},
   {image:'slide4.jpg', link:'filter:info'}
@@ -659,6 +666,8 @@ let sending = false;
 let sliderIndex = 0;
 let sliderTimer = null;
 let sliderSwiped = false;
+let adminLogged = false;
+let adminDraft = null;
 
 function loadJSON(k, d){ try { return JSON.parse(localStorage.getItem(k) || JSON.stringify(d)); } catch { return d; } }
 function saveJSON(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch {} }
@@ -751,6 +760,12 @@ const money = n => {
 };
 const safe = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function toast(m){ const el=document.getElementById('toast'); el.textContent=m; el.classList.add('show'); clearTimeout(window._tt); window._tt=setTimeout(()=>el.classList.remove('show'),3500); }
+
+function unlockIfNone(){
+  const ids = ['cartOverlay','menuOverlay','wishOverlay','checkoutModal','adminModal'];
+  const any = ids.some(id => document.getElementById(id)?.classList.contains('show'));
+  if(!any) document.body.classList.remove('locked');
+}
 
 /* ─── FX ─── */
 (function initFX(){
@@ -960,12 +975,7 @@ function changeQty(id, d){
 function subtotal(){ return cart.reduce((s,x) => s + (products[x.id] ? products[x.id].price * x.qty : 0), 0); }
 function total(){ const st = subtotal(); return discountApplied.percent ? st * (1 - discountApplied.percent/100) : st; }
 function openCart(){ renderCart(); document.getElementById('cartOverlay').classList.add('show'); document.body.classList.add('locked'); }
-function closeCart(){
-  document.getElementById('cartOverlay').classList.remove('show');
-  if(!document.getElementById('checkoutModal').classList.contains('show') &&
-     !document.getElementById('menuOverlay').classList.contains('show') &&
-     !document.getElementById('wishOverlay').classList.contains('show')) document.body.classList.remove('locked');
-}
+function closeCart(){ document.getElementById('cartOverlay').classList.remove('show'); unlockIfNone(); }
 function renderCart(){
   const items = document.getElementById('cartItems');
   const bottom = document.getElementById('cartBottom');
@@ -1028,12 +1038,7 @@ function openWishlist(){
   document.getElementById('wishOverlay').classList.add('show');
   document.body.classList.add('locked');
 }
-function closeWishlist(){
-  document.getElementById('wishOverlay').classList.remove('show');
-  if(!document.getElementById('cartOverlay').classList.contains('show') &&
-     !document.getElementById('checkoutModal').classList.contains('show') &&
-     !document.getElementById('menuOverlay').classList.contains('show')) document.body.classList.remove('locked');
-}
+function closeWishlist(){ document.getElementById('wishOverlay').classList.remove('show'); unlockIfNone(); }
 function renderWishlist(){
   const el = document.getElementById('wishItems'); if(!el) return;
   if(!wishlist.length){
@@ -1247,12 +1252,7 @@ function startCheckout(){
   document.getElementById('checkoutModal').classList.add('show');
   document.body.classList.add('locked');
 }
-function closeCheckout(){
-  document.getElementById('checkoutModal').classList.remove('show');
-  if(!document.getElementById('cartOverlay').classList.contains('show') &&
-     !document.getElementById('menuOverlay').classList.contains('show') &&
-     !document.getElementById('wishOverlay').classList.contains('show')) document.body.classList.remove('locked');
-}
+function closeCheckout(){ document.getElementById('checkoutModal').classList.remove('show'); unlockIfNone(); }
 
 function renderCheckoutStep(){
   const stepsWrap = document.getElementById('stepsWrap');
@@ -1295,7 +1295,7 @@ function renderCheckoutStep(){
         </label>
         <div class="receipt-preview" id="receiptPreview" style="display:none"><img id="receiptImg" alt="receipt"></div>
       </div>
-      <div class="muted">${currentLang==='fa'?'پس از واریز، عکس رسید را بارگذاری کنید. عکس به‌صورت خودکار فشرده و به ایمیل مدیر ارسال می‌شود.':'Upload the receipt after transfer. The image will be compressed and sent to the admin email.'}</div>
+      <div class="muted">${currentLang==='fa'?'پس از واریز، عکس رسید را بارگذاری کنید. عکس به‌صورت پیوست ایمیل به مدیر ارسال می‌شود.':'Upload the receipt after transfer. The image will be sent to the admin email as an attachment.'}</div>
     `;
     backBtn.style.display = 'block';
     nextBtn.textContent = currentLang==='fa'?'ارسال سفارش ←':'Submit Order →';
@@ -1390,6 +1390,7 @@ async function submitOrder(){
     `💰 جمع: ${Math.round(totalAmount).toLocaleString('fa-IR')} تومان`,
     discountApplied.percent ? `🎟️ کد تخفیف: ${discountApplied.code} (${discountApplied.percent}%)` : '',
     '',
+    '🧾 عکس رسید به صورت پیوست ایمیل ارسال شده است.',
     `🕐 زمان: ${new Date().toLocaleString('fa-IR')}`
   ].filter(Boolean).join('\n');
 
@@ -1398,209 +1399,242 @@ async function submitOrder(){
   fd.append('subject', `🛒 سفارش جدید - ${orderData.name}`);
   fd.append('message', lines);
   fd.append('from_name', orderData.name);
-  if(orderData.contact && orderData.contact.includes('@')){
-    fd.append('replyto', orderData.contact);
-  }
-  // ✅ عکس رسید به‌عنوان پیوست مستقیم Web3Forms (بدون نیاز به هاست خارجی)
-  if(receiptFile){
-    fd.append('attachment', receiptFile, 'receipt.jpg');
-  }
+  if(receiptFile) fd.append('attachment', receiptFile, 'receipt.jpg');
 
   try {
-    const res = await fetch('https://api.web3forms.com/submit', {method:'POST', body: fd});
-    const j = await res.json();
-    if(!j.success) throw new Error(j.message || 'submit failed');
+    const res = await fetch('https://api.web3forms.com/submit', { method: 'POST', body: fd });
+    const data = await res.json().catch(() => ({}));
+    if(!res.ok || !data.success) throw new Error(data.message || 'send failed');
     currentStep = 2;
     renderCheckoutStep();
     cart = [];
+    discountApplied = {code:'', percent:0};
+    receiptFile = null;
     saveCart();
     renderCart();
-    discountApplied = {code:'', percent:0};
-    toast(currentLang === 'fa' ? '✅ سفارش با موفقیت ارسال شد' : '✅ Order sent successfully');
+    updateCartCount();
   } catch(err){
-    console.warn('Order send failed:', err);
-    toast(currentLang === 'fa' ? '❌ خطا در ارسال. لطفاً از طریق پشتیبانی اقدام کن.' : '❌ Failed to send. Please contact support.');
-    const nb = document.getElementById('nextBtn');
-    if(nb){ nb.disabled = false; nb.textContent = currentLang === 'fa' ? 'ارسال سفارش ←' : 'Submit Order →'; }
+    console.error(err);
+    toast(currentLang === 'fa' ? '❌ ارسال سفارش ناموفق بود. لطفاً دوباره تلاش کن یا با پشتیبانی تماس بگیر.' : '❌ Failed to submit order. Please try again or contact support.');
+    if(nextBtn){ nextBtn.disabled = false; nextBtn.textContent = currentLang === 'fa' ? 'ارسال سفارش ←' : 'Submit Order →'; }
   } finally {
     sending = false;
   }
 }
 
-/* ─── Menu ─── */
+/* ─── Menu / Language / Theme ─── */
 function openMenu(){ document.getElementById('menuOverlay').classList.add('show'); document.body.classList.add('locked'); }
-function closeMenu(){
-  document.getElementById('menuOverlay').classList.remove('show');
-  if(!document.getElementById('cartOverlay').classList.contains('show') &&
-     !document.getElementById('checkoutModal').classList.contains('show') &&
-     !document.getElementById('wishOverlay').classList.contains('show')) document.body.classList.remove('locked');
-}
-function menuGo(sel){
-  closeMenu();
-  setTimeout(() => document.querySelector(sel)?.scrollIntoView({behavior:'smooth'}), 120);
-}
-function menuFilter(f){
-  closeMenu();
-  setTimeout(() => {
-    const btn = document.querySelector(`.filter-btn[data-filter="${f}"]`);
-    if(btn) setFilter(f, btn);
-    document.getElementById('products')?.scrollIntoView({behavior:'smooth'});
-  }, 120);
-}
+function closeMenu(){ document.getElementById('menuOverlay').classList.remove('show'); unlockIfNone(); }
+function menuGo(sel){ closeMenu(); setTimeout(()=>{ const el = document.querySelector(sel); if(el) el.scrollIntoView({behavior:'smooth'}); }, 100); }
+function menuFilter(f){ closeMenu(); setTimeout(()=>{ const btn = document.querySelector(`.filter-btn[data-filter="${f}"]`); if(btn) setFilter(f, btn); document.getElementById('products')?.scrollIntoView({behavior:'smooth'}); }, 100); }
 
-/* ─── Theme & Language ─── */
-function toggleTheme(){
-  const cur = document.documentElement.dataset.theme;
-  const next = cur === 'dark' ? 'light' : 'dark';
-  document.documentElement.dataset.theme = next;
-  localStorage.setItem('hexa_theme', next);
-  const btn = document.getElementById('themeBtn');
-  if(btn) btn.textContent = next === 'dark' ? '🌙' : '☀️';
+function applyLanguage(){
+  document.documentElement.lang = currentLang;
+  document.documentElement.dir = currentLang === 'fa' ? 'rtl' : 'ltr';
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const k = el.dataset.i18n;
+    if(I18N[currentLang] && I18N[currentLang][k]) el.innerHTML = I18N[currentLang][k];
+  });
+  const lb = document.getElementById('langBtn');
+  if(lb) lb.textContent = currentLang === 'fa' ? 'EN' : 'FA';
+  renderFilters(); renderProducts(); renderReviews(); renderFaq(); renderCart(); renderWishlist();
+  updateCalc();
 }
 function toggleLanguage(){
   currentLang = currentLang === 'fa' ? 'en' : 'fa';
   localStorage.setItem('hexa_lang', currentLang);
-  document.documentElement.lang = currentLang;
-  document.documentElement.dir = currentLang === 'fa' ? 'rtl' : 'ltr';
-  const btn = document.getElementById('langBtn');
-  if(btn) btn.textContent = currentLang === 'fa' ? 'EN' : 'فا';
-  applyI18n();
-  renderFilters();
-  renderProducts();
-  renderReviews();
-  renderCart();
-  updateCalc();
-  if(document.getElementById('checkoutModal').classList.contains('show')){
-    renderCheckoutStep();
-  }
+  applyLanguage();
 }
-function applyI18n(){
-  document.querySelectorAll('[data-i18n]').forEach(el => {
-    const k = el.getAttribute('data-i18n');
-    const v = t(k);
-    if(v !== k && v) el.innerHTML = v;
-  });
+function toggleTheme(){
+  const cur = document.documentElement.dataset.theme || 'dark';
+  const nxt = cur === 'dark' ? 'light' : 'dark';
+  document.documentElement.dataset.theme = nxt;
+  localStorage.setItem('hexa_theme', nxt);
+  const btn = document.getElementById('themeBtn');
+  if(btn) btn.textContent = nxt === 'dark' ? '🌙' : '☀️';
 }
 
-/* ─── Admin ─── */
+/* ─── Admin panel (local) ─── */
 function openAdmin(){
-  const pw = prompt(currentLang === 'fa' ? 'رمز مدیریت را وارد کن:' : 'Enter admin password:');
-  if(pw !== 'hexa2026'){
-    toast(currentLang === 'fa' ? '❌ رمز اشتباه' : '❌ Wrong password');
-    return;
+  if(!adminLogged){
+    const u = prompt('Username:');
+    if(u === null) return;
+    const p = prompt('Password:');
+    if(u === ADMIN_USER && p === ADMIN_PASS){ adminLogged = true; }
+    else { toast('❌ نام کاربری یا رمز اشتباه'); return; }
   }
+  adminDraft = {
+    products: JSON.parse(JSON.stringify(products)),
+    slides: JSON.parse(JSON.stringify(slides)),
+    filters: JSON.parse(JSON.stringify(filters)),
+    discounts: JSON.parse(JSON.stringify(discounts))
+  };
+  renderAdmin();
   document.getElementById('adminModal').classList.add('show');
   document.body.classList.add('locked');
+}
+function closeAdmin(){ document.getElementById('adminModal').classList.remove('show'); unlockIfNone(); }
+function adminSet(type, i, key, val){
+  if(!adminDraft) return;
+  const arr = adminDraft[type];
+  if(!arr || !arr[i]) return;
+  if(key === 'price' || key === 'diamonds' || key === 'value') val = Number(val) || 0;
+  if(key === 'active') val = !!val;
+  arr[i][key] = val;
+}
+function adminAdd(type){
+  if(!adminDraft) return;
+  if(type === 'products') adminDraft.products.push({name:'محصول جدید', diamonds:0, price:0, category:'id', badge:'', image:''});
+  if(type === 'slides') adminDraft.slides.push({image:'og-cover.jpg', link:''});
+  if(type === 'filters') adminDraft.filters.push({key:'new', label:'جدید'});
+  if(type === 'discounts') adminDraft.discounts.push({code:'NEW10', type:'percent', value:10, active:true});
   renderAdmin();
 }
-function closeAdmin(){
-  document.getElementById('adminModal').classList.remove('show');
-  if(!document.getElementById('cartOverlay').classList.contains('show') &&
-     !document.getElementById('checkoutModal').classList.contains('show') &&
-     !document.getElementById('menuOverlay').classList.contains('show') &&
-     !document.getElementById('wishOverlay').classList.contains('show')) document.body.classList.remove('locked');
+function adminDel(type, i){
+  if(!adminDraft) return;
+  adminDraft[type].splice(i,1);
+  renderAdmin();
+}
+function adminSave(){
+  if(!adminDraft) return;
+  products = adminDraft.products;
+  slides = adminDraft.slides;
+  filters = adminDraft.filters;
+  discounts = adminDraft.discounts;
+  saveJSON('hexa_products', products);
+  saveJSON('hexa_slides', slides);
+  saveJSON('hexa_filters', filters);
+  saveJSON('hexa_discounts', discounts);
+  cart = []; wishlist = [];
+  saveJSON('hexa_cart', cart); saveJSON('hexa_wishlist', wishlist);
+  updateCartCount(); updateWishCount();
+  currentFilter = 'all';
+  renderSlides(); renderFilters(); renderProducts(); renderReviews(); renderCart(); renderWishlist(); updateCalc();
+  const ss = document.getElementById('sheetStatus'); if(ss) ss.textContent = t('prices_ok');
+  toast('✅ ذخیره شد (فقط در این مرورگر)');
+  closeAdmin();
 }
 function renderAdmin(){
   const el = document.getElementById('adminContent');
-  if(!el) return;
-  const activeD = discounts.find(d => d.active);
+  if(!el || !adminDraft) return;
   el.innerHTML = `
-    <div class="admin-box">
-      <h3>📊 اطلاعات فروشگاه</h3>
-      <div class="muted">تعداد محصولات: ${products.length}</div>
-      <div class="muted">تعداد اسلایدها: ${slides.length}</div>
-      <div class="muted">کد تخفیف فعال: ${activeD ? safe(activeD.code) : 'ندارد'}</div>
+    <div class="notice notice-warn">تغییرات فقط در این مرورگر ذخیره می‌شود. برای نمایش به همه کاربران نیاز به بک‌اند است.</div>
+    <div class="admin-box"><h3>💎 محصولات</h3>
+      ${adminDraft.products.map((p,i)=>`
+        <div style="display:grid;grid-template-columns:2fr 1fr 1fr 1fr 1.5fr 1fr auto;gap:4px;margin-bottom:4px">
+          <input value="${safe(p.name)}" oninput="adminSet('products',${i},'name',this.value)" placeholder="نام">
+          <input type="number" value="${p.price}" oninput="adminSet('products',${i},'price',this.value)" placeholder="قیمت">
+          <input type="number" value="${p.diamonds}" oninput="adminSet('products',${i},'diamonds',this.value)" placeholder="جم">
+          <select onchange="adminSet('products',${i},'category',this.value)">
+            <option value="id" ${p.category==='id'?'selected':''}>id</option>
+            <option value="info" ${p.category==='info'?'selected':''}>info</option>
+            <option value="levelup" ${p.category==='levelup'?'selected':''}>levelup</option>
+          </select>
+          <input value="${safe(p.badge||'')}" oninput="adminSet('products',${i},'badge',this.value)" placeholder="برچسب">
+          <input value="${safe(p.image||'')}" oninput="adminSet('products',${i},'image',this.value)" placeholder="عکس URL">
+          <button class="outline" onclick="adminDel('products',${i})">🗑</button>
+        </div>
+      `).join('')}
+      <button class="outline" onclick="adminAdd('products')">+ محصول</button>
     </div>
-    <div class="admin-box">
-      <h3>🎟️ کد تخفیف</h3>
-      <div class="field">
-        <label>کد فعال</label>
-        <input id="adminDiscountCode" value="${activeD ? safe(activeD.code) : ''}">
-      </div>
-      <div class="field">
-        <label>درصد تخفیف</label>
-        <input id="adminDiscountValue" type="number" min="1" max="100" value="${activeD ? activeD.value : 10}">
-      </div>
-      <button class="primary" onclick="saveAdminDiscount()">ذخیره</button>
+    <div class="admin-box"><h3>🖼 اسلایدها</h3>
+      ${adminDraft.slides.map((s,i)=>`
+        <div style="display:grid;grid-template-columns:1fr 1fr auto;gap:4px;margin-bottom:4px">
+          <input value="${safe(s.image)}" oninput="adminSet('slides',${i},'image',this.value)" placeholder="عکس">
+          <input value="${safe(s.link||'')}" oninput="adminSet('slides',${i},'link',this.value)" placeholder="لینک/فیلتر">
+          <button class="outline" onclick="adminDel('slides',${i})">🗑</button>
+        </div>
+      `).join('')}
+      <button class="outline" onclick="adminAdd('slides')">+ اسلاید</button>
     </div>
-    <div class="admin-box">
-      <h3>ℹ️ راهنما</h3>
-      <div class="muted">برای ویرایش محصولات یا اسلایدها، فایل index.html را در ادیتور باز کن و آرایه‌های SEED_PRODUCTS و SEED_SLIDES را تغییر بده.</div>
+    <div class="admin-box"><h3>🎛 فیلترها</h3>
+      ${adminDraft.filters.map((f,i)=>`
+        <div style="display:grid;grid-template-columns:1fr 1fr auto;gap:4px;margin-bottom:4px">
+          <input value="${safe(f.key)}" oninput="adminSet('filters',${i},'key',this.value)" placeholder="کلید">
+          <input value="${safe(f.label)}" oninput="adminSet('filters',${i},'label',this.value)" placeholder="برچسب">
+          <button class="outline" onclick="adminDel('filters',${i})">🗑</button>
+        </div>
+      `).join('')}
+      <button class="outline" onclick="adminAdd('filters')">+ فیلتر</button>
     </div>
+    <div class="admin-box"><h3>🎟 کدهای تخفیف</h3>
+      ${adminDraft.discounts.map((d,i)=>`
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr auto;gap:4px;margin-bottom:4px">
+          <input value="${safe(d.code)}" oninput="adminSet('discounts',${i},'code',this.value)" placeholder="کد">
+          <select onchange="adminSet('discounts',${i},'type',this.value)">
+            <option value="percent" ${d.type==='percent'?'selected':''}>درصد</option>
+            <option value="fixed" ${d.type==='fixed'?'selected':''}>مبلغ</option>
+          </select>
+          <input type="number" value="${d.value}" oninput="adminSet('discounts',${i},'value',this.value)" placeholder="مقدار">
+          <label style="display:flex;align-items:center;gap:4px"><input type="checkbox" ${d.active?'checked':''} onchange="adminSet('discounts',${i},'active',this.checked)"> فعال</label>
+          <button class="outline" onclick="adminDel('discounts',${i})">🗑</button>
+        </div>
+      `).join('')}
+      <button class="outline" onclick="adminAdd('discounts')">+ کد</button>
+    </div>
+    <button class="primary" style="width:100%;margin-top:10px" onclick="adminSave()">💾 ذخیره تغییرات</button>
   `;
 }
-function saveAdminDiscount(){
-  const code = (document.getElementById('adminDiscountCode').value || '').trim().toUpperCase();
-  const val = parseInt(document.getElementById('adminDiscountValue').value || '10', 10);
-  if(!code){ toast('کد را وارد کن'); return; }
-  discounts = [{code, type:'percent', value: Math.min(100, Math.max(1, val)), active:true}];
-  saveJSON('hexa_discounts', discounts);
-  toast('✅ کد تخفیف ذخیره شد');
-  renderAdmin();
+
+/* ─── Star pick & Ticker ─── */
+function initStarPick(){
+  const wrap = document.getElementById('starPick');
+  if(!wrap) return;
+  wrap.querySelectorAll('button').forEach(btn => {
+    btn.addEventListener('click', () => {
+      ratingSelected = +btn.dataset.v;
+      wrap.querySelectorAll('button').forEach(b => b.classList.toggle('off', +b.dataset.v > ratingSelected));
+    });
+  });
+}
+function initTicker(){
+  const names = ['علی','محمد','سارا','حسین','نگار','رضا','مهدی','فاطمه'];
+  const packs = ['310 جم','1060 جم','Weekly','Monthly','210 جم'];
+  const el = document.getElementById('liveTicker');
+  if(!el) return;
+  function show(){
+    const name = names[Math.floor(Math.random()*names.length)];
+    const pack = packs[Math.floor(Math.random()*packs.length)];
+    const pill = document.createElement('div');
+    pill.className = 'live-pill';
+    pill.innerHTML = `<div class="live-ava">${name.charAt(0)}</div><div><b>${name}</b> ${currentLang==='fa'?'همین الان خرید کرد:':'just bought:'} ${pack}</div>`;
+    el.appendChild(pill);
+    setTimeout(()=>{ pill.classList.add('out'); setTimeout(()=>pill.remove(), 400); }, 4500);
+  }
+  setTimeout(show, 3000);
+  setInterval(()=>{ if(!document.hidden) show(); }, 12000);
 }
 
 /* ─── Init ─── */
 function init(){
-  // Load saved discounts
-  const savedD = loadJSON('hexa_discounts', null);
-  if(savedD && Array.isArray(savedD) && savedD.length) discounts = savedD;
+  products = loadJSON('hexa_products', SEED_PRODUCTS);
+  slides = loadJSON('hexa_slides', SEED_SLIDES);
+  filters = loadJSON('hexa_filters', SEED_FILTERS);
+  discounts = loadJSON('hexa_discounts', SEED_DISCOUNTS);
+  if(!Array.isArray(products) || !products.length) products = [...SEED_PRODUCTS];
+  if(!Array.isArray(slides) || !slides.length) slides = [...SEED_SLIDES];
+  if(!Array.isArray(filters) || !filters.length) filters = [...SEED_FILTERS];
+  if(!Array.isArray(discounts)) discounts = [...SEED_DISCOUNTS];
 
-  // Theme button icon
-  const savedTheme = localStorage.getItem('hexa_theme') || 'dark';
-  const themeBtn = document.getElementById('themeBtn');
-  if(themeBtn) themeBtn.textContent = savedTheme === 'dark' ? '🌙' : '☀️';
+  const tb = document.getElementById('themeBtn');
+  if(tb) tb.textContent = (document.documentElement.dataset.theme === 'dark') ? '🌙' : '☀️';
 
-  // Lang button text
-  const langBtn = document.getElementById('langBtn');
-  if(langBtn) langBtn.textContent = currentLang === 'fa' ? 'EN' : 'فا';
-
-  // Apply i18n before rendering dynamic sections
-  applyI18n();
-
-  // Render dynamic sections
   renderSlides();
-  renderFilters();
-  renderProducts();
-  renderReviews();
-  renderFaq();
+  applyLanguage();
   updateCartCount();
   updateWishCount();
-  renderCart();
-  updateCalc();
+  initStarPick();
+  initTicker();
   observeReveals();
-
-  // Stats observer
   const statsEl = document.getElementById('stats');
   if(statsEl) statsObs.observe(statsEl);
+  const ss = document.getElementById('sheetStatus');
+  if(ss) ss.textContent = t('prices_ok');
+  updateCalc();
 
-  // Sheet status
-  const st = document.getElementById('sheetStatus');
-  if(st) st.textContent = t('prices_ok');
-
-  // Star picker
-  const starPick = document.getElementById('starPick');
-  if(starPick){
-    starPick.addEventListener('click', e => {
-      const btn = e.target.closest('button[data-v]');
-      if(!btn) return;
-      ratingSelected = +btn.dataset.v;
-      starPick.querySelectorAll('button').forEach(b => {
-        b.classList.toggle('off', +b.dataset.v > ratingSelected);
-      });
-    });
-    starPick.querySelectorAll('button').forEach(b => {
-      b.classList.toggle('off', +b.dataset.v > ratingSelected);
-    });
-  }
-
-  // Close overlays on Escape
   document.addEventListener('keydown', e => {
     if(e.key === 'Escape'){
-      closeMenu();
-      closeCart();
-      closeWishlist();
-      closeCheckout();
-      closeAdmin();
+      closeMenu(); closeCart(); closeWishlist(); closeCheckout(); closeAdmin();
     }
   });
 }
